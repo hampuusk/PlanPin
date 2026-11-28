@@ -359,8 +359,7 @@ html {
   min-width: max-content;
   padding-inline: 6px; /* the row is shared: less air at the sides, so five choices stay on one row longer */
 }
-/* Skala: the scale and the paper side by side when both fit whole, otherwise one above the other ("Välj
-   pappersformat" is never cut) */
+/* Skala: the list of scales (alone in its row since V1.10.12) */
 .field .row.scalerow select {
   flex: 1 1 190px;
   min-width: 0;
@@ -382,10 +381,10 @@ html {
 /* Ritningsinställningar → Underlag → Ritningsordning: the floors in order, each with up and down */
 .ordrow {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-columns: auto minmax(0, 1fr) auto auto auto;
   align-items: center;
-  gap: 8px;
-  padding: 6px 10px;
+  gap: 6px;
+  padding: 6px 8px;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--surface);
@@ -934,7 +933,7 @@ html {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: var(--k-inv);
+  color: color-mix(in srgb, var(--k-inv) 82%, var(--ink)); /* V1.10.6: a shade nearer the text colour – enough contrast on its own tint */
   background: color-mix(in srgb, var(--k-inv) 13%, transparent);
 }
 .kchip::before {
@@ -1065,6 +1064,18 @@ html {
   background: var(--plan-bg);
   touch-action: none;
   cursor: crosshair;
+}
+/* the drawing itself, painted on a surface the size of the view (drawPlan); its <img> keeps its place but is not shown */
+.plancv {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.stage img.oncv {
+  visibility: hidden;
 }
 .stage {
   position: absolute;
@@ -1539,11 +1550,163 @@ textarea {
   background: var(--surface);
   border-color: var(--surface);
 }
+/* V1.10.20: the drawings of the chosen plan (19b), in a row of their own under the tabs – lighter than the tabs: a
+   word each, the chosen one underlined in the accent colour */
+.drowbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.drows {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  padding: 0 max(12px, env(safe-area-inset-right, 0px)) 0 max(12px, env(safe-area-inset-left, 0px));
+  scrollbar-width: none;
+}
+.drows::-webkit-scrollbar {
+  display: none;
+}
+.dchip {
+  flex: none;
+  max-width: 70%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: var(--fs-m);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.dchip.on {
+  color: var(--ink);
+  border-bottom-color: var(--tag);
+}
+.dchip.add {
+  color: var(--tag);
+}
+/* a drawing (or a whole tab) that is not in the export: its name struck through */
+.dchip.noexp,
+.floor.noexp b {
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
 .floor.add {
   border-style: dashed;
   color: var(--tag);
   user-select: none;
   -webkit-user-select: none;
+}
+/* V1.10.26: "+" at the end of the row of flikar, and its menu (25b) */
+.floor.add[aria-expanded="true"] {
+  border-style: solid;
+  border-color: var(--tag);
+}
+.addcatch {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+}
+.addmenu {
+  position: fixed;
+  z-index: 41;
+  width: max-content;
+  max-width: min(330px, calc(100vw - 16px));
+  padding: 6px;
+  display: grid;
+  gap: 2px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.16),
+    0 2px 8px rgba(0, 0, 0, 0.08);
+}
+:root[data-theme="dark"] .addmenu {
+  box-shadow:
+    0 12px 34px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .addmenu {
+    box-shadow:
+      0 12px 34px rgba(0, 0, 0, 0.6),
+      0 0 0 1px rgba(255, 255, 255, 0.06);
+  }
+}
+.additem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 16px 8px 10px;
+  border: 0;
+  border-radius: 11px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.additem:hover,
+.additem:focus-visible {
+  background: var(--paper);
+}
+.additem:active {
+  background: var(--line);
+}
+.addtext {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.addtext b {
+  font-size: var(--fs-m);
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* the two signs, drawn with lines in the text's colour: a flik (a pill, as in the row) and a drawing (a sheet) */
+.addsign {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--tag);
+  position: relative;
+}
+.additem:hover .addsign,
+.additem:focus-visible .addsign {
+  background: var(--surface);
+}
+.addsign::before {
+  content: "";
+  position: absolute;
+  border: 2px solid currentColor;
+}
+.addsign.tab::before {
+  inset: 11px 6px;
+  border-radius: 999px;
+}
+.addsign.page::before {
+  inset: 8px 10px;
+  border-radius: 3px;
+}
+.addsign.page::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 15px;
+  height: 6px;
+  border-top: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
 }
 .check {
   display: flex;
@@ -1771,11 +1934,25 @@ textarea {
 .otop .ometa {
   display: contents;
 }
-.sitem .sfloor {
+/* Alla (V1.10.25, the user): a heading for each flik, a smaller one for each of its drawings */
+.side .sgroup {
+  padding: 12px 12px 6px;
+  font-size: var(--fs-m);
+  font-weight: 800;
+  color: var(--ink);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere; /* a name in one long word never makes the list wider than its room */
+}
+.side .ssub {
+  padding: 8px 12px 4px;
   font-size: var(--fs-xs);
   font-weight: 700;
-  color: var(--ink);
-  overflow-wrap: anywhere; /* V1.8.44: a drawing's name in one long word made the list wider than its room (Alla) */
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
 }
 /* Denna / Alla (before V1.6.41: Detta plan / Alla plan): one row across the narrow list, half each (granskningen #19) */
 .sidescope {
@@ -2289,7 +2466,9 @@ body.typing .side .pickbar {
   font-weight: 700;
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  color: var(--cc);
+  /* V1.10.6 (the accessibility test): the category's colour mixed towards the text colour (38 %: enough contrast whatever colour is chosen) – a dark blue can be read in
+     dark mode and a yellow in light mode; the frame keeps the colour itself */
+  color: color-mix(in srgb, var(--cc) 38%, var(--ink));
   border: 1px solid var(--cc);
   border-radius: 9px;
   padding: 1px 7px;
@@ -4342,11 +4521,6 @@ a.btn {
   stroke-width: 2px;
   vector-effect: non-scaling-stroke;
 }
-.paperpick {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
-}
 
 /* The start page's status card: a green check (the app is already locked by its own sign-in, so no padlock) */
 .status .sicon {
@@ -4982,6 +5156,101 @@ a.btn {
   height: calc(var(--ecell, 44px) * 0.24);
   border: 1px solid #8a8a8a;
   border-radius: 2px;
+}
+
+/* ---------- Välj sidor ur en PDF (45b, V1.10.31) ---------- */
+.pgpick {
+  display: grid;
+  gap: 10px;
+}
+.pghead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pghead > div:first-child {
+  display: grid;
+  gap: 2px;
+}
+.pgbtns {
+  display: flex;
+  gap: 8px;
+}
+.pgbtns .btn {
+  min-height: 44px;
+  padding: 8px 16px;
+}
+.pglist {
+  display: grid;
+  gap: 12px;
+}
+.pgcard {
+  display: grid;
+  gap: 4px;
+  padding: 8px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.pgcard.on {
+  border-color: var(--tag);
+  box-shadow: inset 0 0 0 1.5px var(--tag);
+}
+/* the page's picture: white as paper in both themes, never taller than a third of a phone's screen */
+.pgthumb {
+  display: grid;
+  place-items: center;
+  min-height: 120px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  overflow: hidden;
+  cursor: pointer;
+}
+.pgthumb canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 200px;
+  width: auto;
+  height: auto;
+}
+.pgthumb .muted {
+  color: #6b7280;
+}
+.pgcard:not(.on) .pgthumb canvas {
+  opacity: 0.55;
+}
+/* several pages chosen: one flik or flikar of their own, with the buttons at the sheet's bottom edge (V1.10.32) */
+.pgbar {
+  display: grid;
+  gap: 8px;
+}
+.pgas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.pgas[hidden] {
+  display: none;
+}
+.pgas .sortseg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  flex: 1 1 100%;
+}
+/* a long choice goes on two rows instead of pushing the other one out */
+.pgas .seg {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+  padding: 6px 8px;
+}
+.pgas input {
+  flex: 1 1 100%;
 }
 </style>
 

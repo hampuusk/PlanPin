@@ -4,11 +4,112 @@ Vad som är nytt eller ändrat i varje version som laddats upp till GitHub, nyas
 
 ---
 
-## V1.11 – kommande (ännu inte uppladdad)
+## V1.11 (2026-11-28)
 
-Inget än.
+- **Radera eller redigera en flik eller ritning genom att hålla inne på den.** Håll fingret på en flik i raden av flikar, eller på en ritning i raden under, så kommer en ruta med Redigera och Radera. En flik med flera ritningar raderas med alla sina ritningar – frågan säger hur många ritningar och objekt det gäller – och Ångra ställer allt tillbaka. Samma ruta öppnas med ⋯ på varje rad under Ritningsinställningar → Underlag, där ordningen ändras (V1.10.32).
+- **Flera sidor ur en PDF: en flik eller egna flikar.** När fler än en sida är vald kommer ett val vid knapparna: "Egna flikar" (som förut) eller "Ny flik med ritningar", där alla sidorna blir ritningar i en ny flik som du namnger direkt. Valet går över hela bredden med halva var (V1.10.33).
+- En ritning som inte gick att läsa in hela vägen (en sida som inte gick att spara, fullt minne) eller ett uppdrag som sedan inte gick att spara lämnade de redan inlästa sidorna kvar i lagringen utan att synas någonstans, och uppdraget kunde ligga kvar i listan fast det inte var sparat. Nu tas de bort, och rutan står kvar att försöka igen. Samma sak när självtestet avbröts mitt i sin PDF-inläsning (V1.10.31).
+- **Välj sidor ur en PDF genom att se dem.** En PDF med flera sidor visar nu sidorna som bilder att bläddra bland. Bocka i de sidor du vill ha (eller tryck på bilden), och skriv ett namn under sidan om du vill – då heter ritningen så direkt. Alla och Ingen finns överst, och knappen säger hur många ritningar det blir. Förut valdes sidan på sitt nummer utan att synas, och ritningarna hette Ritning 1, 2, 3. Gäller nytt uppdrag, Ny flik, + Ritning i en flik och Byt underlag (där väljs en sida). Självtestet mäter hur lång tid en sidas bild tar på telefonen (V1.10.31).
+- Ett tryck på ritningen i symbolverktyget, Mät eller ritverktygen innan något var valt gjorde ingenting och sa ingenting. Nu står det vad som ska väljas först, till exempel "Välj först en symbol eller ett område i listan" (V1.10.30).
+- Förhandsvisningen av en Word- eller Excel-fil där en del saknades eller var avklippt visade en tom sida som om den vore filen. Nu står det att filen inte gick att visa här (V1.10.29).
+- **Säkerhetsgranskning av låset (V1.10.29).** Med kod på gäller nu också: den krypterade automatiska kopian heter "Autokopia" med fyra tecken i stället för uppdragets namn; filer som delats till en annan app ligger inte kvar i appens tillfälliga mapp (de tas bort vid nästa delning, när appen låses och när den startas); det du sökt efter finns inte kvar i minnet när appen låses; inbjudningslänken med Samarbetas kod sparas inte längre som den är; och Androids lista över senaste appar visar ingen bild av appen (Android 13 och nyare). Under Automatisk säkerhetskopia står nu rakt ut att en PIN-kod med siffror går att pröva sig fram till för den som kopierar filerna, och att ett lösenord skyddar på riktigt.
+- **Android-appen: okrypterade automatiska kopior tas bort när koden slås på.** Förut låg den automatiska säkerhetskopian som gjorts före koden kvar oläst men läsbar i Dokument/PlanPin/Autokopior tills uppdraget ändrades nästa gång – fast appen sa att allt var krypterat. Nu tas de kopiorna bort direkt när koden slås på, och varje uppdrag får en ny, krypterad. Byts koden görs kopiorna om med den nya (V1.10.29).
+- **Självtestet har ett nytt steg, "Fotonas platsuppgifter".** Ett foto med kamerans egna uppgifter (där platsen kan stå) körs genom alla sätt telefonen gör foton mindre på – i Android-appen också Android-delens eget – och steget säger ifrån om något av dem släpper igenom uppgifterna (V1.10.29).
+- Objektlistan som drogs med ett finger och fick ett andra finger på skärmen kunde bli hängande halvvägs. Nu går den tillbaka till sitt läge, som rutorna (V1.10.29).
+- Självtestets rapport visade "NaN kB" för appens minne på en telefon som inte gav den uppgiften. Nu utelämnas den (V1.10.29).
+- **Fullt minne lämnar inga bilder efter sig.** Tog telefonens minne slut mitt i en inläsning – en fil från Samarbeta eller en säkerhetskopia – låg de bilder som redan hunnit sparas kvar i minnet utan att höra till något uppdrag, och tog plats just när det var som trängst. Nu tas de bort igen när inläsningen avbryts, och uppdraget står som det var före (V1.10.29).
+- Samarbeta: fick medhjälparen en fil där ett objekt låg i en grupp som filen inte hade med, rättade appen till objektet – och räknade sedan rättelsen som medhjälparens egen ändring. Objektet tog då aldrig mer emot ägarens version och skickades som förslag till ägaren. Nu räknas rättelsen inte som en ändring (V1.10.29).
+- Samarbeta: ett förslag som ändrar ett objekts typ och kontrollpunkter visades med appens interna tecken ("door of-"). Nu står typens namn och hur punkterna är bedömda, till exempel "Dörr · 1 godk., 1 ej godk., 3 ej bedömda" (V1.10.29).
+- Samarbeta: avståndet för möjliga dubbletter räknas nu på centimetern, som det visas. Förut kunde två objekt som stod som "0,5 m från varandra" falla utanför gränsen 0,5 m (V1.10.29).
+- Gick det inte att spara när en ritning raderades stod det ändå "… är raderad" med Ångra. Nu står bara att det inte gick att spara (V1.10.29).
+- En ruta som drogs ner med ett finger och fick ett andra finger på skärmen kunde bli hängande halvvägs, eller stängas när det första fingret släpptes. Nu går den tillbaka till sin plats (V1.10.29).
+- **Ritningen följer med när telefonen vänds.** Förut låg ritningen kvar på samma ställe i pixlar när skärmen vändes eller fönstret ändrade bredd, så den kunde hamna helt utanför skärmen. Nu står samma del av ritningen kvar i mitten, lika stor i förhållande till ytan som förut – en ritning som fyllde ytan gör det fortfarande, och har du zoomat in är du kvar på samma ställe (V1.10.23).
+- Efter Rensa i Diagnosverktyg stod knappen Rensa kvar, fast allt var rensat – att loggen visades igen räknades som något att rensa. Nu försvinner knappen (V1.10.28).
+- **+ Lägg till i flikraden.** I stället för "+ Ny flik" och en fråga om placering inne i rutan finns nu knappen + Lägg till sist i flikraden. Den öppnar en liten meny med två val: Flik/Plan/Byggnadsdel, eller Ritning (som läggs i den flik du står i). Rutan som öppnas frågar inte längre var ritningen ska ligga (V1.10.27).
+- Självtestet i Android-appen har ett nytt steg, "Fil och länk som lämnas till appen": en fil läses på samma sätt som när den öppnas från filhanteraren eller med Dela, en främmande fil avvisas, och inbjudningslänken känns igen (V1.10.25).
+- **"Alla" i objektlistan är ordnad efter flik och ritning.** Varje flik har en rubrik, under den en mindre rubrik för varje ritning i fliken, och under den ritningens objekt i nummerordning. Denna visar som förut den öppna ritningens objekt. Vid sökning visas bara rubrikerna som har träffar (V1.10.25).
+- Säkerhetskopians lösenord följer samma regel som appens eget: minst 10 tecken (förut 8). Äldre kopior med kortare lösenord går att läsa in som vanligt (V1.10.24).
+- När du går tillbaka från ett uppdrag vars kort låg utanför skärmen på startsidan rullas sidan till kortet, så ritningen krymper in i kortet i stället för mot en plats som inte syns (V1.10.24).
+- Ett nytt objekt kunde få samma nummer som ett annat, eller ta ett annat objekts plats, om numret hann bli upptaget medan objektets ruta var öppen – till exempel när en radering ångrades eller uppdraget ändrades i ett annat fönster. Nu får det nya objektet nästa lediga nummer när det sparas, och inget annat objekt påverkas (V1.10.23).
+- Ändrades ett uppdrag från ett annat fönster eller en annan flik medan en ruta var öppen, visade vyn under rutan det gamla (till exempel uppdragets gamla namn) tills något annat ritade om den. Nu ritas vyn om när rutan stängs (V1.10.23).
+- Med en kryssruta i fokus i ett lågt fönster (till exempel webbappen i ett litet fönster på datorn) trodde appen att tangentbordet var uppe och gjorde knapparna längst ner i bladet lägre. Nu räknas bara fält man skriver i (V1.10.22).
+- En packad fil (till exempel en zip från ett annat program) som skadats på ett sätt som uppackningen själv inte märkte kunde läsas in med fel innehåll. Nu kontrolleras storleken och kontrollsumman på allt som packas upp, och en sådan fil avvisas som skadad (V1.10.20).
+- **Flera ritningar i samma flik.** En flik kan nu innehålla flera ritningar – till exempel Hus A med en ritning per våningsplan, eller Plan 1 med en ritning per del. Under fliken finns en rad där du byter mellan flikens ritningar, och + Ritning lägger till en till. Knappen i flikraden heter + Ny flik; när du lägger till väljer du Ny flik eller fliken du står i. Fliken och ritningarna har egna namn (Ritningsinställningar → Namn), och i exporten och listorna heter ritningen till exempel "Hus A – Plan 1". Numreringen går genom hela uppdraget som förut. I Ritningsordning flyttar du hela flikar, och flikens ritningar inom fliken (V1.10.20; V1.10.21: det heter flik överallt i appen, och rutan för en ny flik eller ritning byter rubrik, namnfält och knapp efter vad du väljer).
+- **Ta med i exporten** i Ritningsinställningar: stäng av en ritning du bara vill titta på i appen. Den syns som vanligt (överstruken i raden eller fliken), men varken ritningen eller dess objekt kommer med i PDF, Word eller Excel. Exportera säger vilka ritningar som är avstängda (V1.10.20).
+- **Export på engelska.** Under Exportera finns nu Språk i exporten: Svenska eller English. Med English blir appens egna texter i PDF, Word och Excel engelska – rubriker, kolumner, informationsrutan och symbolförteckningen på översiktsritningarna, markeringarnas namn i den redigerbara PDF:en, Excel-bladen, filnamnen och mejlet. Det du själv skriver (beskrivningar, namn, egna kategorier och grupper) kommer med som det är; grupperna Brister och Noteringar blir Deficiencies och Remarks. Utförandekontrollens kontrollpunkter enligt BFS 2024:7 står kvar på svenska. Valet sparas med uppdraget (V1.10.19).
+- När flera objekt raderades på en gång med objektlistan öppen stod de raderade objektens markörer kvar på ritningen bakom listan, med de gamla numren, tills något annat ritade om ritningen. Nu visar ritningen direkt de objekt som är kvar, med sina nya nummer (V1.10.9).
+- Ett uppdrag som raderades precis när appen höll på att spara det (till exempel direkt efter att det skapats eller ändrats) kunde finnas kvar i lagringen och dyka upp igen nästa gång appen startades. Nu skrivs ett raderat uppdrag aldrig tillbaka – bara om du trycker Ångra.
+- Två generella objekt som kommit till i exakt samma ögonblick (till exempel inlästa från en fil) kunde byta plats med varandra i listan varje gång objekten numrerades om. Nu står de kvar i samma ordning.
+- Med tangentbord: Tab kunde lämna en ruta som inte hade några knappar (till exempel Flera objekt utan valda objekt) och hamna på sidan bakom. Nu stannar Tab alltid i den ruta som är öppen.
+- Förhandsvisningen i exportrutan visade ingen bild för en ritning som saknade objekt och symboler, fast exporten gör en översiktsritning även för den. Nu visar förhandsvisningen samma ritningar som exporten.
+- Webbversionen: med appen öppen i två flikar blev Radera all data aldrig klar i den flik där det gjordes förrän den andra fliken stängdes. Nu släpper den andra fliken lagringen direkt och börjar om tom.
+- Säkerhet, webbversionen med två flikar: om PIN-koden slogs på i den ena fliken och den andra hann spara två gånger i snabb följd innan den hört det, kunde den andra sparningen hamna okrypterad i lagringen (eller krypterad efter att PIN stängts av, och då oläsbar). Nu nekas varje sådan sparning.
+- En fil (säkerhetskopia eller delat uppdrag) som angav ett pappersformat med ett namn som inte finns kunde i sällsynta fall få namnet godkänt. Nu godtas bara A0–A4.
+- **Översiktsritningarnas rubrik står nu alltid nere i mitten av sidan** (till exempel "Översiktsritning – Brister – Plan 1"), i PDF, i ritningarnas bilder och i förhandsvisningen. Förut stod den i rutan med uppdragsuppgifter och symbolförteckning, och försvann helt när rutan var avstängd. Rutan läggs aldrig över rubriken.
+- **En bild som ritning frågas inte längre efter pappersformat.** Frågan är borta när ritningen läggs in, under Ritningsinställningar, under Skala och när symbolverktyget öppnas. Symbolerna ritas som på ett A3 och görs större med Symbolstorlek (×1–×3). Skalan på en bild sätts genom att kalibrera med en känd längd. För en PDF läses pappersformatet från filen som förut, och skalan väljs i listan 1:50–1:1000. En bild som redan fått ett pappersformat eller en skala 1:n i en tidigare version behåller dem.
+- Exportera: texten som beskriver PDF:en ("Allt på ritningarna kan redigeras i till exempel Bluebeam") och upplysningen om kontrollpunkter stod kvar oförändrade när Redigerbart i PDF eller Objekttyper och kontrollpunkter bockades ur. Nu följer texten valet direkt.
+- PDF: en mycket lång beskrivning som kortas med … och slutar mitt i ett långt ord utan mellanslag (till exempel en länk) fick en egen rad med bara tecknet …. Nu står … direkt efter texten.
+- En ritad sak som sparats med fel form (till exempel efter ett avbrutet sparande) kunde göra att hela ritningen inte gick att öppna. Nu hoppas en sådan sak över när uppdraget läses, och Diagnosverktyget säger hur många det gällde.
+- PDF-exporten kunde stå still i upp till en minut om en beskrivning innehöll ett enda mycket långt ord utan mellanslag (till exempel en inklistrad länk på flera tusen tecken). Nu går det på under en sekund.
+- Ett tryck på till exempel Uppdragsinställningar i samma ögonblick som uppdraget stängdes kunde ge ett fel i felloggen. Nu händer ingenting i det läget.
+- Med tangentbord: Tab stannar nu också i den stora förhandsvisningen, i Markera på foto och i QR-kameran, i stället för att gå till rutan bakom.
+
+- I ett lågt fönster (till exempel med tangentbordet uppe) klämdes ett meddelande ihop till en smal remsa bredvid verktygsraden. Nu står det på en rad ovanför verktygen (V1.10.8).
+
+- Ett sparat uppdrag med skadade uppgifter (ett namn eller en uppgift som inte är text) visas inte längre med tekniska platshållare på startsidan (V1.10.8).
+
+- En skadad eller för stor fil i en säkerhetskopia eller ett delat uppdrag avvisas nu med appens egna ord ("Filen är skadad" / "Filen är för stor") i stället för ett engelskt felmeddelande (V1.10.7).
+
+- Kategorins etikett och numren i listorna går nu att läsa i både ljust och mörkt läge, vilken färg kategorin eller gruppen än har (texten är färgen blandad mot textfärgen; ramen har kvar färgen). Med tangentbord stannar Tab i den ruta eller fråga som är öppen, och två fält har fått namn för skärmläsare (V1.10.6).
+
+- Självtestet provar nu tre saker till på telefonen själv: att ritningens yta är målad hela tiden medan ritningen zoomas, att den automatiska säkerhetskopian går att skriva (Android-appen), och att webbappen svarar från sin sparade kopia, inte kan skicka något och håller nätet stängt (V1.10.6).
+
+**Excel (V1.10.2)**
+- Bladet med objekten heter nu "Objekt" (förut "Brister", fast det innehåller alla grupper).
+
+**Symboler (V1.10.4)**
+- **Excel-bladet Symboler** har nu samma rader och namn som Symbolförteckningen på översiktsritningarna: de vägledande markeringarna räknas ihop till förteckningens fyra rader, oavsett åt vilket håll de pekar.
+- **Ritningen visades i bitar medan man zoomade (V1.10.5).** På telefonen kunde delar av ritningen bli svarta eller ligga kvar i fel storlek medan två fingrar zoomade. Själva ritningen målas nu på en yta som är lika stor som skärmen, i stället för som en mycket stor bild som telefonen håller i bitar.
+- **Zooma ut med fingrarna långt isär (V1.10.5).** Om ett av fingrarna började vid skärmens högerkant eller på en av knapparna i vänsterkanten räknades det inte, och ritningen gled åt sidan i stället för att zoomas. Nu går ett sådant finger med i zoomningen så snart det rör sig – medan en tumme som bara vilar vid kanten (handen som håller telefonen) inte påverkar något.
+- **Ritningen hoppade när ett tredje finger rörde skärmen (V1.10.5).** Zoomen mättes mellan "de två första fingrarna", så när ett av tre fingrar lyftes kunde ritningen plötsligt zooma in eller ut. Nu mäts den alltid mellan samma två fingrar.
+- **En och samma hjälptext (V1.10.5)** för allt som sätts ut punkt för punkt – väggar, dörrar, fönster, brandcellsgränser, områden, mätningar, skyltar med hänvisningslinje och anteckningar: när första punkten är satt säger appen "Tryck/dra för att placera nästa".
+
+**Övrigt (V1.10.4)**
+- Byggloggen för Android-appen visar nu exakt vilka versioner av byggdelarna som användes.
+
+**Fel som testerna av ritverktygen hittade (V1.10.3)**
+- **Spara mätning.** Flera tryck på Spara i samma ögonblick sparade samma mätning flera gånger. Nu sparas den en gång.
+- **Anteckning utan text.** En anteckning vars text raderades blev kvar som en tom ruta. Nu tas den bort (Ångra ger den tillbaka), och tomma anteckningar läses inte in från en säkerhetskopia.
+- **Två saker med samma interna märke.** När mycket skapades på en gång (en stor säkerhetskopia som läses in) kunde två markeringar i sällsynta fall få samma interna märke, så att de valdes eller raderades tillsammans. Märkena är nu alltid olika.
+- **Ångra efter en avbruten anteckning.** En ny anteckning som avbröts eller lämnades tom lämnade kvar ett steg i Ångra, så att första trycket på Ångra inte gjorde något.
+
+**Fel som spam- och intrångstesterna hittade (V1.10.2)**
+- **Radera ritning och sedan Ångra.** Om Radera-knappen i frågan fick två tryck i samma ögonblick och man sedan tryckte Ångra kom ritningen tillbaka utan sitt underlag. Ja-knappen i alla frågor gäller nu bara en gång.
+- **Dubbeltryck på Lägg till** gav två grupper, kategorier eller checkpunkter med samma namn. Nu blir det en.
+- **Ritningsordning.** Snabba tryck på pilarna kunde i ett ovanligt läge ge en tom plats i listan över ritningar, så att uppdraget inte gick att öppna.
+- **Underlag från en PDF med inbyggda program, länkar, formulär eller bifogade filer.** Sådant kördes aldrig i appen, men delar av det låg kvar i den exporterade PDF:en och i säkerhetskopian, vilket kan få ett e-postfilter att stoppa protokollet. Nu följer bara själva ritningen (och markeringar från t.ex. Bluebeam) med.
+- **För stora bilder** (över 260 megapixel) avvisas nu på samma sätt som logga och som foto som de redan gjorde som underlag – med besked, innan telefonen försöker läsa bilden.
+- Tre lägen där appen loggade ett oväntat fel när man lämnade en ritning precis när något sparades eller ritades om.
+
+**Småfel som de nya testerna hittade (V1.10.1)**
+- **Område som ruta utan yta.** En ruta som drogs rakt åt sidan, utan höjd, sparades som ett område som inte syntes på ritningen men räknades i symbolförteckningen. Nu behöver rutan både bredd och höjd.
+- **Säkerhetskopia som ändrats utanför appen.** Ett objekt med en plats utanför ritningen läses nu in som ett objekt utan plats, och objekt med samma eller ogiltigt nummer numreras om. En vanlig säkerhetskopia från appen påverkas inte.
+- **Snabbtexter** kan inte längre förekomma två gånger i listan.
+- **Sparade mätningar:** ett långt namn som kapades vid ett mellanslag slutade med mellanslaget.
 
 ---
+- Redigerbar PDF: en skylts hänvisningslinje pekade inte riktigt mot skyltens mitt när den låg som egen markering – den gick till den punkt på skyltens kant som låg närmast pricken. Nu är det samma linje som på skärmen och i den vanliga PDF:en.
+- Redigerbar PDF: en ritad dörrs stämpel tog tre gånger så stor plats som dörren åt varje håll (och kunde sticka ut utanför sidan), så ett tryck bredvid dörren i Bluebeam valde dörren. Nu tar stämpeln bara den plats öppningen och dörrbladets svep ritas på.
+- Redigerbar PDF: två lika långa väggbitar eller brandcellsgränser från samma svep fick samma namn i filen. Nu har varje markering på en sida sitt eget.
+- Fotoredigeraren stängd med Tillbaka (eller Esc) släpper nu fotots arbetsbilder direkt, precis som Avbryt – det sparar minne på telefonen med stora foton.
+- Layoutkontrollen kunde anteckna ”innehållet är bredare än sin ruta” om objektlistan medan den drogs med fingret mellan halv och hel storlek. Nu väntar den tills listan står still.
+- Svepet in från skärmens högra kant som öppnade objektlistan är borttaget. Listan öppnas med sin knapp. (Att dra i den öppna listan – till hel skärm, halv eller stängd – fungerar som förut.)
+- Ett objekt som stod alldeles vid skärmens högra kant gick inte att trycka på, och ritningen gick inte att dra med ett finger som sattes ner där. Nu fungerar högra kanten som resten av ritningen. (En tumme som vilar där räknas fortfarande inte som ett zoomande finger.)
+- Det runda handtaget för att vrida en avlång skylt (vägledande markering) eller en dörrs brandklass gick att ta i lite bredvid där det ritas – mer ju längre in man zoomat. Nu sitter greppet precis på handtaget.
+- Diagnosverktyget: raderna om telefonen och Android-appen kunde visa ”undefined” eller ”NaN” när en uppgift saknades. Nu utelämnas det som saknas.
+- Diagnosverktyget: en skadad anteckning i någon av appens egna loggar (till exempel från en äldre version) kunde göra att diagnosen inte gick att öppna eller kopiera. Nu hoppas en sådan anteckning över. Samma sak gäller självtestets jämförelse med förra körningen och tiderna under Vardagen.
+- Efter att ritningarnas ordning ändrats (Ritningsordning) kunde generella objekt stå i en annan inbördes ordning i listan nästa gång appen startades. Nu får de sin ordning direkt när ritningarna flyttas.
+- Diagnosverktyget: en tid som aldrig mättes kunde skrivas upp som 0 ms under Vardagen.
 
 ## V1.10 (2026-11-26)
 

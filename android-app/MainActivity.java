@@ -105,6 +105,33 @@ public class MainActivity extends BridgeActivity {
             }
         }
 
+        /**
+         * V1.10.29: whether Android's list of recent apps may show a picture of the app (hide: no). With a code on,
+         * the picture would show what was on the screen when the app was left – also after the app has locked
+         * itself. Android 13 and newer; older versions answer ok: false and show the picture as before.
+         */
+        @PluginMethod
+        public void recents(PluginCall call) {
+            final boolean hide = Boolean.TRUE.equals(call.getBoolean("hide", false));
+            JSObject r = new JSObject();
+            if (Build.VERSION.SDK_INT >= 33) {
+                getActivity().runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        try {
+                            getActivity().setRecentsScreenshotEnabled(!hide);
+                        } catch (RuntimeException e) {
+                            // the picture is then shown as before
+                        }
+                    }
+                });
+                r.put("ok", true);
+            } else {
+                r.put("ok", false);
+            }
+            call.resolve(r);
+        }
+
         /** The phone's memory and the app's own use of it, in bytes (pss: what the app holds, shared parts split). */
         @PluginMethod
         public void memory(PluginCall call) {

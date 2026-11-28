@@ -39,6 +39,9 @@ jobs:
         working-directory: android-app
         run: |
           npm install --no-audit --no-fund
+          # which exact versions this build got (the package list says "newest 8.x"): shown in the log, so they
+          # can be locked to exactly these later. Never stops the build.
+          npm ls --depth=0 || true
           npx cap add android
           node patch-android.mjs
           npx cap sync android

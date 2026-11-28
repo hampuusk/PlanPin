@@ -16,7 +16,7 @@ PlanPin är gjord för besiktningar, inventeringar och kontroller på plats. Du 
 **Uppdrag och ritningar**
 - Två typer av uppdrag: **Platsbesök** (med prioritering) och **Utförandekontroll** (objekttyper med kontrollpunkter enligt BFS 2024:7). Båda kan påbörjas utan underlag och få ett underlag senare.
 - Ritningar med en PDF eller en bild som underlag. En PDF med flera sidor kan läggas in som en ritning per sida.
-- Flera ritningar i samma uppdrag, med flikar som visar antalet objekt på varje ritning.
+- Flera ritningar i samma uppdrag, i flikar som visar antalet objekt. En flik kan ha flera ritningar – till exempel ett hus med sina våningsplan – som du byter mellan i raden under fliken.
 - Sortering av uppdragen efter senast använda, datum, namn eller typ.
 
 **Objekt**
@@ -34,7 +34,7 @@ PlanPin är gjord för besiktningar, inventeringar och kontroller på plats. Du 
 - När du trycker på Exportera visas checklistan först, så att du ser att du har kollat allt. Den följer inte med i exporten.
 
 **Objektlistan**
-- Visas bredvid ritningen. Öppnas med listknappen i marginalen eller med ett svep in från högerkanten.
+- Visas bredvid ritningen. Öppnas med listknappen i marginalen.
 - Sök på nummer eller text och filtrera på grupp och kategori, på en ritning eller alla.
 - Välj flera objekt för att byta grupp, kategori eller prioritet, eller radera dem samtidigt.
 
@@ -46,7 +46,7 @@ PlanPin är gjord för besiktningar, inventeringar och kontroller på plats. Du 
 
 **Symbolverktyget (verktygslådan)**
 - ISO 7010-skyltar på ritningen: handbrandsläckare, inomhusbrandpost, brandlarmsknapp, utrymningsplats, återsamlingsplats, utrymningsfönster, utrymningsfönster med stege, räddningsfönster, utrymningsstege, utrymningshiss och vägledande markeringar uppåt, neråt, åt vänster, åt höger och snett (45°), även tillgänglighetsanpassad väg för utrymning, både vita och efterlysande (gula). Skyltarna ligger sorterade efter färg, med de vägledande markeringarna i följd.
-- Symbolerna är 7,5 mm (markeringarna 7,5 × 3,75 mm) på ritningens papper, gånger symbolstorleken som följer pappersformatet (A1 ×2) eller väljs per ritning. Pappersformatet läses från PDF:en eller väljs när ritningen läggs in.
+- Symbolerna är 7,5 mm (markeringarna 7,5 × 3,75 mm) på ritningens papper, gånger symbolstorleken som följer pappersformatet (A1 ×2) eller väljs per ritning. Pappersformatet läses från PDF:en. En bild har inget pappersformat: symbolerna ritas då som på ett A3, och skalan sätts genom att kalibrera med en känd längd.
 - Skyltarna kan vridas fritt med en knopp, och få en **hänvisningslinje** med prick så att skylten kan stå en bit från det den visar.
 - Två grupper i verktyget: **Symboler** och **Områden**. Under Områden finns **Brandcellsgräns** (klass och tid, färg efter tiden), **brandteknisk klass för dörrar och fönster**, och **färgade områden**: Utrymningsväg, Nödbelysning, Utrymningsväg med nödbelysning (överstrykning som inte täcker ritningens linjer) och Ej inventerat (röda diagonala linjer). Ett område ritas som en ruta eller punkt för punkt.
 - **Anteckning med hänvisningspil:** en gul ruta med text i 10 pt och en blå pil till platsen den gäller. I Bluebeam är rutan och pilen en grupp som flyttas tillsammans.

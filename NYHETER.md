@@ -4,6 +4,16 @@ Vad som är nytt eller ändrat i varje version som laddats upp till GitHub, nyas
 
 ---
 
+## V1.11.3 (2026-11-29)
+
+- **Jämnare zoom på långsammare telefoner.** I V1.11 målades hela ritningen om vid varje steg när den zoomades, med skugga och från hela bilden – på den sämre testtelefonen blev det 17 bilder i sekunden med ett tungt uppdrag (118 i V1.10). Nu målas den enklare medan fingrarna rör sig: utan skuggan runt pappret, och från en kopia i halv storlek när ritningen ändå visas mindre än halva sin storlek. När fingrarna släpper målas den som förut. Självtestet visar hur lång tid målningen tar på telefonen, nu och på V1.11:s sätt (V1.11.3).
+- **Automatiska kopior som telefonen håller kvar en stund glöms inte.** En nyss skriven fil i Dokument kan hållas av telefonen ett ögonblick, och då gick den inte att ta bort. Förut provade appen en gång och glömde sedan kopian fast den fanns kvar – när koden slogs på kunde det vara en okrypterad kopia. Nu provas borttagningen igen några gånger; en kopia som ändå står kvar tas bort vid nästa automatiska kopiering, och Radera all data säger till om en kopia inte gick att ta bort. Självtestets steg Automatisk säkerhetskopia, som föll på den sämre telefonen, klarar det nu (V1.11.2).
+- Android-bygget på GitHub använder en nyare version av steget som lämnar ifrån sig appen, så att varningen om Node.js 20 försvinner. Inget ändras i appen (V1.11.1).
+- **Bilder med orimliga mått avvisas på alla vägar in.** En bild som är så lång och smal att nästan ingenting blir kvar när appen förminskar den (till exempel 100 000 × 3 bildpunkter) togs förut emot – som ritning blev den 4000 × 0 bildpunkter, som logga 1200 × 1. Nu står det "Bilden har för udda mått" när den väljs som ritning, vid Byt underlag, som foto eller som logga. Gränsen går vid att den långa sidan är mer än 500 gånger den korta; en smal men rimlig bild, och en som bara är liten, tas emot som förut (V1.11.1).
+- Säkerhetskopior och filer från Samarbeta: en ritningsbild som bara är en remsa läses inte in, och mått som filen påstår för en ritning men som ingen ritning kan ha (noll, negativa eller orimligt stora) tros inte längre (V1.11.1).
+
+---
+
 ## V1.11 (2026-11-28)
 
 - **Radera eller redigera en flik eller ritning genom att hålla inne på den.** Håll fingret på en flik i raden av flikar, eller på en ritning i raden under, så kommer en ruta med Redigera och Radera. En flik med flera ritningar raderas med alla sina ritningar – frågan säger hur många ritningar och objekt det gäller – och Ångra ställer allt tillbaka. Samma ruta öppnas med ⋯ på varje rad under Ritningsinställningar → Underlag, där ordningen ändras (V1.10.32).

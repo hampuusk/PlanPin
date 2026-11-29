@@ -4,6 +4,12 @@ Vad som är nytt eller ändrat i varje version som laddats upp till GitHub, nyas
 
 ---
 
+## V1.11.4 (2026-11-29)
+
+- **En automatisk kopia som telefonen inte släpper töms i stället.** På den sämre testtelefonen gick Självtestets provkopia (2 MB) ändå inte att ta bort. Nu provas borttagningen i drygt 7 sekunder i stället för 3, och går det ändå inte töms filen, så att inga uppgifter ur uppdraget ligger kvar i den – den står kvar i appens lista och tas bort vid nästa automatiska kopiering. Självtestet säger nu vad telefonen svarade och om filen kunde tömmas, så att orsaken syns (V1.11.4).
+
+---
+
 ## V1.11.3 (2026-11-29)
 
 - **Jämnare zoom på långsammare telefoner.** I V1.11 målades hela ritningen om vid varje steg när den zoomades, med skugga och från hela bilden – på den sämre testtelefonen blev det 17 bilder i sekunden med ett tungt uppdrag (118 i V1.10). Nu målas den enklare medan fingrarna rör sig: utan skuggan runt pappret, och från en kopia i halv storlek när ritningen ändå visas mindre än halva sin storlek. När fingrarna släpper målas den som förut. Självtestet visar hur lång tid målningen tar på telefonen, nu och på V1.11:s sätt (V1.11.3).

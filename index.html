@@ -5223,6 +5223,35 @@ a.btn {
 .pgcard:not(.on) .pgthumb canvas {
   opacity: 0.55;
 }
+/* several files: each file's name above its pages, with how many pages it has (V1.11.8) */
+.pgfile {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.pgfile small {
+  flex: none;
+}
+/* each chosen page's scale, with the paper read from it underneath (V1.11.7) */
+.pgscale {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 4px 8px;
+}
+.pgscale[hidden] {
+  display: none;
+}
+.pgscale label {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.pgscale .pgabout {
+  grid-column: 1 / -1;
+  line-height: var(--lh);
+}
 /* several pages chosen: one flik or flikar of their own, with the buttons at the sheet's bottom edge (V1.10.32) */
 .pgbar {
   display: grid;
@@ -5251,6 +5280,19 @@ a.btn {
 }
 .pgas input {
   flex: 1 1 100%;
+}
+
+/* a category or group that is in every assignment (V1.11.12): a small mark on its row in the assignment's list */
+.comtag[hidden] {
+  display: none;
+}
+.comtag {
+  flex: none;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.75rem;
 }
 </style>
 

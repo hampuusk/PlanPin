@@ -8,6 +8,20 @@ Vad som är nytt eller ändrat i varje version som laddats upp till GitHub, nyas
 
 Inget än.
 
+## V1.12.7 (2026-11-30)
+
+- **Fler steg i självtestet**, det som saknades i V1.12.6:
+  - *Välj sidor och Byt underlag* – rutan Välj sidor trycks i som du gör (två filer, alla sidor, namn, skala, Ny flik med ritningar), och sedan byts underlaget på en ritning med ett objekt på: objektet ska ligga kvar.
+  - *Logga i exporten* – prövas i steget Utförandekontroll. Har du en egen logga används den och rörs inte, annars görs en provlogga som tas bort igen.
+  - *Ångra efter numrering* – steget Numrering i ritningsordning gör nu en riktig export som numrerar om i appen, och kontrollerar att Ångra ger tillbaka numren.
+  - *Foton till mobilens bilder* (Android-appen) – ett foto skrivs dit appen lägger dina foton och tas bort igen.
+- **Visa varje ritning mäter rätt.** Varje byte mäts för sig och väntar tills ritningen står målad. Förut kom nästa byte ovanpå det föregåendes arbete, och det första bytet ändrade ingenting. Raden säger nu också hur lång tid det tar att bygga vyn, när ritningen är målad klart och hur många ritningar appen håller uppackade.
+- **Tydligare rapport:**
+  - Tider som självtestet inte går igenom säger "mäts inte av självtestet" i stället för "inga mätningar ännu".
+  - Jämförelsen med förra körningen säger till när testuppdraget är uppbyggt på ett annat sätt, i stället för att jämföra steg som inte är samma arbete.
+  - Raden om minnet förklarar att gränsen per app gäller Android-delen, inte ritningar, foton och export.
+- PIN-låset med låst lagring prövas fortfarande inte av självtestet: det skulle kryptera om dina riktiga uppdrag mitt i ett test. Krypteringen prövas för sig som förut.
+
 ## V1.12.6 (2026-11-30)
 
 - **Självtestet prövar appen som du använder den.** Testuppdraget läses nu in ur flera filer på en gång – PDF:er med flera sidor och en bild – och ligger i flikar med flera ritningar, i stället för en PDF där varje sida var sin flik. Allt efteråt går genom flikarna: byte av flik och av ritning i fliken, exporterna (som nämner varje ritning med sin flik), säkerhetskopian och Samarbeta (där flikarna ska finnas kvar efter inläsning).

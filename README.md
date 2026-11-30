@@ -23,15 +23,15 @@ PlanPin är gjord för besiktningar, inventeringar och kontroller på plats. Du 
 - Tryck på ritningen för att sätta ett objekt. Objekten numreras automatiskt och får nya nummer om något raderas.
 - Håll inne ett objekt och dra för att flytta det. Ett förstoringsglas visar exakt var det hamnar.
 - **+ Objekt** i objektslistan lägger till ett objekt utan att trycka på ritningen. Ett objekt kan följa numreringen eller vara **generellt**: utan nummer och utan markering på ritningen, överst i tabellen med "Generellt" i nummerkolumnen.
-- Foton från kameran eller bildalbumet, med markering direkt i fotot: pil, ring och penna i rött, och vridning.
+- Foton från kameran eller bildalbumet, högst 10 per objekt, med markering direkt i fotot: pil, ring och penna i rött, och vridning. I Android-appen låter telefonens bildväljare dig inte markera fler än det finns plats för.
 - Beskrivning med snabbtexter och förslag från tidigare objekt.
 - Grupper (till exempel Brister och Noteringar, eller egna) som ger objekten deras färg på ritningen och blir egna avsnitt i protokollet (en förvald grupp för nya objekt, eller ingen), och egna kategorier med färger (till exempel Utrymningsväg). Prioritet 1–3.
 - **Lägesbild:** ett utsnitt av ritningen runt objektet följer med i protokollet.
 
 **Checklista**
 - En egen lista med det du ska titta på vid platsbesöket, under Uppdragsinställningar. Bocka av punkterna medan du går runt.
-- Checkpunkter kan placeras på ritningen före besöket. Tryck på en på plats så står det vad den gäller, och när du fyller i en beskrivning eller tar ett foto blir den ett vanligt objekt.
-- När du trycker på Exportera visas checklistan först, så att du ser att du har kollat allt. Den följer inte med i exporten.
+- Checkpunkter kan placeras på ritningen före besöket. Tryck på en på plats så står det vad den gäller. Är det bra eller åtgärdat trycker du på Åtgärdad/godkänd (en beskrivning och foton kan följa med); annars fyller du i den som ett vanligt objekt.
+- När du trycker på Exportera visas checklistan först, så att du ser att du har kollat allt. De åtgärdade/godkända checkpunkterna står sist i exporten i en egen tabell (i Excel på ett eget blad), och ett objekt som kom från en checkpunkt börjar sin beskrivning med "Checkpunkt: …".
 
 **Objektlistan**
 - Visas bredvid ritningen. Öppnas med listknappen i marginalen.
@@ -52,12 +52,12 @@ PlanPin är gjord för besiktningar, inventeringar och kontroller på plats. Du 
 - **Anteckning med hänvisningspil:** en gul ruta med text i 10 pt och en blå pil till platsen den gäller. I Bluebeam är rutan och pilen en grupp som flyttas tillsammans.
 
 **Export**
-- **PDF:** ett avsnitt per grupp med en översiktsritning för varje ritning och en tabell med nummer, beskrivning, lägesbild och foton. Översiktsritningarna är ritningens egen sida i full storlek (en A1 förblir A1) med objekten och symbolerna utsatta; på dem har numren kategoriernas färger. Symbolerna får en egen översiktsritning, och du väljer vilka gruppers ritningar som också ska visa dem. På varje översiktsritning ligger en ruta i ritningshuvudets stil – översiktens namn, uppdragets uppgifter och en symbolförteckning – där ritningen har plats, oftast i marginalen ovanför ritningshuvudet. Har du markerat ritningshuvudet hamnar rutan där, och görs så liten som krävs för att rymmas.
+- **PDF:** ett avsnitt per grupp med en översiktsritning för varje ritning och en tabell med nummer, beskrivning, lägesbild och foton. Översiktsritningarna är ritningens egen sida i full storlek (en A1 förblir A1) med objekten och symbolerna utsatta; på dem har numren kategoriernas färger. Symbolerna får en egen översiktsritning, och du väljer vilka gruppers ritningar som också ska visa dem. På varje översiktsritning ligger en ruta i ritningshuvudets stil – översiktens namn, uppdragets uppgifter och en symbolförteckning – där ritningen har plats, oftast i marginalen ovanför ritningshuvudet. Rutan är aldrig bredare än sitt innehåll och står alltid med; inställningen Symbolförteckning styr bara om förteckningen står i den. Har du markerat ritningshuvudet hamnar rutan i dess vänstra kant, och görs så liten som krävs för att rymmas. En tabell fortsätter under den förra när den ryms, och en rad delas aldrig mellan två sidor.
 - **Redigerbart i Bluebeam:** allt som lagts på ritningen – symboler, anteckningar, väggar, dörrar, fönster, brandcellsgränser, områden, mätningar och objektens nummer – ligger som markeringar på översiktsritningarna, så de kan flyttas, ändras i storlek, vridas och få ny text i Bluebeam och Acrobat.
 - **Word:** samma tabell som redigerbar fil, med översiktsritningarna som separat PDF.
 - **Logga:** ladda upp din logga (JPEG, PNG eller SVG) under Inställningar och välj om den ska stå till vänster, i mitten eller till höger. Med Exportera med logga hamnar den i sidhuvudet på tabellsidorna i PDF och Word.
 - Stora uppdrag delas upp i flera PDF- eller Word-filer med högst 2 000 objekt per fil, så att exporten fungerar även på telefoner med lite minne.
-- **Excel:** en sorterbar lista, för utförandekontroller ett eget blad med alla kontrollpunkter, och ett blad med antal av varje symbol.
+- **Excel:** en sorterbar lista, för utförandekontroller ett eget blad med alla kontrollpunkter, ett blad med antal av varje symbol, och ett blad med de åtgärdade/godkända checkpunkterna.
 - **Förhandsvisning:** översiktsritningarna visas medan du väljer vad som ska med, och den färdiga filen kan bläddras igenom sida för sida innan du sparar den.
 - Innan du exporterar visas det som saknas, till exempel objekt utan foto eller beskrivning. Du kan fylla i det eller exportera direkt.
 

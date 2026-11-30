@@ -4,9 +4,28 @@ Vad som är nytt eller ändrat i varje version som laddats upp till GitHub, nyas
 
 ---
 
-## V1.13 – kommande (ännu inte uppladdad)
+## V1.13 (2026-11-30)
 
-Inget än.
+- **Rubriken står i rutan med uppdragsinformationen igen**, överst, och rutan finns alltid på översiktsritningarna. Inställningen under Exportera heter nu **Symbolförteckning** och styr bara om förteckningen står i rutan – rubriken och uppdragsinformationen står alltid med (V1.12.15).
+- **Rutan är aldrig bredare än sitt innehåll.** Symbolförteckningens kolumner ligger intill varandra i stället för att spridas ut, och ritningens eget ritningshuvud syns bredvid rutan när det finns plats. I ett markerat ritningshuvud lägger sig rutan i dess vänstra kant (V1.12.15).
+- **Färre nästan tomma sidor.** En tabell fortsätter under den förra när rubriken och första raden ryms. En grupp som har en egen översiktsritning börjar som förut på en ny sida efter ritningen, och en rad delas fortfarande aldrig (V1.12.15).
+- **Högst 10 foton per objekt.** Raden "Högst 10 foton per objekt" står alltid under kameraknapparna, alltid likadan. När objektet har tio blir knapparna gråa. Väljer du fler bilder än det finns plats för kommer de första med, och appen säger hur många som inte gjorde det (V1.12.9).
+- **Objekt från före gränsen behåller sina foton.** Ett objekt som redan har fler än tio behåller alla, men får inga fler. Exporten tar med de tio första, och färdigrutan säger vilka objekt det gäller (V1.12.9).
+- **Alla foton syns i exporten, också vid fem eller fler.** Förut sattes fem eller fler ihop till en bild med de tre första och ett plustal. Nu får raden plats för alla: två foton per rad i fotorutan, lika stora som när objektet har fyra. Tio foton blir ungefär 11 cm hög rad, så två sådana objekt ryms på en sida (V1.12.9).
+- **En objektrad delas aldrig mellan två sidor.** Ryms den inte börjar den på nästa sida, i PDF och i Word (V1.12.9).
+- **Samarbeta:** skickar en medhjälpare med en äldre app ett objekt med fler än tio foton, kommer de tio första med och sammanfattningen säger det (V1.12.9).
+- **Självtestet** har ett nytt steg, Högst 10 foton och höga rader (V1.12.9).
+- **Välj bild i Android-appen öppnar telefonens egen bildväljare, som inte låter dig markera fler bilder än det finns plats för** – tio för ett tomt objekt, tre om det redan har sju, och en enda när en plats är kvar. Det gäller Android 13 och nyare, och äldre telefoner som fått Googles nya bildväljare; på andra tar appen de första och säger hur många som inte kom med. Går väljaren inte att använda öppnas filväljaren som förut. I webbappen är Välj bild som förut (V1.12.11).
+- **Självtestet** provar Välj bild i Android-appen: att telefonen tillfrågas om rätt antal, och om telefonens Android själv håller gränsen (V1.12.11).
+- **Åtgärdad/godkänd checkpunkt.** När du trycker på en checkpunkt finns knappen **Åtgärdad/godkänd**. Tryck på den om det du skulle titta på var bra eller blev åtgärdat. Du kan skriva en beskrivning och ta foton, men kategori, prioritet och grupp behövs inte. Checkpunkten bockas av och står kvar på ritningen som en grön bock, utan nummer. Är den inte godkänd fyller du i den som ett vanligt objekt, precis som förut (V1.12.12).
+- **De godkända checkpunkterna kommer med i exporten** i en egen tabell sist, "Åtgärdade/godkända checkpunkter", med kolumnerna Godkänd (en grön bock), Beskrivning och Foto. Checkpunktens text står i kursiv stil och det du skrev under i vanlig stil. I Excel ligger de på ett eget blad. Att bocka av en checkpunkt i Checklista betyder samma sak (V1.12.12, V1.12.14).
+- **Ett objekt som kom från en checkpunkt säger det i exporten:** beskrivningen börjar med "Checkpunkt: …" och checkpunktens text i kursiv stil (V1.12.12, V1.12.14).
+- **Raderar du ett objekt som kom från en checkpunkt** blir checkpunkten öppen igen (V1.12.12).
+- **Självtestets steg Välj sidor och Byt underlag föll på en liten skärm.** Rutan ritar bara småbilderna för de sidor som syns, och testet rullade inte fram den sista. Nu rullas varje sida fram, som du gör. Appen själv var det inget fel på (V1.12.8).
+- **Gör ritningsfiler kunde ta 13 sekunder i självtestet.** Testets bild packades på webbläsarens eget sätt, som ibland väntar länge på telefonen. Nu packas den som appens egna bilder, och steget säger vad tiden går till (V1.12.8).
+- **Listan Exporterna i testet visar alla testets exporter.** Förut bara de tio senaste, så den första stora PDF-exporten föll bort (V1.12.8).
+- **Objektlistans tid i självtestet mäts först när ritningen står färdig**, så att den inte räknas ihop med ritningens egen tid (V1.12.8).
+- **Kortare filnamn vid långa uppdragsnamn.** Exporterna, säkerhetskopian, Samarbeta-filen och fotona i mobilens bilder tar med högst 80 tecken av uppdragets namn, så att filen går att spara och skicka också från telefoner och e-postprogram med kort gräns (V1.13).
 
 ## V1.12.7 (2026-11-30)
 

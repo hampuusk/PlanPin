@@ -4,6 +4,32 @@ Vad som är nytt eller ändrat i varje version som laddats upp till GitHub, nyas
 
 ---
 
+## V1.13 – kommande (ännu inte uppladdad)
+
+Inget än.
+
+## V1.12.6 (2026-11-30)
+
+- **Självtestet prövar appen som du använder den.** Testuppdraget läses nu in ur flera filer på en gång – PDF:er med flera sidor och en bild – och ligger i flikar med flera ritningar, i stället för en PDF där varje sida var sin flik. Allt efteråt går genom flikarna: byte av flik och av ritning i fliken, exporterna (som nämner varje ritning med sin flik), säkerhetskopian och Samarbeta (där flikarna ska finnas kvar efter inläsning).
+- **Nya steg i självtestet:**
+  - *Objektlistan* – hur fort telefonen visar listan för ritningen och för Alla (300 objekt i Tung), att sökningen hittar rätt och att ett objekt öppnas.
+  - *Förhandsvisning i Exportera* – att varje liten bild av översiktsritningarna blir klar.
+  - *Utförandekontroll* – ett litet uppdrag med objektstyp och bedömda kontrollpunkter, exporterat som PDF, Word och Excel.
+  - Bilden som ritning kalibreras med en känd längd, och testet kontrollerar att både den och PDF-ritningarna mäter rätt.
+- Tung har nu 9 ritningar i 3 flikar (förut 8), Normal 5 och Snabb 3, så tiderna går inte att jämföra rakt av med äldre körningar.
+- **Snabbare byte mellan ritningar.** På en långsammare telefon tog det dubbelt så lång tid att visa en ritning som i V1.10 – en mindre kopia av ritningen gjordes om vid varje byte och stoppade appen en stund. Nu görs den vid sidan av, medan ritningen redan syns (V1.12.5).
+- **Bilder säger hur de får skala.** När du läser in en bild (till exempel en PNG) står det nu under bilden i Välj sidor att den inte har några egna mått och kalibreras efteråt med en känd längd under Mät → Skala (V1.12.4).
+- **Tips om kategorier för alla uppdrag.** Har du inga kategorier står det i objektets ruta att kategorier du alltid vill ha läggs till i Inställningar → Kategorier och grupper (V1.12.4).
+- **Spara mätning har en diskett.** Knappen för att spara en mätning hade ett bokmärke som symbol. Nu är den en diskett, som spara i Word, Excel och andra program (V1.12.3).
+- **Ett nytt objekt ärver ingenting från det förra.** Förut fick nästa objekt samma prioritet och kategori som det du nyss sparade (i Utförandekontroll också samma objektstyp), och det syntes först i protokollet om du glömt ändra. Nu börjar varje nytt objekt utan prioritet, kategori och objektstyp – du väljer dem för varje objekt. Gruppen fungerar som förut: den följer Förvald grupp (V1.12.2).
+- Efter en opartisk kodgranskning (V1.12.1):
+  - Byter du namn på en kategori eller grupp för alla uppdrag till ett namn som ett uppdrag redan har en egen med, blir de två en i det uppdraget – förut fick uppdraget två med samma namn.
+  - När PIN-koden slås på tas också en avbruten, okrypterad automatisk kopia i appens egen dolda mapp bort.
+  - Väljer du många stora PDF:er på en gång öppnas de som får plats tillsammans (300 MB); resten lämnas utanför och appen säger vilka.
+  - Går en av flera valda filer inte att läsa in står det vilken fil det var.
+
+---
+
 ## V1.12 (2026-11-29)
 
 - **Kategorier och grupper för alla uppdrag.** Under Inställningar finns nu Kategorier och grupper. Det du lägger till där finns i alla uppdrag – i nya från början och i dem du redan har. Från början står Brister och Noteringar där, inga kategorier. Byter du namn eller färg följer alla uppdrag med. Tar du bort en försvinner den ur uppdragen där inget objekt har den; där objekt har den blir den kvar som uppdragets egen. Kategorier och grupper du skapar inne i ett uppdrag gäller bara det uppdraget, som förut, och i uppdragets lista är de gemensamma märkta "Alla". Tar du bort en gemensam inne i ett uppdrag försvinner den bara där, och den kommer inte tillbaka. Nya uppdrag tar inte längre över kategorierna från det senaste uppdraget (V1.11.12).

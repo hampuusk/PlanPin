@@ -280,19 +280,23 @@ html {
   --k-inv: var(--brand);
   --k-ctl: #2f7d55;
   --blue: #3b6ea5;
-  --chk: #0f766e;
+  --chk: #0e7490;
+  --chk-fill: #22d3ee;
+  --chk-ink: #083344;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --k-ctl: #5fc08e;
     --blue: #7fa9dc;
-    --chk: #2dd4bf;
+    --chk: #67e8f9;
+    --chk-fill: #67e8f9;
   }
 }
 :root[data-theme="dark"] {
   --k-ctl: #5fc08e;
   --blue: #7fa9dc;
-  --chk: #2dd4bf;
+  --chk: #67e8f9;
+  --chk-fill: #67e8f9;
 }
 .home .bar {
   gap: 8px;
@@ -1142,11 +1146,12 @@ html {
   outline: 2px dashed var(--mc, var(--brand));
   outline-offset: 3px;
 }
-/* a checkpoint (Checklista) not yet an object: a white square tag with a dashed teal edge and a check mark; ticked: teal */
+/* a checkpoint (Checklista) not yet an object: a light turquoise square tag with a dashed dark edge and a check mark
+   (V1.13.5, the user: the old white one blended into the drawing); ticked: green */
 .mk.chk i {
-  background: #fff;
-  color: var(--chk);
-  border: 2px dashed var(--chk);
+  background: var(--chk-fill);
+  color: var(--chk-ink);
+  border: 2px dashed var(--chk-ink);
   border-radius: 7px;
   min-width: 28px;
   padding: 0;
@@ -1168,8 +1173,8 @@ html {
   white-space: normal;
 }
 .bigtag.chkbadge {
-  background: var(--chk);
-  color: #fff;
+  background: var(--chk-fill);
+  color: var(--chk-ink);
 }
 .chkbanner {
   display: grid;
@@ -3112,6 +3117,7 @@ body.kbd .savebar .btn {
   min-height: 44px;
   padding-block: 8px;
 }
+
 /* Floors without a drawing: the objects as a list */
 .choice {
   display: grid;
@@ -5346,6 +5352,17 @@ a.btn {
   opacity: 0.45;
   cursor: default;
   pointer-events: none;
+}
+/* V1.13.4 (the user's diagnosis: a phone on its side with the keyboard up left 162 px – the drawing's buttons, its
+   row of drawings and the bar with Exportera stuck out of the screen behind the box being written in): with the keyboard up in so low a window
+   they are put away until it goes down; nothing can be done on the drawing then anyway (last in the file: after
+   the rules that place them) */
+@media (max-height: 300px) {
+  body.kbd .ltools,
+  body.kbd .drows,
+  body.kbd .foot {
+    display: none;
+  }
 }
 </style>
 

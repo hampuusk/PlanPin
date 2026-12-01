@@ -4,6 +4,18 @@ Vad som är nytt eller ändrat i varje version som laddats upp till GitHub, nyas
 
 ---
 
+## V1.14 (2026-12-01)
+
+- **Håll fingret på ritningen för att dra fram ett nytt objekt.** Håller du fingret stilla en kort stund på ett tomt ställe kommer ett nytt objekt fram under fingret, med förstoringsglaset ovanför. Dra det dit det ska och släpp, så öppnas rutan för foto och beskrivning med platsen redan rätt. Ett snabbt tryck fungerar som förut. Drar du fingret direkt flyttas ritningen, och med två fingrar zoomar du som vanligt. Samma sak gäller när du placerar en checkpunkt från checklistan. Självtestet har ett nytt steg som prövar detta på telefonen (V1.13.6).
+- **Nya checkpunkter syns tydligare på ritningen.** En checkpunkt som ännu inte är åtgärdad var vit med en tunn streckad kant och smälte in i ritningen. Nu är den ljust turkos med mörk streckad kant och mörk bock. Avbockade är fortfarande gröna, så de två går inte att blanda ihop (V1.13.5).
+- **Diagnosen larmar inte längre i onödan om numreringen.** Godkända checkpunkter och generella objekt har inget nummer, och fick diagnosen att säga att numreringen hade luckor eller dubbletter. De godkända checkpunkterna räknades också som objekt utan plats (V1.13.4).
+- **Telefonen på sidan med tangentbordet uppe:** ritningens knappar, raden med ritningar och raden med Exportera stack ut ur skärmen bakom rutan man skrev i. I ett så lågt fönster läggs de undan tills tangentbordet går ner (V1.13.4).
+- **Ett nytt objekt eller en ny checkpunkt sparas alltid där du tryckte**, också om något annat hann hända medan rutan stod öppen. Förut kunde Spara då säga "Kunde inte spara: Cannot read properties of null" (V1.13.3).
+- **Skarpa linjer när du zoomar in på en PDF-ritning.** Förut visade appen en bild av PDF-sidan, och inzoomad blev linjer och text suddiga. Nu ritas det du ser om ur själva PDF:en när du släpper fingrarna, lika skarpt som i en PDF-läsare. Medan fingrarna rör sig flyttas ritningen som förut, så zoomen är lika mjuk (V1.13.1).
+- **Du kan zooma in mycket längre på PDF-ritningar:** 40 gånger hela ritningen i stället för 14. En bild som underlag (JPEG, PNG) har inte mer i sig än sina bildpunkter och zoomar som förut (V1.13.1).
+- **Självtestet kan filma skärmen** i Android-appen: kryssa i Filma skärmen innan du väljer nivå. Android frågar först, och sedan filmas bara stegen där något syns. Filmen hamnar i Filmer/PlanPin, och rapporten säger vid vilken tid i filmen varje steg finns. Tiderna i en filmad körning jämförs inte med andra. Byter du till en annan app medan ett steg filmas pausas filmen, så att den andra appen inte kommer med (V1.13.3, V1.14).
+- **Självtestet** har ett nytt steg, Skarp ritning vid inzoomning, som säger hur lång tid telefonen tar på sig och mäter att linjerna verkligen blir skarpare än förut (V1.13.1, V1.13.2).
+
 ## V1.13 (2026-11-30)
 
 - **Rubriken står i rutan med uppdragsinformationen igen**, överst, och rutan finns alltid på översiktsritningarna. Inställningen under Exportera heter nu **Symbolförteckning** och styr bara om förteckningen står i rutan – rubriken och uppdragsinformationen står alltid med (V1.12.15).

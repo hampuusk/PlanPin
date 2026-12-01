@@ -1,30 +1,49 @@
 package se.planpin.app;
 
+import android.app.Activity;
 import android.app.ActivityManager;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.Service;
 import android.app.ApplicationExitInfo;
+import android.content.ContentResolver;
+import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
+import android.content.pm.ServiceInfo;
 import android.content.res.Configuration;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Matrix;
+import android.hardware.display.DisplayManager;
+import android.hardware.display.VirtualDisplay;
 import android.media.AudioManager;
 import android.media.ExifInterface;
+import android.media.MediaRecorder;
+import android.media.projection.MediaProjection;
+import android.media.projection.MediaProjectionManager;
 import android.net.Uri;
 import android.os.BatteryManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Debug;
+import android.os.Environment;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.Looper;
+import android.os.ParcelFileDescriptor;
 import android.os.Parcelable;
 import android.os.PowerManager;
 import android.os.Process;
 import android.os.StatFs;
 import android.os.SystemClock;
 import android.os.Vibrator;
+import android.provider.MediaStore;
 import android.util.Base64;
 import android.util.DisplayMetrics;
 import android.webkit.WebView;
@@ -34,6 +53,8 @@ import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.ActivityCallback;
+import androidx.activity.result.ActivityResult;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -74,6 +95,12 @@ import java.io.IOException;
  *    long the app's process has run. And of each time the app ended: which of its processes, and how. Android's own
  *    words and numbers only – no accounts, no ids of the phone or the user, no files; read on request, kept nowhere,
  *    sent nowhere.
+ *
+ * 8. For Självtest (V1.13.3, the user): a film of the screen while the steps where something is to be seen run, so
+ *    what the phone really shows can be looked at afterwards. Android asks the user every time (its own question – no
+ *    app can skip it); without a yes nothing is filmed. The film has no sound, shows only the self-test's own test
+ *    assignments and is saved in the phone's Filmer/PlanPin like the photos in Bilder/PlanPin – never sent anywhere.
+ *    While it films, Android shows that it does (a notification and its own mark); it stops when the test is done.
  */
 public class MainActivity extends BridgeActivity {
 
@@ -290,6 +317,62 @@ public class MainActivity extends BridgeActivity {
             }
         }
 
+        /** V1.13.3: a film of the screen for Självtest (see 8 above). recStart asks Android, and with a yes starts the
+         *  film paused; recResume/recPause film the steps worth seeing; recStop ends it and puts it in Filmer/PlanPin. */
+        @PluginMethod
+        public void recStart(PluginCall call) {
+            if (Build.VERSION.SDK_INT < 29) {
+                call.reject("Android 10 eller nyare behövs för att filma");
+                return;
+            }
+            if (Rec.busy()) {
+                call.reject("filmar redan");
+                return;
+            }
+            MediaProjectionManager pm = (MediaProjectionManager) getContext().getSystemService(Context.MEDIA_PROJECTION_SERVICE);
+            if (pm == null) {
+                call.reject("telefonen kan inte filma skärmen");
+                return;
+            }
+            startActivityForResult(call, pm.createScreenCaptureIntent(), "recAsked");
+        }
+
+        @ActivityCallback
+        private void recAsked(PluginCall call, ActivityResult result) {
+            if (call == null) return;
+            if (result.getResultCode() != Activity.RESULT_OK || result.getData() == null) {
+                JSObject r = new JSObject();
+                r.put("ok", false);
+                r.put("why", "nej");
+                call.resolve(r);
+                return;
+            }
+            String name = call.getString("name", "PlanPin självtest");
+            Rec.ask(call, result.getResultCode(), result.getData(), name);
+            Intent svc = new Intent(getContext(), RecService.class);
+            try {
+                if (Build.VERSION.SDK_INT >= 26) getContext().startForegroundService(svc);
+                else getContext().startService(svc);
+            } catch (RuntimeException e) {
+                Rec.fail("kunde inte starta filmningen: " + e.getClass().getSimpleName());
+            }
+        }
+
+        @PluginMethod
+        public void recResume(PluginCall call) {
+            call.resolve(Rec.state(Rec.resume()));
+        }
+
+        @PluginMethod
+        public void recPause(PluginCall call) {
+            call.resolve(Rec.state(Rec.pause()));
+        }
+
+        @PluginMethod
+        public void recStop(PluginCall call) {
+            call.resolve(Rec.stop(getContext()));
+        }
+
         /** A JPEG photo made at most max pixels on its long side, turned the way the camera said, packed as a JPEG of
          *  quality q (the same as the web part: 1500 px, 80). In and out as base64 text; ms is the time taken here. */
         @PluginMethod
@@ -361,6 +444,277 @@ public class MainActivity extends BridgeActivity {
                 if (out != null && out != bmp) out.recycle();
                 if (bmp != null) bmp.recycle();
             }
+        }
+    }
+
+    /** The film of the screen (8 above). One at a time; every step under one lock, since the plugin's calls and
+     *  Android's own (the service, the projection ending) come on different threads. */
+    static final class Rec {
+        private static final Object LOCK = new Object();
+        private static PluginCall pending;
+        private static int code;
+        private static Intent data;
+        private static String name;
+        private static MediaProjection mp;
+        private static VirtualDisplay vd;
+        private static MediaRecorder mr;
+        private static ParcelFileDescriptor pfd;
+        private static Uri uri;
+        private static boolean on, paused, frames;
+        private static long total, since;
+        private static String ended; // why it ended before recStop (Android or the user stopped it), or null
+
+        static boolean busy() {
+            synchronized (LOCK) {
+                return on || pending != null;
+            }
+        }
+
+        static void ask(PluginCall call, int c, Intent d, String n) {
+            synchronized (LOCK) {
+                pending = call;
+                code = c;
+                data = d;
+                name = n;
+                ended = null;
+            }
+        }
+
+        static void fail(String why) {
+            PluginCall c;
+            synchronized (LOCK) {
+                c = pending;
+                pending = null;
+                data = null;
+            }
+            if (c != null) c.reject(why);
+        }
+
+        /** In the service, once it is in the foreground (Android 14 wants it so): the projection and the recorder. */
+        static void begin(Service svc) {
+            PluginCall c;
+            JSObject r = new JSObject();
+            synchronized (LOCK) {
+                c = pending;
+                pending = null;
+                if (c == null || data == null) return;
+                try {
+                    MediaProjectionManager pm = (MediaProjectionManager) svc.getSystemService(Context.MEDIA_PROJECTION_SERVICE);
+                    mp = pm.getMediaProjection(code, data);
+                    data = null;
+                    if (mp == null) throw new IllegalStateException("ingen projektion");
+                    mp.registerCallback(new MediaProjection.Callback() {
+                        @Override
+                        public void onStop() {
+                            synchronized (LOCK) {
+                                if (on && ended == null) ended = "telefonen eller du avbröt filmningen";
+                            }
+                        }
+                    }, new Handler(Looper.getMainLooper()));
+                    DisplayMetrics dm = svc.getResources().getDisplayMetrics();
+                    int sw = dm.widthPixels, sh = dm.heightPixels;
+                    float k = Math.min(1f, 720f / Math.max(1, Math.min(sw, sh))); // 720p: as little load as possible
+                    int w = Math.max(16, Math.round(sw * k / 16f) * 16), h = Math.max(16, Math.round(sh * k / 16f) * 16);
+                    ContentValues cv = new ContentValues();
+                    cv.put(MediaStore.MediaColumns.DISPLAY_NAME, name + ".mp4");
+                    cv.put(MediaStore.MediaColumns.MIME_TYPE, "video/mp4");
+                    cv.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_MOVIES + "/PlanPin");
+                    cv.put(MediaStore.MediaColumns.IS_PENDING, 1);
+                    ContentResolver cr = svc.getContentResolver();
+                    uri = cr.insert(MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY), cv);
+                    if (uri == null) throw new IllegalStateException("ingen plats i Filmer");
+                    pfd = cr.openFileDescriptor(uri, "w");
+                    mr = Build.VERSION.SDK_INT >= 31 ? new MediaRecorder(svc) : new MediaRecorder();
+                    mr.setVideoSource(MediaRecorder.VideoSource.SURFACE);
+                    mr.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4);
+                    mr.setVideoEncoder(MediaRecorder.VideoEncoder.H264);
+                    mr.setVideoSize(w, h);
+                    mr.setVideoFrameRate(30);
+                    mr.setVideoEncodingBitRate(3_000_000);
+                    mr.setOutputFile(pfd.getFileDescriptor());
+                    mr.prepare();
+                    vd = mp.createVirtualDisplay("PlanPin självtest", w, h, dm.densityDpi, DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, mr.getSurface(), null, null);
+                    mr.start();
+                    mr.pause();
+                    on = true;
+                    paused = true;
+                    frames = false;
+                    total = 0;
+                    r.put("ok", true);
+                    r.put("w", w);
+                    r.put("h", h);
+                } catch (Exception e) {
+                    String why = e.getClass().getSimpleName() + (e.getMessage() != null ? ": " + e.getMessage() : "");
+                    cleanup(svc, false);
+                    c.reject("kunde inte börja filma (" + why + ")");
+                    svc.stopSelf();
+                    return;
+                }
+            }
+            c.resolve(r);
+        }
+
+        static long now() {
+            return SystemClock.elapsedRealtime();
+        }
+
+        static String resume() {
+            synchronized (LOCK) {
+                if (!on) return ended != null ? ended : "filmar inte";
+                if (ended != null) return ended;
+                if (!paused) return null;
+                try {
+                    mr.resume();
+                    paused = false;
+                    frames = true;
+                    since = now();
+                    return null;
+                } catch (RuntimeException e) {
+                    ended = "filmen kunde inte fortsätta";
+                    return ended;
+                }
+            }
+        }
+
+        static String pause() {
+            synchronized (LOCK) {
+                if (!on) return ended != null ? ended : "filmar inte";
+                if (paused) return ended;
+                try {
+                    mr.pause();
+                } catch (RuntimeException e) {
+                    if (ended == null) ended = "filmen kunde inte pausas";
+                }
+                paused = true;
+                total += now() - since;
+                return ended;
+            }
+        }
+
+        static JSObject state(String err) {
+            JSObject r = new JSObject();
+            synchronized (LOCK) {
+                r.put("ok", err == null);
+                if (err != null) r.put("why", err);
+                r.put("ms", total + (on && !paused ? now() - since : 0));
+            }
+            return r;
+        }
+
+        static JSObject stop(Context ctx) {
+            JSObject r = new JSObject();
+            synchronized (LOCK) {
+                if (!on) {
+                    r.put("ok", false);
+                    r.put("why", ended != null ? ended : "filmar inte");
+                    return r;
+                }
+                if (!paused) total += now() - since;
+                paused = true;
+                long size = 0;
+                try {
+                    if (pfd != null) size = pfd.getStatSize();
+                } catch (RuntimeException e) {
+                    size = 0;
+                }
+                boolean kept = cleanup(ctx, frames);
+                r.put("ok", kept);
+                r.put("ms", total);
+                r.put("name", name + ".mp4");
+                r.put("folder", Environment.DIRECTORY_MOVIES + "/PlanPin");
+                r.put("bytes", kept ? size : 0);
+                if (ended != null) r.put("why", ended);
+                else if (!kept) r.put("why", frames ? "filmen gick inte att spara" : "inget filmades");
+            }
+            ctx.stopService(new Intent(ctx, RecService.class));
+            return r;
+        }
+
+        /** Everything let go; the film kept (no longer pending) or taken away again. Under LOCK. */
+        private static boolean cleanup(Context ctx, boolean keep) {
+            boolean ok = keep;
+            if (mr != null) {
+                try {
+                    mr.stop();
+                } catch (RuntimeException e) {
+                    ok = false; // stopped without a single frame: Android gives no film
+                }
+                try {
+                    mr.release();
+                } catch (RuntimeException e) {
+                    // already let go
+                }
+            }
+            if (vd != null) vd.release();
+            if (mp != null) {
+                try {
+                    mp.stop();
+                } catch (RuntimeException e) {
+                    // already stopped
+                }
+            }
+            try {
+                if (pfd != null) pfd.close();
+            } catch (IOException e) {
+                ok = false;
+            }
+            if (uri != null) {
+                ContentResolver cr = ctx.getContentResolver();
+                try {
+                    if (ok) {
+                        ContentValues cv = new ContentValues();
+                        cv.put(MediaStore.MediaColumns.IS_PENDING, 0);
+                        cr.update(uri, cv, null, null);
+                    } else cr.delete(uri, null, null);
+                } catch (RuntimeException e) {
+                    ok = false;
+                }
+            }
+            mr = null;
+            vd = null;
+            mp = null;
+            pfd = null;
+            uri = null;
+            on = false;
+            return ok;
+        }
+    }
+
+    /** Android 14 lets a film of the screen be made only from a service in the foreground, with a notification. */
+    public static class RecService extends Service {
+        @Override
+        public int onStartCommand(Intent intent, int flags, int startId) {
+            NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+            Notification.Builder b;
+            if (Build.VERSION.SDK_INT >= 26) {
+                if (nm != null) nm.createNotificationChannel(new NotificationChannel("film", "Självtestets film", NotificationManager.IMPORTANCE_LOW));
+                b = new Notification.Builder(this, "film");
+            } else b = new Notification.Builder(this);
+            Notification n = b.setContentTitle("PlanPin filmar självtestet")
+                .setContentText("Filmen sparas i Filmer/PlanPin när testet är klart")
+                .setSmallIcon(getApplicationInfo().icon)
+                .setOngoing(true)
+                .build();
+            try {
+                if (Build.VERSION.SDK_INT >= 29) startForeground(7, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION);
+                else startForeground(7, n);
+            } catch (RuntimeException e) {
+                Rec.fail("kunde inte starta filmningen: " + e.getClass().getSimpleName());
+                stopSelf();
+                return START_NOT_STICKY;
+            }
+            Rec.begin(this);
+            return START_NOT_STICKY;
+        }
+
+        @Override
+        public void onDestroy() {
+            super.onDestroy();
+        }
+
+        @Override
+        public IBinder onBind(Intent intent) {
+            return null;
         }
     }
 

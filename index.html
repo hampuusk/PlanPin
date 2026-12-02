@@ -46,8 +46,8 @@ html {
   --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-num: var(--font-ui); /* numbers in the same font as all other text, with even widths (tabular-nums) */
   /* text sizes: the only ones used in the app */
-  --fs-xs: 12px;
-  --fs-s: 13px;
+  --fs-xs: 13px; /* V1.14.2 (the user): one step larger than before (12 and 13) */
+  --fs-s: 14px;
   --fs-m: 14px;
   --fs-b: 16px;
   --fs-l: 18px;
@@ -269,7 +269,7 @@ html {
 .note {
   font-size: var(--fs-s);
   color: var(--muted);
-  background: var(--tag-soft);
+  background: var(--note-bg); /* V1.14.2 (the user): plain information is grey – peach is what needs doing (.todo) and what is chosen */
   border-radius: 8px;
   padding: 8px 12px;
   line-height: var(--lh);
@@ -1125,8 +1125,9 @@ html {
   border-radius: 999px;
   display: grid;
   place-items: center;
+  /* V1.14.6 (the user): a thin black edge, as in the export (TAG_RING, 46) – before, a white one */
   box-shadow:
-    0 0 0 2px #fff,
+    0 0 0 1.5px #000,
     0 2px 6px rgba(0, 0, 0, 0.35);
 }
 .mk.pending i {
@@ -1207,7 +1208,7 @@ html {
   font-weight: 400;
   text-transform: none;
   letter-spacing: normal;
-  font-size: 13px;
+  font-size: var(--fs-s);
   line-height: var(--lh);
 }
 .bigtag.okbadge {
@@ -1219,7 +1220,7 @@ html {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  font-size: 12px;
+  font-size: var(--fs-xs);
 }
 .chklist {
   display: grid;
@@ -2109,9 +2110,11 @@ textarea {
   place-items: end center;
   padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
 }
-.stbusy .pbox {
+.busy.prog.stbusy .pbox {
   display: grid;
   gap: 10px;
+  /* V1.14.5 (the user's film): as wide as the buttons along the bottom of the app, so none of them shows at its sides */
+  width: min(560px, calc(100vw - 16px));
 }
 /* the phone's warmth, processor and memory right now (V1.7.39): may take two rows, never cut */
 .stbusy #stlive {
@@ -2422,7 +2425,7 @@ body.typing .side .pickbar {
   color: var(--surface);
   transform: translate(-50%, calc(-100% - 20px * var(--inv, 1))) scale(calc(var(--inv, 1) * 1.45));
   box-shadow:
-    0 0 0 2px #fff,
+    0 0 0 1.5px #000,
     0 4px 12px rgba(0, 0, 0, 0.45);
 }
 .mk.moving::before {
@@ -2434,7 +2437,7 @@ body.typing .side .pickbar {
   height: 10px;
   border-radius: 50%;
   background: var(--tag);
-  box-shadow: 0 0 0 2px #fff;
+  box-shadow: 0 0 0 1.5px #000;
   transform: scale(var(--inv, 1));
 }
 .pgrid {
@@ -2559,12 +2562,14 @@ body.typing .side .pickbar {
   min-width: min-content;
   overflow-wrap: normal;
 }
-.exgrid .btn {
+.exgrid .btn,
+#collsendbtn {
   padding: 14px 8px;
   flex-direction: column;
   gap: 2px;
 }
-.exgrid .btn small {
+.exgrid .btn small,
+#collsendbtn small {
   font-weight: 500;
   font-size: var(--fs-xs);
   opacity: 0.85;
@@ -3407,6 +3412,11 @@ input.pinin.pwin {
 .frow.phr span {
   flex: 1;
   min-width: 0;
+  /* V1.14.15: the text is the row's main thing – at the left and in the text colour (it took .frow span's look, for a
+     value at the right: muted and right-aligned), in Inställningar's list and the assignment's alike (UTSEENDE 23) */
+  text-align: left;
+  color: var(--ink);
+  font-size: var(--fs-b);
   overflow-wrap: anywhere;
   line-height: var(--lh);
 }
@@ -5363,6 +5373,211 @@ a.btn {
   body.kbd .foot {
     display: none;
   }
+}
+/* V1.14.1: text only for the phone's screen reader (say in 19) */
+.sronly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+  padding: 0;
+}
+/* V1.14.2 (the user, the review's before/after page): green when something is fine – peach only for what needs doing */
+:root {
+  --good-soft: #e7f4ec;
+  --good-line: #9fd3b4;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --good-soft: #15291f;
+    --good-line: #2f6b4a;
+  }
+}
+:root[data-theme="dark"] {
+  --good-soft: #15291f;
+  --good-line: #2f6b4a;
+}
+.note.good {
+  background: var(--good-soft);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--good-line);
+}
+/* V1.14.2 (the user): a word under the icon buttons of the drawing view's top bar (Ritning, Uppdrag) – not on the start
+   page, whose icons stand alone (the user changed his mind) */
+.iconbtn:has(.ilabel) {
+  flex-direction: column;
+  gap: 1px;
+  height: auto;
+  min-height: 44px;
+  padding: 3px 6px 2px;
+}
+.iconbtn .ilabel {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1;
+}
+/* V1.14.2 (the user chose B): what is chosen has an orange edge and text on a soft ground that follows light and dark –
+   the segments, the priority and the tabs alike; a group keeps its own colour */
+.seg.on,
+.pbtn.on,
+.floor.on {
+  background: var(--tag-soft);
+  color: var(--tag-deep);
+  border-color: var(--tag);
+  box-shadow: inset 0 0 0 1.5px var(--tag);
+}
+.floor.on .fcount {
+  color: var(--tag-deep);
+  background: var(--surface);
+  border-color: var(--tag);
+}
+/* V1.14.2 (the user): a field's edge that can be seen (3:1 against its ground) – the text fields, the date, the lists to
+   choose from and the search fields alike; easier to find in sunlight */
+:root {
+  --field-line: #8a948f;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --field-line: #7d8883;
+  }
+}
+:root[data-theme="dark"] {
+  --field-line: #7d8883;
+}
+textarea,
+input[type="text"],
+input[type="password"],
+input[type="date"],
+input[type="search"],
+select,
+.check.holdrow input,
+.elen input {
+  border-color: var(--field-line);
+}
+/* V1.14.2 (the user): the user's own colours in dark mode – frame and dot in the colour made light enough (--cd, 17) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .cat:not(.on):not(.add),
+  :root:not([data-theme="light"]) .cchip {
+    border-color: var(--cd, var(--cc));
+  }
+  :root:not([data-theme="light"]) .cat:not(.on):not(.add)::before {
+    background: var(--cd, var(--cc));
+  }
+}
+:root[data-theme="dark"] .cat:not(.on):not(.add),
+:root[data-theme="dark"] .cchip {
+  border-color: var(--cd, var(--cc));
+}
+:root[data-theme="dark"] .cat:not(.on):not(.add)::before {
+  background: var(--cd, var(--cc));
+}
+/* V1.14.2 (the user): Ändra and Radera behind "⋯"; the number of objects in a straight column against the right margin */
+.rowmenu {
+  display: inline-flex;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+.catitem .sbtn.more {
+  width: 44px;
+  padding: 0;
+  font-size: 20px;
+  line-height: 1;
+}
+.catitem.one small:not(.comtag) {
+  margin-right: 0; /* (not auto: the free room goes before it, so the numbers stand at the buttons) */
+}
+/* V1.14.2 (the user chose the orange text link): the small "+ …" – Lägg till among the flikar, + Ny grupp and + Ny
+   kategori among the chips – are orange words with a tap area as large as a button, like + Ritning; no frame */
+.floor.add:not([aria-expanded="true"]),
+.cat.add {
+  border-color: transparent;
+  background: transparent;
+  font-weight: 700;
+}
+/* V1.14.2 (the user): the colours of a message – grey: information; peach: something to do; green: fine; red edge: wrong */
+:root {
+  --note-bg: #eef0ee;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --note-bg: #262b29;
+  }
+}
+:root[data-theme="dark"] {
+  --note-bg: #262b29;
+}
+.note.todo {
+  background: var(--tag-soft);
+}
+/* V1.14.11: the owner's settings on a helper's phone – shown, not changed (39, ownerLocked) */
+fieldset.ownerlock {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: grid;
+  gap: 14px;
+}
+fieldset.ownerlock:disabled {
+  opacity: 0.6;
+}
+.sbtn.star:disabled {
+  opacity: 0.6; /* (the owner's förvald group on a helper's phone, V1.14.11) */
+}
+/* V1.14.14 (the user): a group's choice of colour for its numbers on the overview drawings – two buttons, each with
+   an example of the numbers as they will look (the markers' look: white number, thin black edge, 46 TAG_RING) */
+.colorby {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.cbopt {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 10px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-s);
+  min-height: 44px;
+}
+.cbopt.on {
+  border: 1.5px solid var(--tag);
+  background: var(--tag-soft);
+  color: var(--tag-deep);
+  font-weight: 600;
+}
+.cbtags {
+  display: flex;
+  gap: 6px;
+}
+.cbtag {
+  min-width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: var(--cc);
+  color: #fff;
+  font-weight: 600;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 1.5px #000;
+}
+/* V1.14.14 (the user): the start page's card – exported, or changed after the export (52 expStatus) */
+.pbody small.pexp {
+  color: var(--ok);
+  font-weight: 600;
+}
+.pbody small.pexp.changed {
+  color: var(--tag-deep);
 }
 </style>
 

@@ -4,6 +4,47 @@ Vad som är nytt eller ändrat i varje version som laddats upp till GitHub, nyas
 
 ---
 
+## V1.15 (2026-12-02)
+
+- **Kategorier, grupper och snabbtexter på ett ställe i Uppdragsinställningar**, precis som i Inställningar. Raden leder till en sida med Kategorier, Grupper och Snabbtexter (V1.14.15).
+- **Snabbtexter per uppdrag.** De fungerar som kategorierna: snabbtexterna för alla uppdrag finns med och är märkta Alla. Tar du bort en av dem i ett uppdrag försvinner den bara där. Snabbtexter du lägger till i ett uppdrag, eller sparar med ★ i objektets ruta, gäller bara det uppdraget. Snabbtexter för alla uppdrag läggs till under Inställningar → Kategorier, grupper och snabbtexter. De följer med i säkerhetskopian och till en medhjälpare, som ser dem men inte kan ändra dem (V1.14.15).
+- **Startsidan visar om uppdraget är exporterat.** Kortet får en grön rad "✓ Exporterad 2 dec 13:40" när en PDF, Word- eller Excelfil har sparats eller delats. Ändrar du något efter det står det i stället "Ändrad efter exporten 2 dec" i orange. En fil som stängs utan att sparas räknas inte som exporterad (V1.14.14).
+- **Varje grupp väljer färg på sina nummer** på översiktsritningarna i exporten: Kategorins färg (som förut) eller Gruppens färg. Valet finns när du ändrar eller lägger till en grupp, med ett exempel på hur numren blir. Med Gruppens färg visar ritningens förklaring inga kategorifärger, eftersom de inte skulle stämma (V1.14.14).
+- **Välj ritningar i Exportera.** Har uppdraget fler än en ritning visas de i exportrutan som sidorna i Välj sidor: en liten bild av varje, en ruta att bocka i, och Alla och Ingen överst. Flikar med flera ritningar står som rubriker. Det är samma val som Ta med i exporten i Ritningsinställningar, så det du väljer på ena stället syns på det andra. En ritning som inget gjorts på ännu säger att den kommer med så fort något läggs till (V1.14.13).
+- **Skala finns i Ritningsinställningar,** inte bara under Mät. Raden visar vilken skala ritningen har, och därifrån kan du välja skala eller kalibrera. Efteråt kommer du tillbaka till Ritningsinställningar (V1.14.13).
+- **Det du håller på med försvinner inte när telefonen stänger appen.** Android kan stänga appen när den ligger i bakgrunden, till exempel medan kameran är öppen. Nästa gång du öppnar appen står rutan kvar som du lämnade den:
+  - ett nytt objekt, med platsen, beskrivningen, valen och fotona
+  - ett befintligt objekt du höll på att ändra, med ändringarna – objektet självt ändras först när du sparar
+  - en ny checkpunkt, med texten och platsen
+
+  Det gäller när du skrivit något, lagt till eller tagit bort ett foto, eller öppnat kameran eller bildväljaren. Med PIN-kod sparas det krypterat. I Android-appen kommer också fotot du höll på att ta med, om telefonen lämnar tillbaka det. Självtestet prövar det (V1.14.4, V1.14.5).
+- **Snabbtexterna ligger i Inställningar,** under Kategorier, grupper och snabbtexter, eftersom de gäller alla uppdrag. De finns inte längre i Uppdragsinställningar (V1.14.6).
+- **Samarbeta: ägarens inställningar gäller alltid.** I medhjälparens telefon syns de men går inte att ändra: kategorier och grupper (färger, namn, förvald grupp), uppdragsinformationen och ritningarnas inställningar som skala och symbolstorlek. Det står i varje sådan ruta att ägaren bestämmer. Medhjälparen väljer som vanligt bland ägarens kategorier och grupper på sina objekt (V1.14.11).
+- **Samarbeta: medhjälparen exporterar inte.** I stället för Exportera har medhjälparen knappen Skicka fil, med antalet osända ändringar. Filen går till ägaren, som exporterar (V1.14.12).
+- **Nya namn på fotona som sparas i mobilen:** datum, objekt och uppdrag, till exempel "261202_Objekt 1_Skolan". Har objektet flera foton får de sin plats efter objektet: "261202_Objekt 1-1_Skolan", "261202_Objekt 1-2_Skolan". Ett foto som läggs till senare fortsätter numreringen. Generella objekt heter "Generellt objekt" och godkända checkpunkter "Checkpunkt". Foton från en godkänd checkpunkt sparas nu också i mobilen (V1.14.10).
+- **Lägesbilderna visar objekten i gruppens färg**, som på ritningen i appen. Förut var det kategorins färg (V1.14.8).
+- **Samma ord på ritningarna och i texten:** "Uppdragsnummer:", "Kontrollant:" och "Datum:" båda ställena, och på engelska "Project number:", "Inspector:" och "Date:". Förut stod det "Upprättad av" (Prepared by) på ritningarna och "Platsbesök" (Site visit) framför datumet i texten. Gruppen Noteringar heter Notes på engelska, inte Remarks (V1.14.8, V1.14.9).
+- **Fotona i exporten beskärs aldrig.** Har ett objekt flera foton står vart och ett helt i sin del av rutan. I Word är varje foto en egen bild som du kan förstora, flytta eller kopiera. Förut skars fotona till för att fylla sin del, och ibland sattes de ihop till en enda bild (V1.14.7).
+- **Objektens nummer har en tunn svart kant** i stället för en vit, både på ritningen i appen och i exporten. Det gäller också punkten numret pekar på (V1.14.6).
+- **Bilder med genomskinlig bakgrund blir inte längre svarta** i småbilderna, när foton görs mindre och när ett foto markeras eller vrids. De får vit bakgrund (V1.14.5).
+- **"Läser in underlaget…"** står när en bild läses in som ritning. Förut stod det "Laddar upp", fast inget skickas från telefonen (V1.14.5).
+- **Självtestet:** rutan längst ned täcker knapparna under den, förra stegets besked försvinner när nästa steg börjar, och CPU visas som andel av hela processorn – aldrig över 100 % (V1.14.5).
+- **Det valda syns tydligare och på samma sätt överallt:** orange kant och orange text på en mjuk persika botten, brun i mörkt läge. Det gäller val som Objekt/Checkpunkt, prioriteten, flikarna och sorteringen. Grupperna behåller sin egen färg (V1.14.2).
+- **Rutor med besked har färg efter vad de säger:**
+  - grönt när något är bra, till exempel "Alla objekt har foto och beskrivning", "Inget saknas längre" och "PIN-kod är på"
+  - persika när du behöver göra något
+  - grått för vanlig information
+  (V1.14.2, V1.14.3)
+- **Ord under ikonerna** Ritning och Uppdrag i ritningsvyn (V1.14.2, V1.14.3).
+- **Kortare hjälptexter:** Checklista, Grupper, Snabbtexter, Samarbeta och Diagnosverktyg börjar med en rad. Resten visas med Läs mer (V1.14.2).
+- **Kategorier och grupper:** Ändra och Radera ligger bakom ⋯ på varje rad, och antalet objekt står i en rak kolumn mot högerkanten. Samma sak i Inställningar → Kategorier och grupper (V1.14.2).
+- **De små "lägg till" är orange textlänkar:** + Lägg till bland flikarna, + Ritning, + Ny grupp och + Ny kategori. Tryckytan är lika stor som en knapps (V1.14.2).
+- **Fälten har en kant som syns,** också i solljus (V1.14.2).
+- **Egna mörka färger syns i mörkt läge:** en mörkblå kategori får en ljusare kant och prick där (V1.14.2).
+- **Lite större minsta text:** de minsta texterna är ett steg större (13 och 14 punkter i stället för 12 och 13) (V1.14.2).
+- **Nytt uppdrag tar inte längre namnet från PDF-filen.** Skriver du inget namn heter uppdraget "Platsbesök" och dagens datum (en utförandekontroll "Utförandekontroll" och datumet) (V1.14.2).
+- **Självtestet filmar inte längre skärmen.** Valet Filma skärmen är borttaget, och Android-appen ber inte längre om lov att spela in skärmen (V1.14.2).
+- **Fungerar med telefonens skärmläsare (TalkBack).** Varje bricka på ritningen läses upp med nummer, grupp, kategori, prioritet och om foto saknas, och checkpunkter med sin text. Dubbeltryck på en bricka öppnar den som ett vanligt tryck. När du lyfter ett objekt eller håller fram ett nytt säger telefonen vad som hänt, inte bara vibrerar. Webbversionen säger också att texten är svenska, så den läses upp med svenskt uttal (V1.14.1).
 ## V1.14 (2026-12-01)
 
 - **Håll fingret på ritningen för att dra fram ett nytt objekt.** Håller du fingret stilla en kort stund på ett tomt ställe kommer ett nytt objekt fram under fingret, med förstoringsglaset ovanför. Dra det dit det ska och släpp, så öppnas rutan för foto och beskrivning med platsen redan rätt. Ett snabbt tryck fungerar som förut. Drar du fingret direkt flyttas ritningen, och med två fingrar zoomar du som vanligt. Samma sak gäller när du placerar en checkpunkt från checklistan. Självtestet har ett nytt steg som prövar detta på telefonen (V1.13.6).

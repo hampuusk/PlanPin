@@ -1,7 +1,6 @@
 // Adjusts the Android project that "npx cap add android" creates:
 // - no internet permission: the app can never send or fetch anything
-// - the permissions the app does use: a service in the foreground that films the screen during Självtest (V1.13.3,
-//   only after Android has asked the user), the camera (asked the first time you take a photo), vibrating (V1.8.44: without
+// - the permissions the app does use: the camera (asked the first time you take a photo), vibrating (V1.8.44: without
 //   it Android's WebView never vibrates – the short buzz when a point is fixed or an object is lifted; given at
 //   installation, never asked for) and, on Android 10 and older only, saving in the shared folders Dokument and
 //   Bilder (newer Android needs no permission for that)
@@ -23,10 +22,7 @@ const perms = [
   '<uses-feature android:name="android.hardware.camera" android:required="false" />',
   '<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />',
   '<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="29" />',
-  '<queries><intent><action android:name="android.media.action.IMAGE_CAPTURE" /></intent></queries>',
-  // V1.13.3: Självtest's film of the screen – Android 14 lets it be made only from a service in the foreground
-  '<uses-permission android:name="android.permission.FOREGROUND_SERVICE" />',
-  '<uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />'];
+  '<queries><intent><action android:name="android.media.action.IMAGE_CAPTURE" /></intent></queries>'];
 for (const p of perms) { const key = p.match(/name="([^"]+)"/)[1]; if (!m.includes('"' + key + '"')) m = m.replace("</manifest>", "    " + p + "\n</manifest>"); }
 const attr = (name, val) => { const re = new RegExp(name.replace(":", "\\:") + '="[^"]*"');
   m = re.test(m) ? m.replace(re, name + '="' + val + '"') : m.replace("<application", "<application " + name + '="' + val + '"'); };
@@ -51,9 +47,6 @@ const ways = [
 if ((m.match(/<activity\b/g) || []).length !== 1 || !/android:name="\.MainActivity"/.test(m) || !/android:launchMode="singleTask"/.test(m) || !m.includes("</activity>"))
   throw new Error("the manifest is not the one expected: one activity, .MainActivity, singleTask");
 if (!m.includes('android:scheme="planpin"')) m = m.replace("</activity>", ways.map(w => "            " + w + "\n").join("") + "        </activity>");
-// V1.13.3: the service that films the screen for Självtest (MainActivity.RecService); not reachable from other apps
-if (!m.includes("MainActivity$RecService")) m = m.replace("</application>", '        <service android:name=".MainActivity$RecService" android:exported="false" android:foregroundServiceType="mediaProjection" />\n    </application>');
-if (!/MainActivity\$RecService" android:exported="false"/.test(m)) throw new Error("the film service is not in the manifest");
 fs.writeFileSync(man, m);
 // MainActivity: Capacitor's own is an empty class; PlanPin's adds the few things described in the file itself
 const pkg = JSON.parse(fs.readFileSync("capacitor.config.json", "utf8")).appId;
@@ -82,4 +75,4 @@ for (const [d, px] of Object.entries(sizes)) {
   for (const f of ["ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"]) fs.copyFileSync("icons/icon-" + px + ".png", path.join(dir, f));
 }
 fs.rmSync(path.join(A, "src/main/res/mipmap-anydpi-v26"), { recursive: true, force: true }); // use the PNG icons above
-console.log("Android project adjusted: version", ver, "build", code, "| API 36 | camera + vibrate + storage (Android ≤10) + film of the screen (Självtest) | no internet | no cloud backup | opens planpin:// links and its files");
+console.log("Android project adjusted: version", ver, "build", code, "| API 36 | camera + vibrate + storage (Android ≤10) | no internet | no cloud backup | opens planpin:// links and its files");

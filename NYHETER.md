@@ -4,6 +4,33 @@ Vad som är nytt eller ändrat i varje version som laddats upp till GitHub, nyas
 
 ---
 
+## V1.16 (2026-12-03)
+
+- **Kopiera ritningshuvud och byggnad till andra ritningar:** under Ritningsinställningar → Markerade områden finns Kopiera till andra ritningar…. Välj vad (ritningshuvudet, byggnaden eller båda) och vilka ritningar – i samma flik eller i andra flikar – i en lista som exportens Välj ritningar, där småbilderna visar var rutorna hamnar. Rutorna läggs på exakt samma ställe på papperet. En ritning med annat pappersformat, eller som redan har ett eget av det som kopieras, kan inte väljas och behåller sitt eget. Ångra finns direkt efteråt (V1.15.11).
+- **Förstoringsglaset skarpt och alltid mer inzoomat:** glaset förstorar nu alltid 2,5 gånger det du ser på skärmen, vid alla zoomnivåer, pappersformat och skalor – förut stannade det vid en fast gräns, så att det inzoomat visade mindre än ritningen. På en PDF-ritning ritas det som syns i glaset ur själva PDF:en, så linjer och text är skarpa i stället för pixliga (V1.15.10).
+- **Händelseloggen med tydliga namn:** i Diagnosverktyget står det nu vad du tryckt på och vilka rutor som öppnats med sina namn i appen – "Kopiera diagnos" i Diagnosverktyget, Rita Vägg – i stället för kodens namn (#errcopy, errlog). Fortfarande aldrig något ur uppdragen: en knapp med en ritnings, kategoris eller ett objekts eget namn står som sin sort, till exempel "en ritning" (V1.15.10).
+- **Rensa i Diagnosverktyget tar också bort gamla avslut:** Android sparar själv hur appen avslutades och listan går inte att tömma, så efter Rensa visas och bedöms bara avslut som hänt efter rensningen – ett gammalt "stängd för minnesbrist" står inte kvar (V1.15.10).
+- **Samma brist på flera ställen:** en brist som finns på flera ställen blir ett objekt med flera ställen – 3a, 3b, 3c – i stället för flera objekt med samma text. Öppna objektet och tryck **+ Samma brist på ett ställe till**, och tryck sedan där nästa ställe är (även på en annan ritning). Eller välj **Samma brist som…** när du skapar ett nytt objekt. Beskrivning, kategori, grupp och prioritering är samma på alla ställen; varje ställe har en egen plats och högst 2 foton. Tas ett ställe bort flyttar bokstäverna efter ner (c blir b). I exporten är bristen en rad, med en lägesbild och fotona för varje ställe och bildtexten 3a, 3b under fotona. I Excel är den en rad med kolumnen Ställen (V1.15.9).
+- **Fotona står i en egen tabell i Word:** för objekt med fler än ett foto står fotona i en tabell i fotocellen, så att de håller sig på plats och i rad (V1.15.9).
+- **Bakåtknappen avbryter Placera checkpunkt** i stället för att lämna uppdraget (V1.15.9).
+- **"Läs in" i stället för "Ladda upp"** på startsidan och i Ny flik – ritningen läses bara in i telefonen, inget skickas någonstans.
+- **Välj ritningar i Exportera bockar inte i ritningar som inget gjorts på.** De kommer ändå inte med i exporten; nu syns det på bocken också. Så fort något läggs på ritningen kommer den med.
+- **Verktygens tips försvinner när verktyget stängs** eller en ruta öppnas, så de inte ligger kvar över rubriken (t.ex. "Tryck/dra för att placera nästa").
+- **"Snabbtexter saknas"** i stället för "0 snabbtexter" i Uppdragsinställningar och Inställningar.
+- **Tomma listor säger vad som saknas:** "Kategorier saknas", "Snabbtexter saknas" och "Logga saknas" i stället för "Inga än" och "Ingen logga uppladdad". Sammanfattningen säger "Inga kategorier" i stället för "0 kategorier" (V1.15.2).
+- **"Välj logga"** i stället för "Ladda upp logga" – loggan stannar i telefonen (V1.15.2).
+- **Bluebeam behåller fet text och textfärg:** rutan med uppdragsinformation och symbolförteckning förblir fet när den flyttas, och en vit siffra visas som vit under Font color. Samma sak för mätningarnas och anteckningarnas text (V1.15.8).
+- **Numren går att ändra i Bluebeam:** med Redigerbart i PDF är varje objekts nummer en rund textruta. Dubbelklicka och skriv ett nytt nummer; textstorleken anpassas så att det får plats. Numret går fortfarande att flytta, och linjen till platsen följer med. (Tabellen och Word-filen ändras inte av det.) (V1.15.7)
+- **Välj sidor** säger "ingen skala hittad" när ingen skala står på sidan, i stället för den längre texten (V1.15.6).
+- **Tomma listor säger "Tom"** uppe till höger i stället för "0 egna" eller "0 snabbtexter", som Checklistan (V1.15.5).
+- **Snabbtexter går att ändra:** varje snabbtext har ⋯ med Ändra och Radera, som kategorierna. En snabbtext för alla uppdrag som ändras i ett uppdrag ändras bara där (V1.15.4).
+- **Välj ritningar i två kolumner** – listan i Exportera blir ungefär 60 % kortare. En ritning utan underlag visas som en streckad tom ruta i stället för en vit (V1.15.4).
+- **Kortare sammanfattning** av kategorier, grupper och snabbtexter: på en rad, "5 kategorier · 2 grupper · 3 snabbtexter" (V1.15.4).
+- **Reglage i stället för små kryssrutor** för allt som är på eller av – i Inställningar, Exportera, Ritningsinställningar, Välj ritningar och Välj sidor. Lättare att se och träffa. Checklistans bockar är kvar (V1.15.3).
+- **Numren syns bättre:** på ljusa färger, också standardgruppernas orange och grå, är siffran nu svart i stället för vit, i appen och i exporten. På mörka färger är den vit som förut (V1.15.3).
+- **Märket "Alla"** under uppdragets Snabbtexter är lika stort som i Kategorier och Grupper (V1.15.3).
+- **Ritningsinställningar:** "Ta med i exporten" är grå och inte ibockad för en ritning som inget gjorts på, precis som i Välj ritningar (V1.15.2).
+
 ## V1.15 (2026-12-02)
 
 - **Kategorier, grupper och snabbtexter på ett ställe i Uppdragsinställningar**, precis som i Inställningar. Raden leder till en sida med Kategorier, Grupper och Snabbtexter (V1.14.15).

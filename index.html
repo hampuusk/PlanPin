@@ -1117,7 +1117,7 @@ html {
   font-size: 14px; /* on the drawing: sized with the drawing, not with the phone's text size */
   -webkit-text-size-adjust: none;
   text-size-adjust: none;
-  color: #fff;
+  color: var(--mi, #fff); /* white, or black on a light group colour (inkFor, V1.15.3 – the user chose B) */
   background: var(--mc, var(--brand));
   min-width: 28px;
   height: 28px;
@@ -3409,7 +3409,7 @@ input.pinin.pwin {
   gap: 10px;
   cursor: default;
 }
-.frow.phr span {
+.frow.phr > span:first-child {
   flex: 1;
   min-width: 0;
   /* V1.14.15: the text is the row's main thing – at the left and in the text colour (it took .frow span's look, for a
@@ -3419,16 +3419,6 @@ input.pinin.pwin {
   font-size: var(--fs-b);
   overflow-wrap: anywhere;
   line-height: var(--lh);
-}
-.pdelx {
-  border: 1px solid var(--line);
-  background: var(--surface);
-  border-radius: 50%;
-  width: 34px;
-  height: 34px;
-  flex: 0 0 auto;
-  color: var(--danger);
-  font-weight: 700;
 }
 .exinfo {
   list-style: none;
@@ -5343,7 +5333,7 @@ a.btn {
   border-radius: 999px;
   border: 1px solid var(--line);
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: var(--fs-xs); /* (13 px as among Kategorier and Grupper – it was 12 px under Snabbtexter; V1.15.3, A) */
 }
 /* V1.12.4: a picture's note about its scale, under its name */
 .pgcard .pgimgscale {
@@ -5481,8 +5471,12 @@ select,
   gap: 6px;
   flex: 0 0 auto;
 }
-.catitem .sbtn.more {
-  width: 44px;
+.rowmenu .sbtn {
+  white-space: nowrap; /* (Ändra and Radera never broken in two, V1.15.4) */
+}
+.catitem .sbtn.more,
+.frow.phr .sbtn.more {
+  width: 44px; /* (the quick texts' ⋯ as the categories', V1.15.4) */
   padding: 0;
   font-size: 20px;
   line-height: 1;
@@ -5565,7 +5559,7 @@ fieldset.ownerlock:disabled {
   display: grid;
   place-items: center;
   background: var(--cc);
-  color: #fff;
+  color: var(--ci, #fff); /* white or black after the colour (V1.15.3) */
   font-weight: 600;
   font-size: 13px;
   font-variant-numeric: tabular-nums;
@@ -5578,6 +5572,135 @@ fieldset.ownerlock:disabled {
 }
 .pbody small.pexp.changed {
   color: var(--tag-deep);
+}
+/* V1.15.3 (the user chose C in the accessibility review): every on/off choice is a switch, not a small box – the
+   settings, Exportera, Ritningsinställningar, Välj ritningar and Välj sidor (.check > input with role="switch", set in the code).
+   The checklist keeps its box (Åtgärdad/godkänd is a tick, not on/off). 44 × 26 px, the knob white, on = --tag. */
+.check > input[role="switch"] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 44px;
+  height: 26px;
+  margin: 0;
+  border-radius: 13px;
+  background: var(--line);
+  box-shadow: inset 0 0 0 1px var(--muted);
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.check > input[role="switch"]::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  transition: left 0.15s;
+}
+.check > input[role="switch"]:checked {
+  background: var(--tag);
+  box-shadow: none;
+}
+.check > input[role="switch"]:checked::after {
+  left: 21px;
+}
+.check > input[role="switch"]:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.check > input[role="switch"]:focus-visible {
+  outline: 2px solid var(--tag);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .check > input[role="switch"],
+  .check > input[role="switch"]::after {
+    transition: none;
+  }
+}
+.noanim .check > input[role="switch"],
+.noanim .check > input[role="switch"]::after {
+  transition: none;
+}
+/* V1.15.4: a quick text being changed – the field over the whole row, Avbryt and Spara under it (43 phraseRow) */
+.frow.phr.editing {
+  display: block;
+}
+.phedit {
+  display: grid;
+  gap: 8px;
+}
+.phedit input {
+  width: 100%;
+}
+/* V1.15.4 (the user chose A in the look review): Välj ritningar in two columns – the pictures still to be told apart,
+   the list about 60 % shorter; a file's name over its drawings spans both. (Välj sidor, 45b, keeps one column: its
+   cards have the scale.) */
+#expick .pglist,
+#acpick .pglist {
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+#expick .pgfile,
+#acpick .pgfile {
+  grid-column: 1 / -1;
+}
+#expick .pgthumb,
+#acpick .pgthumb {
+  min-height: 84px;
+}
+#expick .pgthumb canvas,
+#acpick .pgthumb canvas {
+  max-height: 110px;
+}
+#expick .pgcard .check,
+#acpick .pgcard .check {
+  min-width: 0;
+}
+#expick .pgcard .check span,
+#acpick .pgcard .check span {
+  overflow-wrap: anywhere;
+}
+/* a drawing without a drawing: a dashed empty place in the card's own colour, not a white paper that lights up in the
+   dark (V1.15.4, the user chose A) */
+.pgthumb.none {
+  background: transparent;
+  border-style: dashed;
+}
+.pgthumb.none .muted {
+  color: var(--muted);
+}
+/* V1.15.9 Samma brist på flera ställen: the places of a deficiency in its sheet (3a, 3b) – in the group's colour as the
+   numbers on the drawing, this place filled */
+.spottags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.spottag {
+  border: 1.5px solid var(--cc);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-weight: 700;
+  font-size: var(--fs-s);
+  color: var(--ink);
+}
+.spottag.on {
+  background: var(--cc);
+  color: var(--ci, #fff);
+}
+.spots .spotq {
+  width: 100%;
+}
+.spotpick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 </style>
 

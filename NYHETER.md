@@ -10,6 +10,12 @@ _Inget än._
 
 ---
 
+## V1.17.5 (2026-12-07)
+
+- **Självtestet öppnar och stänger telefonens kamera:** 50 gånger på Tung, 15 på Normal och 3 på Snabb (Android-appen). Det är när kameran öppnas som telefonen oftast har stängt appen, och det kunde testet inte pröva förut. Inget foto tas. Rapporten säger hur lång tid varje gång tog och appens och telefonens minne före, som mest och efter. Stänger telefonen appen under provet står det i Diagnosverktyget vilken gång det var.
+
+---
+
 ## V1.17.4 (2026-12-06)
 
 - **Självtestet mäter Android-delens minne:** nytt steg ”Minnesgräns för Android-delen” som säger vilken gräns telefonen gav appen och säger ifrån om den inte fick den större, och en rad överst om hur mycket av gränsen Android-delen använde som mest under testet (V1.17.4).

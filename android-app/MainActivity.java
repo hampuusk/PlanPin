@@ -74,6 +74,9 @@ import java.io.IOException;
  *    long the app's process has run. And of each time the app ended: which of its processes, and how. Android's own
  *    words and numbers only – no accounts, no ids of the phone or the user, no files; read on request, kept nowhere,
  *    sent nowhere.
+ *
+ * 8. For Självtest (V1.17.5): the phone's camera opened and closed again, without a photo being taken (cameraProbe) –
+ *    how long it took and whether the app was left for it. Nothing is written, kept or sent.
  */
 public class MainActivity extends BridgeActivity {
 
@@ -130,6 +133,81 @@ public class MainActivity extends BridgeActivity {
                 r.put("ok", false);
             }
             call.resolve(r);
+        }
+
+        /**
+         * V1.17.5 (the user), for Självtest: the phone's camera is opened as when a photo is taken, left open for a
+         * moment and closed again – many times in a row. Opening the camera is when the phone has most often closed
+         * the app, and the test could not reach it. No photo is taken (nobody presses the button), nothing is
+         * written, kept or sent; the answer is how long it took and whether the app really was left for the camera.
+         */
+        static final int CAM_PROBE = 7411;
+        static PluginCall probeCall;
+        static long probeAt;
+        static boolean probeLeft;
+
+        @PluginMethod
+        public void cameraProbe(final PluginCall call) {
+            final int ms = Math.max(300, Math.min(5000, call.getInt("ms", 1200)));
+            if (probeCall != null) {
+                call.reject("busy");
+                return;
+            }
+            final Intent in = new Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE);
+            try {
+                if (in.resolveActivity(getContext().getPackageManager()) == null) {
+                    call.reject("no camera");
+                    return;
+                }
+            } catch (RuntimeException e) {
+                call.reject("no camera");
+                return;
+            }
+            probeCall = call;
+            probeLeft = false;
+            probeAt = SystemClock.elapsedRealtime();
+            getActivity().runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        getActivity().startActivityForResult(in, CAM_PROBE);
+                    } catch (RuntimeException e) {
+                        // not allowed, or no camera app that answers
+                        PluginCall c = probeCall;
+                        probeCall = null;
+                        if (c != null) c.reject("unavailable");
+                        return;
+                    }
+                    new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(new Runnable() {
+                        @Override
+                        public void run() {
+                            try {
+                                getActivity().finishActivity(CAM_PROBE);
+                            } catch (RuntimeException e) {
+                                // the camera is then closed by hand
+                            }
+                        }
+                    }, ms);
+                }
+            });
+        }
+
+        @Override
+        protected void handleOnPause() {
+            super.handleOnPause();
+            if (probeCall != null) probeLeft = true;
+        }
+
+        @Override
+        protected void handleOnResume() {
+            super.handleOnResume();
+            PluginCall c = probeCall;
+            if (c == null || !probeLeft) return; // (a resume before the camera has taken over is not the way back)
+            probeCall = null;
+            JSObject r = new JSObject();
+            r.put("ms", SystemClock.elapsedRealtime() - probeAt);
+            r.put("opened", true);
+            c.resolve(r);
         }
 
         /** The phone's memory and the app's own use of it, in bytes (pss: what the app holds, shared parts split). */

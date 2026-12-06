@@ -149,6 +149,8 @@ public class MainActivity extends BridgeActivity {
                 r.put("pss", (long) dm.getTotalPss() * 1024L);
                 r.put("classMb", am.getMemoryClass());
                 r.put("largeClassMb", am.getLargeMemoryClass());
+                r.put("heapMb", (int) (Runtime.getRuntime().maxMemory() / (1024L * 1024L))); // (V1.17.4: the limit that holds for this app now)
+                r.put("heapUsedMb", (int) ((Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()) / (1024L * 1024L))); // (how much of it is in use)
                 call.resolve(r);
             } catch (RuntimeException e) {
                 call.reject("unavailable");

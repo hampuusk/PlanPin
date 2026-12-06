@@ -8,6 +8,20 @@ Vad som är nytt eller ändrat i varje version som laddats upp till GitHub, nyas
 
 _Inget än._
 
+---
+
+## V1.17.4 (2026-12-06)
+
+- **Självtestet mäter Android-delens minne:** nytt steg ”Minnesgräns för Android-delen” som säger vilken gräns telefonen gav appen och säger ifrån om den inte fick den större, och en rad överst om hur mycket av gränsen Android-delen använde som mest under testet (V1.17.4).
+- **Ett besked över en hög ruta täcker inte längre rubriken:** når rutan (till exempel objektets) upp till uppdragets namn står beskedet ovanför rutans knappar i stället – till exempel ”Objekt 1a sparades automatiskt” när du byter plats med brickorna (V1.17.1).
+- **Knappen ⋯ efter platserna (1a, 1b …):** öppnar menyn med Gör till eget objekt och Gör alla till egna objekt för platsen du har öppen. Att hålla på en plats fungerar som förut (V1.17.1).
+- **Platsmenyn har knappar** som menyn för en flik, i stället för textrader (V1.17.1).
+- **Klar är en knapp** när du väljer objekt i listan (V1.17.1).
+- **Android-appen ber telefonen om mer minne:** appen räknas nu som stor app och får telefonens större minnesgräns för sin Android-del (512 MB i stället för 256 på en Samsung S22). Det ger marginal när foton, säkerhetskopior och exporter sparas. Diagnosverktyget visar vilken gräns som gäller (V1.17.4).
+- **Samma avstånd i alla rutor:** några rutor (bland annat Checklista, Diagnos, Utseende och Samarbeta) hade lite tätare eller glesare mellan sina delar än de andra – nu är det lika överallt (V1.17.3).
+- **Hjälptexter med ”Läs mer” står tätt igen:** länken gjorde sin rad dubbelt så hög, så två rader i samma stycke såg ut som två stycken och en enradig text hamnade långt under rubriken (V1.17.2).
+- **Excel-listan har inte längre kolumnerna Läge X och Läge Y** – var på ritningen ett objekt sitter i procent sa inget till den som läser listan (V1.17.1).
+
 ## V1.17 (2026-12-06)
 
 - **Välj objekt i hela fliken:** när du väljer flera objekt i listan visas flikens alla ritningar med en rubrik för varje, och Grupp, Kategori, Prioritering och Radera gäller alla valda (V1.16.1).

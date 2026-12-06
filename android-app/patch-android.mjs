@@ -31,6 +31,9 @@ attr("android:fullBackupContent", "false");
 attr("android:dataExtractionRules", "@xml/data_extraction_rules"); // Android 12+: no cloud backup and no device-to-device transfer
 attr("android:requestLegacyExternalStorage", "true");             // Android 10: save in Dokument/Bilder like older versions
 attr("android:usesCleartextTraffic", "false");
+// V1.17.4 (the user): the app counts as a large app – the limit of its Android part is the phone's larger one (512 MB instead
+// of 256 on the user's phone). Margin for what goes through the Android part: photos to the gallery, the automatic copy, saved exports
+attr("android:largeHeap", "true");
 // no plugin library may bring the internet permission back when Android merges the manifests
 if (!/xmlns:tools=/.test(m)) m = m.replace("<manifest", '<manifest xmlns:tools="http://schemas.android.com/tools"');
 if (!/INTERNET" tools:node="remove"/.test(m)) m = m.replace("</manifest>", '    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />\n</manifest>');

@@ -5730,17 +5730,30 @@ button.spottag {
 .spotmenu {
   justify-self: start;
   display: grid;
-  gap: 2px;
-  padding: 6px;
+  gap: 8px;
+  padding: 10px;
   border-radius: 12px;
   background: var(--surface);
   border: 1px solid var(--line);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
 }
-.spotmenu .linkbtn {
-  text-align: left;
-  padding: 10px 12px;
+.spotmenu .btn {
   min-height: 44px;
+}
+/* V1.17.1 (2B): the button for the shown place's menu, after the places */
+.spotmore {
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  padding: 0 14px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font: inherit;
+  font-weight: 700;
+  font-size: var(--fs-s);
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
 }
 .spots #spotadd {
   justify-self: start;
@@ -5757,6 +5770,26 @@ button.spottag {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+}
+/* V1.17.2 (the user): "Läs mer" stands in running text. As a 44 px high button it made its line 44 px high – two
+   lines of one paragraph looked like two paragraphs, and a one-line help text stood far below its heading. The word
+   is as high as the text; the place to press is still 44 px, laid around it. */
+.linkbtn.morebtn {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  font-size: inherit;
+  line-height: inherit;
+  position: relative;
+}
+.linkbtn.morebtn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 44px;
+  transform: translateY(-50%);
 }
 </style>
 

@@ -4,6 +4,48 @@ Vad som är nytt eller ändrat i varje version som laddats upp till GitHub, nyas
 
 ---
 
+## Kommande
+
+_Inget än._
+
+## V1.17 (2026-12-06)
+
+- **Välj objekt i hela fliken:** när du väljer flera objekt i listan visas flikens alla ritningar med en rubrik för varje, och Grupp, Kategori, Prioritering och Radera gäller alla valda (V1.16.1).
+- **Ett objekt eller en checkpunkt vid skärmens högra kant går att hålla och flytta** (V1.16.1).
+- **Ritningen blir skarp även medan vyn flyttas** under ett objekt du håller vid kanten (V1.16.1).
+- **Layoutkontrollen i Diagnos säger vad den hittade med namnet på skärmen**, till exempel ”Mät” (#measbtn) (V1.16.1).
+- **En PDF-export avbryts inte längre av ett felaktigt tal** i en del av ritningen – den delen lämnas bort och Diagnos säger vilken (V1.16.1).
+- **Rättat: Numrering I ritningsordning** i exporten delade upp en brist på flera platser (1a, 1b) i egna nummer. Nu håller bristen ihop och får numret där dess första plats står (V1.16.1).
+- **Objektlistan behåller zoomen:** är du inzoomad när du öppnar eller stänger listan zoomas ritningen inte längre ut – den står still och listan glider in från sidan (V1.16.1).
+- **Gör en plats till eget objekt:** håll på en plats (1a, 1b …) i objektets ruta och välj Gör till eget objekt, eller Gör alla till egna objekt. Det nya objektet får numret direkt efter bristen, de andra platserna får nya bokstäver och objekten efter flyttas upp ett. Beskrivning, kategori, grupp, prioritering och foton följer med. Ångra finns i beskedet (V1.16.1).
+- **Tangentbordet lägger sig inte längre över rutan:** en liten ruta med ett textfält (Ny anteckning, Spara mätning, Ändra snabbtext) visas först när tangentbordet är uppe, direkt ovanför det, i stället för att först hamna bakom tangentbordet och sedan flyttas. Kommer inget tangentbord visas rutan ändå efter en kort stund, och efter det väntar appen inte fler gånger. Rättat också: rutan för en ny anteckning kunde stängas direkt av samma tryck som öppnade den, och lämnade då en tom anteckning (V1.16.1).
+- **Rättat: en ny anteckning försvann direkt i webbappen** och rutan sa att den inte fanns längre. Nu sparas anteckningen när du skrivit texten och tryckt Spara (V1.16.1).
+- **Diagnos fångar alla fel som appen säger till om:** varje besked av typen ”Kunde inte spara …” skrivs nu också i Diagnos med vad som gick fel – tidigare stod 36 sådana fel bara på skärmen.
+- **Bedömningen i Diagnos säger till när den automatiska säkerhetskopian har misslyckats** det senaste dygnet, och hur många gånger (Android-appen).
+- **Självtestet provar mer:** att ett fel hamnar i Diagnos, att misslyckade automatiska kopior nämns i Bedömningen, att en ny anteckning inte sparas tom, hur tangentbordet sköts på telefonen, att zoomen behålls när objektlistan öppnas, val av objekt i hela fliken och att en plats kan göras till eget objekt.
+- **Diagnos loggar mer:** en ritningsändring som inte kunde sparas, och när lagringen läser in en äldre version av ett uppdrag än den som visas (V1.16.1).
+- **Tangentbordet öppnas inte direkt i Kalibrera skala och när du lägger till eller ändrar en kategori eller grupp:** det öppnas när du trycker i fältet. Spara mätning, Anteckning och Ändra snabbtext öppnar det som förut (V1.16.1).
+- **Rutan glider upp över tangentbordet** i stället för att hoppa när tangentbordet öppnas, och ner igen när det stängs (V1.16.1).
+- **Tangentbordet öppnas inte längre av sig självt när du skapar ett objekt:** trycket på ritningen kunde hamna i sökfältet under Samma brist som… när rutan öppnades under fingret, och då öppnades tangentbordet. Nu öppnas det bara när du själv trycker i ett fält (V1.16.1).
+- **Samma brist som… visar högst tre brister och har ett sökfält under:** utan sökning visas de tre senaste bristerna. När du skriver i fältet visas de tre som bäst matchar numret eller beskrivningen, och när fältet töms visas de tre senaste igen (V1.16.1).
+- **Appen stängs inte längre av den automatiska säkerhetskopian när kameran öppnas:** när appen gick i bakgrunden för kameran började den spara en kopia av uppdraget samtidigt som kameran behövde telefonens minne, och då stängde telefonen appen. Nu väntar kopian tills kameran, bildväljaren eller ett annat jobb är klart (V1.16.1).
+- **Automatisk säkerhetskopia av stora uppdrag fungerar igen:** ett uppdrag med många PDF-ritningar (en kopia på ca 60 MB) gick inte att spara – "Failed to allocate…". Kopian skrivs nu i delar (V1.16.1).
+- **Tillbaka till samma ritning:** när du går ut ur ett uppdrag och öppnar det igen kommer du till fliken och ritningen du var på senast. Stängs Android-appen medan du är i ett uppdrag – av dig eller av telefonen – öppnas uppdraget igen på samma ritning nästa gång appen startar (V1.16.1).
+- **Diagnosverktyget sparar det senaste dygnet:** händelser, fel, sessioner, frysningar, exporter, inläsningar och automatiska kopior sparas för hela det senaste dygnet (och minst lika många som förut), i stället för bara de senaste 150 händelserna, som kunde vara en halvtimme. Varje händelse och varje fel står på en egen rad med sin tid, även när samma sak händer flera gånger i rad – bara efter 20 gånger i rad inom en minut räknas resten (×n), så att något som går fel i en loop inte tränger undan resten av dygnet (V1.16.1).
+- **Exportera diagnosrapport:** ny knapp i Diagnosverktyget som ger hela dygnet som en textfil – spara den på telefonen eller dela den, precis som en export. Kopiera diagnos är kvar och ger som förut de senaste 150 händelserna, lagom att klistra in (V1.16.1).
+- **Ingen tom Förhandsvisning** när en säkerhetskopia eller diagnosrapport är klar att spara (V1.16.1).
+- **Förslagen när du skriver en beskrivning kommer bara från uppdraget du är i** (och dess snabbtexter) – inte längre från beskrivningar i dina andra uppdrag (V1.16.1).
+- **Raden Markerade områden i Ritningsinställningar visar läget:** Inget markerat, Ritningshuvud markerat, Byggnad markerad eller Ritningshuvud och byggnad markerade – förut stod det "Ritningshuvud och byggnad" också när inget var markerat (V1.16.1).
+- **Ett besked som "Objekt 1 sparat" försvinner när nästa ruta öppnas** i stället för att ligga kvar över uppdragets namn. Ett besked med Ångra står kvar (V1.16.1).
+- **Texterna kring Markerade områden och Kopiera markeringarna i obestämd form:** Markera byggnad, Ändra ritningshuvud, Ritningshuvud kopierat och så vidare (V1.16.1).
+- **Kortare texter i obestämd form i hela appen:** knappar, rubriker, besked och lägesrader, till exempel "Lås app", "Uppdrag raderat", "Export på engelska" och "Läser fil…". Felbesked och instruktioner i hela meningar är som förut (V1.16.1).
+- **Samma brist på flera platser har tydligare texter:** länken heter "+ Samma som objekt 1 (1b)" och texten under säger vad som är gemensamt för 1a, 1b och så vidare. I Excel heter kolumnen "Samma brist" (V1.16.1).
+- **Brickorna 1a, 1b går att trycka på:** de är större och öppnar den platsen. Det du ändrat sparas först (V1.16.1).
+- **Avstängda knappar är grå** med mörkgrå text i stället för halvgenomskinliga, så de går att läsa i solljus (V1.16.1).
+- **En flik med en ritning har egen rubrik** i Välj ritningar och Kopiera markeringar (V1.16.1).
+- **Kopiera markeringarna utan något markerat** förklarar det och har en knapp tillbaka till Markerade områden (V1.16.1).
+- **Diagnosverktyget säger när kamerans foto kom tillbaka** efter att telefonen stängt appen, i stället för att alltid säga att fotot gick förlorat (V1.16.1).
+
 ## V1.16 (2026-12-03)
 
 - **Kopiera ritningshuvud och byggnad till andra ritningar:** under Ritningsinställningar → Markerade områden finns Kopiera till andra ritningar…. Välj vad (ritningshuvudet, byggnaden eller båda) och vilka ritningar – i samma flik eller i andra flikar – i en lista som exportens Välj ritningar, där småbilderna visar var rutorna hamnar. Rutorna läggs på exakt samma ställe på papperet. En ritning med annat pappersformat, eller som redan har ett eget av det som kopieras, kan inte väljas och behåller sitt eget. Ångra finns direkt efteråt (V1.15.11).

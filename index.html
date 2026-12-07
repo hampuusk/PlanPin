@@ -2386,60 +2386,29 @@ body.typing .side .pickbar {
     }
   }
 }
-.movebar {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  right: 10px;
-  z-index: 7;
-  display: flex;
-  flex-wrap: wrap;
+/* V1.17.10 (the user chose B): a mode on the drawing (Skala, Markera, Flytta, Placera) says what to do in one sentence
+   in the foot, where Exportera stands, with its buttons beside it – the drawing stays free */
+.foot.movebar {
   align-items: center;
-  gap: 8px;
-  background: var(--ink);
-  color: var(--surface);
-  border-radius: 12px;
-  padding: 10px 12px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
 }
-.movebar span {
-  flex: 1 1 160px;
+.movebar .mtext {
+  flex: 1 1 auto;
+  min-width: 0;
   font-size: var(--fs-s);
   line-height: var(--lh);
-}
-.movebar b {
-  display: block;
-  font-size: var(--fs-b);
-}
-.movebar .sbtn {
-  flex: 0 0 auto;
-  padding: 8px 14px;
   color: var(--ink);
+  /* (V1.18: a checkpoint's own text can be 200 characters – at most two rows, the rest cut with …) */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
 }
-/* Avbryt and Klar stay together on one row, never split by the wrap */
-.movebar .mbtns {
-  display: flex;
-  gap: 8px;
+.foot.movebar .btn {
   flex: 0 0 auto;
-  margin-left: auto;
-}
-.movebar .areahint {
-  font-style: normal;
-}
-.movebar .sbtn:disabled {
-  opacity: 0.45;
-}
-.movebar .sbtn.ok {
-  background: var(--tag);
-  color: var(--tag-ink);
-  border-color: var(--tag);
-}
-.vp.with-side .movebar {
-  right: calc(var(--sidew) + 10px);
-}
-.vp.with-side.side-left .movebar {
-  right: 10px;
-  left: calc(var(--sidew) + 10px);
+  width: auto;
+  padding-inline: 18px;
 }
 .stage.moveon .mk:not(.moving) i {
   opacity: 0.35;
@@ -2722,9 +2691,6 @@ body.typing .side .pickbar {
 .muted {
   color: var(--muted);
   font-size: var(--fs-s);
-}
-.movebar .sbtn.danger {
-  color: var(--danger);
 }
 .mk i {
   white-space: nowrap;

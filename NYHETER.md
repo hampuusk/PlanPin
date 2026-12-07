@@ -10,6 +10,32 @@ _Inget än._
 
 ---
 
+## V1.18 (2026-12-07)
+
+- **Placera ett ställe till säger det bara en gång:** beskedet ”Tryck för att placera 1b” som låg ovanpå raden längst ned är borta – raden säger det redan. En lång checkpunktstext i raden kortas med … så att raden är högst två rader, och skärmläsaren läser upp meningen när läget börjar.
+- **Ritningen är fri när du kalibrerar, markerar, flyttar eller placerar:** den stora rutan överst på ritningen är borta. Vad du ska göra står i en kort mening i nederkanten, där Exportera annars står, med Avbryt och Klar bredvid (V1.17.10).
+- **Visa mer och Visa mindre:** hjälptexterna i rutorna har ”Visa mer” i stället för ”Läs mer”, och sist i den visade texten står ”Visa mindre”, som fäller ihop den igen (V1.17.9).
+- **Inställningen för täta objekt har fått ett tydligare namn:** ”Tätt placerade objekt krymper i ritningsvy” (Inställningar → Utseende och layout). Den gör samma sak som förut (V1.17.9).
+- **Fotonas namn i galleriet följer med till exporten:** ett foto du tar med appens kamera sparas i mobilens bilder med objektets nummer i namnet (”261207_Objekt 3-2_Skolan.jpg”). Får objektet ett annat nummer sedan – när du raderar ett objekt eller numrerar i ritningsordning – går fotot ändå att hitta (V1.17.8):
+  - **Excel-listan** har en kolumn ”Namn i galleriet” med varje fotos namn där – också medhjälparens foton i Samarbeta (med vems telefon de ligger i) och foton valda med Välj bild, när telefonen talar om deras namn.
+  - **PDF och Word** får en egen fil, ”… fotonyckel.pdf”, bredvid rapporten när något fotos nummer i galleriet inte längre stämmer. Nyckeln står aldrig i själva rapporten.
+  - Gäller foton tagna från och med den här versionen – äldre foton har inget sparat namn.
+
+---
+
+## V1.17.7 (2026-12-07)
+
+- **Självtestet prövar skyddet för den automatiska säkerhetskopian:** varje gång kameran öppnas i självtestet (Android-appen) får kopian något att göra och ombeds starta. Den ska vänta tills kameran är stängd, och rapporten säger om den gjorde det alla gångerna.
+- **Ny nivå Tung+ i självtestet:** som Tung, och sedan öppnas kameran 20 gånger till medan en kopia lika stor som uppdragets säkerhetskopia (runt 60 MB) skrivs samtidigt – förbi skyddet, med flit. Det var den kombinationen som stängde appen på ett platsbesök i december. Stänger telefonen appen under provet står det i Diagnosverktyget vilken gång det var, och testuppdraget tas bort vid nästa start. Inget foto tas och inget sparas.
+
+---
+
+## V1.17.6 (2026-12-07)
+
+- **Självtestet jämförs med förra körningen igen:** kameraprovet räknades som att appen legat i bakgrunden (1,4 s på 50 gånger), och då hoppades jämförelsen över. Tiden hos kameran räknas inte längre som bakgrund.
+
+---
+
 ## V1.17.5 (2026-12-07)
 
 - **Självtestet öppnar och stänger telefonens kamera:** 50 gånger på Tung, 15 på Normal och 3 på Snabb (Android-appen). Det är när kameran öppnas som telefonen oftast har stängt appen, och det kunde testet inte pröva förut. Inget foto tas. Rapporten säger hur lång tid varje gång tog och appens och telefonens minne före, som mest och efter. Stänger telefonen appen under provet står det i Diagnosverktyget vilken gång det var.

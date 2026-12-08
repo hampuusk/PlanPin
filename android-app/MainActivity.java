@@ -343,6 +343,16 @@ public class MainActivity extends BridgeActivity {
                                     len -= 16L * 1024L * 1024L; // (a little is kept back by the phone itself)
                                 }
                             }
+                            // V1.18.4 (the user's run: 1 kB was left, not the 25 MB asked for – a file this large takes
+                            // room of its own beside what it holds). What is left is measured, and the file made
+                            // shorter until that much really is free.
+                            for (int i = 0; i < 12 && got > 0; i++) {
+                                long now = new StatFs(getContext().getCacheDir().getPath()).getAvailableBytes();
+                                if (now >= leave) break;
+                                got = Math.max(0, got - (leave - now) - (long) i * 4L * 1024L * 1024L);
+                                raf.setLength(got);
+                                raf.getFD().sync();
+                            }
                         } finally {
                             raf.close();
                         }

@@ -1694,13 +1694,15 @@ textarea {
     0 10px 30px rgba(0, 0, 0, 0.16),
     0 2px 8px rgba(0, 0, 0, 0.08);
 }
-:root[data-theme="dark"] .addmenu {
+:root[data-theme="dark"] .addmenu,
+:root[data-theme="dark"] .dopts {
   box-shadow:
     0 12px 34px rgba(0, 0, 0, 0.6),
     0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .addmenu {
+  :root:not([data-theme="light"]) .addmenu,
+  :root:not([data-theme="light"]) .dopts {
     box-shadow:
       0 12px 34px rgba(0, 0, 0, 0.6),
       0 0 0 1px rgba(255, 255, 255, 0.06);
@@ -5760,6 +5762,105 @@ button.spottag {
 /* V1.18.2: Självtest – Extrem, the size of the test assignment: three choices as wide as each other */
 .sortseg.stxsize .seg {
   flex: 1 1 0;
+}
+
+/* ---------- a list of choices in the app's own look (V1.18.9, dropList in 19): the field with its arrow, and under
+   it the list in the same box as the menu at + Lägg till ---------- */
+.dlist {
+  display: contents; /* the field takes the select's place in its row; the list lies under the whole row */
+}
+.dbtn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex: 1 1 190px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 11px 12px;
+  font: inherit;
+  font-size: var(--fs-b);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  text-align: left;
+}
+.dbtn:disabled {
+  background: var(--off-bg);
+  color: var(--off-ink);
+}
+.dbtn.open {
+  border-color: var(--tag);
+  box-shadow: 0 0 0 2px var(--tag-soft);
+}
+.dbtn .dtext {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.dbtn .darrow {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin: 0 4px 4px;
+  border-right: 2.4px solid currentColor;
+  border-bottom: 2.4px solid currentColor;
+  transform: rotate(45deg);
+}
+.dbtn.open .darrow {
+  transform: rotate(-135deg);
+  margin: 4px 4px 0;
+}
+.dopts {
+  flex: 1 0 100%;
+  grid-column: 1 / -1;
+  order: 1;
+  padding: 6px;
+  display: grid;
+  background: var(--surface);
+  gap: 2px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.16),
+    0 2px 8px rgba(0, 0, 0, 0.08);
+  max-height: 292px; /* six rows and the edge of a seventh: there is more to roll to */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.dopts[hidden] {
+  display: none;
+}
+.dopt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-b);
+  color: var(--ink);
+  text-align: left;
+}
+.dopt.on {
+  background: var(--tag-soft);
+  font-weight: 700;
+}
+.dopt.on::after {
+  content: "✓";
+  color: var(--tag-deep);
+  font-weight: 700;
+}
+.field .row.scalerow {
+  flex-wrap: wrap;
+}
+.pgscale .pgabout {
+  order: 2;
 }
 </style>
 

@@ -10,6 +10,62 @@ _Inget än._
 
 ---
 
+## V1.18.9 (2026-12-08)
+
+- **Listorna har fått appens eget utseende.** Skala i Ritningsinställningar och Skala per sida i Välj sidor öppnade förut telefonens egen lista. Nu är det ett fält med en pil, och listan fälls ut under fältet i samma vita ruta som menyn vid + Lägg till. Det valda är markerat med färg och bock.
+- **Pappersformat: A0 finns med** bland valen (Auto, A0, A1, A2, A3, A4).
+- **Samma pappersformat på alla ritningar:** knappen *Använd A1 för alla PDF-ritningar* under valet ger alla PDF-ritningar i fliken samma format (eller i hela uppdraget, när ritningen inte ligger i en flik med flera PDF-ritningar). Appen frågar först. Bilder berörs inte.
+
+---
+
+## V1.18.8 (2026-12-08)
+
+- **Välj pappersformat själv för en PDF-ritning.** Under Ritningsinställningar → Pappersformat och symbolstorlek finns nu Auto (PDF:ens eget), A1, A2, A3 och A4. Det är till för en PDF som sparats på ett annat papper än ritningen gjordes för. Det valda formatet gäller sedan överallt: symbolernas storlek, skalan 1:n, Kopiera markeringar och ritningssidan i exporten, som blir det valda formatet. Valet ligger kvar vid Byt underlag och följer med i säkerhetskopian. Auto ger PDF:ens eget tillbaka. En kalibrerad skala påverkas inte.
+- Självtestet har ett nytt steg, *Eget pappersformat*.
+
+---
+
+## V1.18.7 (2026-12-08)
+
+- Rättat i självtestet: med 2000 objekt blir protokollet två filer (testets generella objekt gör 2001), och stegen *Exportera Word* och *Åtgärdad/godkänd checkpunkt* läste bara den första. De läser nu alla Word-filerna. Appens export var rätt hela tiden.
+
+---
+
+## V1.18.6 (2026-12-08)
+
+Efter Extrem-körningen med 2000 objekt (felet *Failed to write blobs (InvalidBlob)* med 2,5 GB ledigt):
+
+- **Nya foton och ritningar ligger inte längre kvar som kopia i minnet.** När bilden är sparad håller appen den sparade filen i stället. Förut låg varje nytt foto kvar i webbdelens minne tills appen startades om.
+- **En bild som telefonen vägrar spara försöks en gång till** från en ny kopia. Går det inte då heller står det i klartext: *Bilden kunde inte sparas – telefonen kunde inte läsa den. Försök igen.*
+- **Felet räknas inte längre som full lagring** (det gjorde det sedan V1.18.3).
+- Självtestet: steget *Objekt med foton* säger vid fel hur långt det kom, och rapporten säger om något foto gick in först vid andra försöket.
+
+---
+
+## V1.18.5 (2026-12-08)
+
+Självtestet:
+
+- **Kameraproven: två foton på samma ritning, sedan byte, och inzoomat** så att den skarpa bilden ur PDF:en finns i minnet när kameran öppnas.
+- **Tyngre testritningar på Tung och Extrem:** inskannad bakgrund, 15 000 linjer och 600 texter per sida – ungefär 4 MB per fil och tre gånger så tunga att rita som förut.
+- **Egen ritning och egna foton i Extrem:** två nya rader, *Ritningar i testet* och *Foton i testet* – testets egna eller en fil du väljer från telefonen. Din ritning (högst 6 sidor) och dina foton (högst 20) används i hela körningen. Inget sparas, och rapporten nämner aldrig filnamnen.
+- **Ny knapp: Prova med egen ritning** (under Prova med egna foton i Diagnos): läser in ritningen som ett tillfälligt uppdrag, visar varje sida, zoomar in, öppnar kameran på den och gör en PDF – sedan tas allt bort. Prova med egna foton finns kvar som förut.
+- Rättat i testet: steget *Håll fram* letar nu upp en tom plats där objektet faktiskt får plats att flyttas (föll på ritningar med tom kant upptill).
+
+---
+
+## V1.18.4 (2026-12-08)
+
+Självtestet, efter andra Extrem-körningen på telefonen:
+
+- **Kameraproven görs nu som på ett platsbesök:** från ritningsvyn, på en PDF-ritning med ett objekt öppet. Förut öppnades kameran från den vy testet råkade stå i, och då höll appen ingen ritning i minnet. Gäller alla nivåer.
+- **Lång körning i Extrem: välj 30, 60 eller 120 minuter.** Valet visas när Lång körning är påslaget. Rapporten säger nu minnets trend i MB per timme över alla varv, och om ökningen är mindre än svängningarna mellan varven.
+- **Rättat: provet Nästan full lagring lämnade 1 kB i stället för 25 MB.** Nu mäts det som är kvar, och filen kortas tills 25 MB verkligen är ledigt.
+- **Rättat: de avsiktliga stängningarna stod kvar som ”avbrutet” i Diagnos.**
+- **Rättat: minnet som provet Ont om minne fyllde låg kvar en stund efteråt** och gav siffran ”skriptet 1640 MB” vid senare exporter. Minnet fylls nu i en egen tråd som avslutas direkt när provet är klart.
+
+---
+
 ## V1.18.3 (2026-12-08)
 
 Fel som nivån Extrem i självtestet hittade på telefonen:

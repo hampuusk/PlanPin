@@ -29,6 +29,7 @@ import android.util.Base64;
 import android.util.DisplayMetrics;
 import android.webkit.WebView;
 import com.getcapacitor.BridgeActivity;
+import com.getcapacitor.BridgeWebViewClient;
 import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
@@ -83,6 +84,9 @@ import java.io.IOException;
  *
  * 10. For Självtest's level Extrem (V1.18.2): the app ended on purpose and started again (endSelf), and the storage
  *    filled with one file in the app's own cache and given back (fillSpace). Nothing is read or sent.
+ *
+ * 11. The web part taken away by Android, or crashed (V1.18.3, watchWebPart): noted – the time and which of the two,
+ *    the ten latest, in the app's own preferences – and the app starts again by itself. Nothing is read or sent.
  */
 public class MainActivity extends BridgeActivity {
 
@@ -95,6 +99,50 @@ public class MainActivity extends BridgeActivity {
         if (again) setIntent(new Intent(Intent.ACTION_MAIN));
         registerPlugin(Phone.class); // before Capacitor starts, as its documentation says
         super.onCreate(savedInstanceState);
+        watchWebPart();
+    }
+
+    /**
+     * V1.18.3 (found by Självtest's level Extrem on the user's phone: "kraschade (inbyggd kod)" in the middle of an
+     * export). The web part of the app runs in a process of its own, which Android takes away when memory runs short
+     * (or which can crash). An app that has not said how it handles that is closed by Android on the spot – to the
+     * user, a crash. Now the app handles it: what happened is noted (when, and whether it was a crash or Android
+     * taking it), and the app starts again by itself; everything saved is still there. Twice within 20 seconds it
+     * is left to Android as before, so the app can never go round in a loop of restarts.
+     */
+    static final String GONE = "planpin-webpart";
+
+    private void watchWebPart() {
+        try {
+            if (Build.VERSION.SDK_INT < 26 || getBridge() == null || getBridge().getWebView() == null) return;
+            getBridge().getWebView().setWebViewClient(new BridgeWebViewClient(getBridge()) {
+                @Override
+                @android.annotation.TargetApi(26)
+                public boolean onRenderProcessGone(WebView view, android.webkit.RenderProcessGoneDetail detail) {
+                    try {
+                        android.content.SharedPreferences sp = getSharedPreferences(GONE, Context.MODE_PRIVATE);
+                        long now = System.currentTimeMillis(), last = sp.getLong("t", 0);
+                        String list = sp.getString("list", "");
+                        String[] old = list.length() == 0 ? new String[0] : list.split(";");
+                        StringBuilder sb = new StringBuilder(now + (detail.didCrash() ? ",1" : ",0"));
+                        for (int i = 0; i < old.length && i < 9; i++) sb.append(';').append(old[i]);
+                        sp.edit().putLong("t", now).putString("list", sb.toString()).commit();
+                        if (now - last < 20000) return false; // twice in a row: as before, Android closes the app
+                        Intent in = getPackageManager().getLaunchIntentForPackage(getPackageName());
+                        if (in == null || in.getComponent() == null) return false;
+                        Intent re = Intent.makeRestartActivityTask(in.getComponent());
+                        re.setPackage(getPackageName());
+                        startActivity(re);
+                        Runtime.getRuntime().exit(0);
+                        return true;
+                    } catch (RuntimeException e) {
+                        return false;
+                    }
+                }
+            });
+        } catch (RuntimeException e) {
+            // the app then behaves as before this version
+        }
     }
 
     /** The free and the total room, in bytes, of the storage the app's own data is kept in. */
@@ -412,6 +460,23 @@ public class MainActivity extends BridgeActivity {
                 JSObject r = new JSObject();
                 r.put("api", Build.VERSION.SDK_INT);
                 r.put("list", list);
+                // V1.18.3: the times the web part was taken away and the app started again by itself (newest first)
+                JSArray gone = new JSArray();
+                String gs = getContext().getSharedPreferences(GONE, Context.MODE_PRIVATE).getString("list", "");
+                if (gs.length() > 0)
+                    for (String g : gs.split(";")) {
+                        String[] a = g.split(",");
+                        if (a.length != 2) continue;
+                        try {
+                            JSObject o = new JSObject();
+                            o.put("t", Long.parseLong(a[0]));
+                            o.put("crash", "1".equals(a[1]));
+                            gone.put(o);
+                        } catch (NumberFormatException e) {
+                            // skipped
+                        }
+                    }
+                r.put("gone", gone);
                 call.resolve(r);
             } catch (RuntimeException e) {
                 call.reject("unavailable");

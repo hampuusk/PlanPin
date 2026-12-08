@@ -10,6 +10,17 @@ _Inget än._
 
 ---
 
+## V1.18.3 (2026-12-08)
+
+Fel som nivån Extrem i självtestet hittade på telefonen:
+
+- **Rättat: appens minne växte för varje export, förhandsvisning och inläst PDF.** PDF-läsaren i appen stängde aldrig de PDF:er den hade läst – varje ritning i en export, varje förhandsvisning och varje fil vald i Ny ritning lämnade kvar en egen tråd med en kopia av filen tills appen stängdes. Efter många exporter tog minnet slut och Android stängde appen. Nu stängs varje PDF när den är läst.
+- **Appen startar om sig själv i stället för att krascha när Android tar bort dess webbdel.** Det händer när telefonen har ont om minne. Förut stängdes appen direkt. Nu startar den om, säger varför, och det står i Diagnos under Avslut och avbrutna jobb. Det som var sparat finns kvar; det du just skrev i en öppen ruta kan gå förlorat. Händer det två gånger inom 20 sekunder stängs appen som förut.
+- **Rättat: full lagring kändes inte igen.** När telefonens lagring var full fick du ett allmänt fel i stället för beskedet att lagringen är full.
+- **Självtestet Extrem:** provet Ont om minne vet nu vid hur mycket Android stängde appen, säger det och gör om provet med mindre. Rapporten har med mätningarna från före omstarterna och säger hela tiden från start till slut. De avsiktliga stängningarna står inte längre som avbrutna jobb.
+
+---
+
 ## V1.18.2 (2026-12-08)
 
 - **Ny nivå Extrem i självtestet, i stället för Tung+** (Inställningar → Diagnosverktyg): allt som Tung gör, på ett stort testuppdrag, och sedan prov för ovanliga fall. Före start väljer du storlek (500, 1000 eller 2000 objekt med två foton var) och vilka prov som ska med (V1.18.2):

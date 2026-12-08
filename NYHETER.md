@@ -10,6 +10,31 @@ _Inget än._
 
 ---
 
+## V1.18.2 (2026-12-08)
+
+- **Ny nivå Extrem i självtestet, i stället för Tung+** (Inställningar → Diagnosverktyg): allt som Tung gör, på ett stort testuppdrag, och sedan prov för ovanliga fall. Före start väljer du storlek (500, 1000 eller 2000 objekt med två foton var) och vilka prov som ska med (V1.18.2):
+  - **Appen stängs mitt i en sparning** – fem gånger, och öppnas igen av sig själv. Uppdraget ska vara helt varje gång. Kommer appen inte tillbaka öppnar du den själv, så fortsätter testet.
+  - **Ont om minne** – minnet fylls tills telefonen har lite kvar, och sedan sparas ett foto, exporteras en PDF och öppnas kameran.
+  - **Nästan full lagring** – lagringen fylls tills 25 MB är kvar. En kopia som inte får plats ska nekas utan att lämna en halv fil, och appen ska spara som vanligt när platsen är tillbaka.
+  - **Allt på en gång** – kopia, export, kamera och foton samtidigt.
+  - **Ut och in ur appen 100 gånger** – uppdraget kontrolleras under tiden.
+  - **Lång körning** (25 minuter, av från början) – mäter om appens minne växer.
+  - **Trasig data** (av från början) – ett foto som saknas och en post med skräp ska upptäckas.
+  - Det som Tung+ gjorde (kameran medan en stor kopia skrivs) ingår.
+  - Rapporten börjar med svagaste punkten och proven för sig. Stängs appen under ett prov står det som FEL och nästa prov körs när appen öppnas igen. Är batteriet lågt varnar appen före start, och under 15 % utan laddare avslutas testet i ordning.
+  - Bara testuppdraget rörs och det tas bort efteråt. Inget foto hamnar i mobilens bilder och inget lämnar telefonen. Proven som stänger appen, fyller lagringen och går ut och in ur appen finns bara i Android-appen.
+- **Rättat: självtestet sa ”rapporten innehöll text ur uppdraget”** efter att ett tidigare självtest hade avbrutits av telefonen. Det var testets eget namn i listan över avbrutna jobb (V1.18.2).
+
+---
+
+## V1.18.1 (2026-12-07)
+
+- **Telefonen somnar inte under självtestet eller en export:** Android-appen håller nu själv skärmen tänd så länge jobbet går, också i batterisparläge och efter att kameran varit öppen. Förut kunde låset släppa så fort appen doldes ett ögonblick. Ingen ny behörighet behövs (V1.18.1).
+- **Självtestet väntar på att appen är framme innan kameran öppnas:** ligger appen bakom något annat eller är skärmen släckt väntar kameraproven upp till en minut. Kommer appen inte fram står det ”prövades inte” (EJ) i rapporten i stället för FEL, och sammanfattningen säger hur många steg som inte prövades (V1.18.1).
+- **Rättat: ett kameraprov som aldrig fick svar** låg kvar och fick nästa steg att falla med ”busy” (V1.18.1).
+
+---
+
 ## V1.18 (2026-12-07)
 
 - **Placera ett ställe till säger det bara en gång:** beskedet ”Tryck för att placera 1b” som låg ovanpå raden längst ned är borta – raden säger det redan. En lång checkpunktstext i raden kortas med … så att raden är högst två rader, och skärmläsaren läser upp meningen när läget börjar.

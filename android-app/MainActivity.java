@@ -77,6 +77,12 @@ import java.io.IOException;
  *
  * 8. For Självtest (V1.17.5): the phone's camera opened and closed again, without a photo being taken (cameraProbe) –
  *    how long it took and whether the app was left for it. Nothing is written, kept or sent.
+ *
+ * 9. The screen kept on while a long job runs (V1.18.1, keepScreen): a flag on the app's own window, set when Självtest
+ *    or an export starts and cleared when it ends. No permission, nothing kept or sent.
+ *
+ * 10. For Självtest's level Extrem (V1.18.2): the app ended on purpose and started again (endSelf), and the storage
+ *    filled with one file in the app's own cache and given back (fillSpace). Nothing is read or sent.
  */
 public class MainActivity extends BridgeActivity {
 
@@ -149,6 +155,13 @@ public class MainActivity extends BridgeActivity {
         @PluginMethod
         public void cameraProbe(final PluginCall call) {
             final int ms = Math.max(300, Math.min(5000, call.getInt("ms", 1200)));
+            // V1.18.1 (the user's run): a probe that never got its camera (the app was not in front) was left
+            // standing, and the next step was answered "busy". One left for longer than it could take is let go.
+            if (probeCall != null && SystemClock.elapsedRealtime() - probeAt > 20000) {
+                PluginCall old = probeCall;
+                probeCall = null;
+                old.reject("no answer");
+            }
             if (probeCall != null) {
                 call.reject("busy");
                 return;
@@ -188,6 +201,140 @@ public class MainActivity extends BridgeActivity {
                             }
                         }
                     }, ms);
+                    // (V1.18.1) no camera and no way back within the time: the call is answered and let go
+                    new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(new Runnable() {
+                        @Override
+                        public void run() {
+                            if (probeCall != call) return;
+                            probeCall = null;
+                            try {
+                                getActivity().finishActivity(CAM_PROBE);
+                            } catch (RuntimeException e) {
+                                // nothing was open
+                            }
+                            call.reject("no answer");
+                        }
+                    }, ms + 15000);
+                }
+            });
+        }
+
+        /**
+         * V1.18.2 (the user, Självtest's level Extrem): the app is ended on purpose, a moment after it was asked to –
+         * in the middle of a save of the test assignment – as when the phone itself closes an app. It is started again
+         * first, so the test goes on by itself; where the phone does not allow that, the user opens the app. Nothing
+         * is written, kept or sent.
+         */
+        @PluginMethod
+        public void endSelf(final PluginCall call) {
+            final int after = Math.max(0, Math.min(2000, call.getInt("after", 0)));
+            final boolean restart = !Boolean.FALSE.equals(call.getBoolean("restart", true));
+            new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        if (restart) {
+                            Context c = getContext();
+                            Intent in = c.getPackageManager().getLaunchIntentForPackage(c.getPackageName());
+                            if (in != null && in.getComponent() != null) {
+                                Intent re = Intent.makeRestartActivityTask(in.getComponent());
+                                re.setPackage(c.getPackageName());
+                                c.startActivity(re);
+                            }
+                        }
+                    } catch (RuntimeException e) {
+                        // not allowed here: the user opens the app, and the test goes on from there
+                    }
+                    Runtime.getRuntime().exit(0);
+                }
+            }, after);
+        }
+
+        /**
+         * V1.18.2 (Självtest's level Extrem): the phone's storage filled until only a little is left, with one file in
+         * the app's own cache – the space is taken at once without being written, so nothing wears on the storage –
+         * and given back again (free). The file is also removed every time the app starts. Nothing is read or sent.
+         */
+        static final String FILL = "planpin-sjalvtest-fyll.bin";
+
+        @Override
+        public void load() {
+            super.load();
+            try {
+                new java.io.File(getContext().getCacheDir(), FILL).delete();
+            } catch (RuntimeException e) {
+                // nothing to remove
+            }
+        }
+
+        @PluginMethod
+        public void fillSpace(PluginCall call) {
+            java.io.File f = new java.io.File(getContext().getCacheDir(), FILL);
+            boolean free = Boolean.TRUE.equals(call.getBoolean("free", false));
+            JSObject r = new JSObject();
+            try {
+                if (f.exists()) f.delete();
+                if (!free) {
+                    long leave = Math.max(5, Math.min(2000, call.getInt("leaveMb", 25))) * 1024L * 1024L;
+                    long len = new StatFs(getContext().getCacheDir().getPath()).getAvailableBytes() - leave;
+                    long got = 0;
+                    boolean can = true;
+                    if (len > 0) {
+                        java.io.RandomAccessFile raf = new java.io.RandomAccessFile(f, "rw");
+                        try {
+                            for (int i = 0; i < 64 && len > 1024L * 1024L; i++) {
+                                try {
+                                    android.system.Os.posix_fallocate(raf.getFD(), 0, len);
+                                    got = len;
+                                    break;
+                                } catch (android.system.ErrnoException e) {
+                                    if (e.errno != android.system.OsConstants.ENOSPC) {
+                                        can = false; // this storage cannot be filled this way
+                                        break;
+                                    }
+                                    len -= 16L * 1024L * 1024L; // (a little is kept back by the phone itself)
+                                }
+                            }
+                        } finally {
+                            raf.close();
+                        }
+                    }
+                    if (got == 0) f.delete();
+                    r.put("filled", got);
+                    r.put("can", can);
+                }
+                r.put("free", new StatFs(getContext().getCacheDir().getPath()).getAvailableBytes());
+                call.resolve(r);
+            } catch (IOException | RuntimeException e) {
+                try {
+                    f.delete();
+                } catch (RuntimeException x) {
+                    // left for the next start
+                }
+                call.reject("unavailable");
+            }
+        }
+
+        /**
+         * V1.18.1 (the user: the phone is not to fall asleep while Självtest runs): the app's window keeps the screen
+         * on while a long job runs (Självtest, an export) and lets go after. A flag on the app's own window – no
+         * permission, nothing kept; it holds through battery saving and when the app comes back from the camera.
+         */
+        @PluginMethod
+        public void keepScreen(final PluginCall call) {
+            final boolean on = Boolean.TRUE.equals(call.getBoolean("on", false));
+            getActivity().runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        if (on) getActivity().getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                        else getActivity().getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                        JSObject r = new JSObject();
+                        r.put("on", on);
+                        call.resolve(r);
+                    } catch (RuntimeException e) {
+                        call.reject("unavailable");
+                    }
                 }
             });
         }

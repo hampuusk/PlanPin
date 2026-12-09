@@ -10,6 +10,17 @@ _Inget än._
 
 ---
 
+## V1.19 (2026-12-09)
+
+Samlar V1.18.1–V1.18.11. Det nya sedan V1.18.9:
+
+- **Orsaken till bildfelen efter Extrem är hittad och rättad.** Efter provet *Nästan full lagring* föll allt som kom efter med *Failed to write blobs (InvalidBlob)* eller *kunde inte läsas*, och nästa test också, tills appen stängdes helt. Provet fyller telefonen, och när telefonen är full medan appen är öppen slutar webbdelen att lägga stora bilder i filer – det gäller sedan tills appen startas om. Extrem startar nu om appen av sig själv efter det provet och fortsätter, som efter *Appen stängs mitt i en sparning*.
+- **Om det händer i vardagen** (telefonens lagring blir full medan appen är öppen, och en ny bild sedan inte går att spara): appen förklarar vad som hänt och frågar *Starta om appen?* – en gång. Det som redan är sparat finns kvar. I webbläsaren ber appen dig stänga och öppna den.
+- Extrem, *Ont om minne*: när Android stänger appens webbdel medan minnet är fyllt görs provet om med mindre, i stället för att stå som FEL.
+- Självtestet: i Tung och Extrem är nu bara de två första sidorna i varje testritning tunga (inskannad bakgrund, 15 000 linjer, 600 texter), resten lätta. Testerna tar ungefär lika lång tid som före V1.18.5. Vill du pröva hela tyngden av riktiga ritningar väljer du din egen ritning under *Ritningar i testet* i Extrem.
+
+---
+
 ## V1.18.9 (2026-12-08)
 
 - **Listorna har fått appens eget utseende.** Skala i Ritningsinställningar och Skala per sida i Välj sidor öppnade förut telefonens egen lista. Nu är det ett fält med en pil, och listan fälls ut under fältet i samma vita ruta som menyn vid + Lägg till. Det valda är markerat med färg och bock.

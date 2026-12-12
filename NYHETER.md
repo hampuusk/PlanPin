@@ -9,6 +9,16 @@ Vad som är nytt eller ändrat i varje version som laddats upp till GitHub, nyas
 
 ---
 
+## V1.20.12 (2026-12-12)
+
+- **Självtestets rapport kommer med hel.** Rapporten från Extrem kapades i slutet (tider, fel, minne och avslut föll bort). Nu säger varje export sina ritningar på en rad och nämner bara de tre som tog längst, rapporten får vara dubbelt så lång, och blir den ändå för lång tas rader bort ur exporternas detaljer – aldrig slutet.
+- **Jämförelsen med förra körningen** säger ”nytt steg” om ett steg som inte fanns eller inte prövades förra gången, i stället för miljontals procent.
+- **Snabbare export av mycket stora uppdrag.** När fotona ensamma är större än 20 MB skrivs filen en gång i stället för tre. Filen blir densamma.
+- **Välj ritningar** i stora uppdrag: att bocka av eller i en ritning går fortare (uppdraget numrerades om på prov för varje bock, också när numreringen inte var vald).
+
+
+---
+
 ## V1.20.11 (2026-12-12)
 
 - **Snabbare i stora uppdrag.** Att öppna och spara ett objekt gick trögt när uppdraget hade väldigt många objekt (över tusen) – appen räknade om listan över alla objekt om och om igen. Nu görs den en gång. Med 1 500 objekt går det ungefär åtta gånger fortare att öppna ett objekt och fem gånger fortare att spara.

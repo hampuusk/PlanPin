@@ -9,6 +9,30 @@ Vad som är nytt eller ändrat i varje version som laddats upp till GitHub, nyas
 
 ---
 
+## V1.20.11 (2026-12-12)
+
+- **Snabbare i stora uppdrag.** Att öppna och spara ett objekt gick trögt när uppdraget hade väldigt många objekt (över tusen) – appen räknade om listan över alla objekt om och om igen. Nu görs den en gång. Med 1 500 objekt går det ungefär åtta gånger fortare att öppna ett objekt och fem gånger fortare att spara.
+- **Granska-knappen är kort.** När förslag eller möjliga dubbletter väntar i Samarbeta står det ”Granska (3)” – förslag och dubbletter ihop – i stället för en lång text som gick på två rader bredvid Exportera.
+- **Skapa uppdrag** och **Lägg till flik** heter bara så, också när flera ritningar är valda (antalet står redan ovanför).
+- **Sortera** på startsidan: de fem valen är lika breda också på den smalaste telefonen (texten är ett snäpp mindre).
+- **Rubriken följer numret.** När ett ställe görs till eget objekt, eller ett objekt görs till samma brist som ett annat, visar rubriken det nya numret direkt, som brickan.
+- Ett besked (”Objekt 3 sparat”) försvinner när objektlistan öppnas, så att det inte ligger över knapparna.
+- **Självtestet med egna foton och egen ritning:** testet kunde stanna efter en stund med ”Bilden gick inte att läsa” – telefonen slutar efter ett tag låta appen läsa en vald fil. Nu läses dina filer en gång när testet börjar, och testet arbetar sedan på kopior i minnet. En bild blir inte heller kvar om testet stannar mitt i ett objekt.
+- **Platta:** rutorna är bredare (760 px) och Välj ritningar visar tre ritningar per rad. När du flyttar ett objekt från dess ruta hamnar ritningen ovanför raden med Avbryt och Klar.
+- Inställningen heter nu **Håll still för att fästa** – den gäller allt du sätter ut på ritningen.
+- När du markerar ritningshuvud eller våningsplan säger raden längst ner hur: **Dra en ruta runt planet.**
+- Raden **Liknar …**: Samma brist som … står på en egen rad, de två andra knapparna är lika breda.
+- **Kategori** utan kategorier säger ”Inga kategorier än.” i stället för en tom rad.
+- **Markerade områden:** ritningshuvudet och ett ensamt våningsplan är nu rader med ⋯ (Ändra och Radera bakom), som våningsplanen i listan. Förut gick ”Ändra ritningshuvud” på två rader på telefonen.
+- **Radera checkpunkt** finns nu också hos medhjälparen i rutan som en checkpunkt på ritningen öppnar – som i checklistan.
+- Våningsplanets namn står inne i rutan medan du markerar, inte över hörnet.
+- **Skärmläsare:** i Slå ihop? hör rubrikerna ihop med sina val, och raden ”Liknar …” läses inte upp på nytt för varje bokstav.
+- **Checklistan:** om telefonen var full när en godkänd checkpunkt raderades kunde dess foton försvinna fast raderingen inte gick att spara. Nu tas fotona bort först när det är sparat.
+- Hela appens kod har mätts (vad som tar tid, vad som står dubbelt) och städats där det gav mest. Inget annat ska märkas i appen.
+
+
+---
+
 ## V1.20 (2026-12-12)
 
 Samlar V1.19.1–V1.19.28 och det som hittades vid paketeringens granskningar.

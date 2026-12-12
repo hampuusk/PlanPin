@@ -1353,7 +1353,8 @@ html {
 .sheetout {
   background: var(--surface);
   width: 100%;
-  max-width: 560px;
+  /* V1.20.10 (the user chose 13A): 760 px on a tablet (was 560) – less empty room at the sides */
+  max-width: 760px;
   max-height: 92%;
   /* --keep: the height of the sheet whose place this one took (standIn), so that it stands still; what is in it
      starts at the top */
@@ -2318,6 +2319,9 @@ textarea {
   margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
   padding: 2px max(16px, env(safe-area-inset-right, 0px)) 2px max(16px, env(safe-area-inset-left, 0px));
   scroll-padding-inline: 16px;
+}
+.cats.crow[hidden] {
+  display: none; /* (V1.20.10, 10B: no categories – "Inga kategorier än." stands in its place) */
 }
 .cats.crow::-webkit-scrollbar {
   display: none;
@@ -4435,8 +4439,10 @@ a.btn {
   flex: 1 1 100%;
 }
 .listhead .sortseg .seg {
-  padding-left: 4px;
-  padding-right: 4px;
+  padding-left: 2px;
+  padding-right: 2px;
+  font-size: var(--fs-xs); /* V1.20.2 (the user chose 4B, and asked: 13 px on every screen?): five choices share the row
+    equally also on a 320 px phone, where "Senaste" was wider than the others at 14 px */
 }
 /* A setting's explanation right under it, in line with its text */
 .field small.under {
@@ -5724,6 +5730,13 @@ fieldset.ownerlock:disabled {
   grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
+/* V1.20.10 (the user chose 13A): three columns where the sheet is wide enough */
+@media (min-width: 720px) {
+  #expick .pglist,
+  #acpick .pglist {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 #expick .pgfile,
 #acpick .pgfile {
   grid-column: 1 / -1;
@@ -5764,6 +5777,22 @@ fieldset.ownerlock:disabled {
 .spotacts .btn {
   flex: 1 0 max-content;
   max-width: 100%;
+}
+/* V1.20.10 (the user chose 9A): under "Liknar …" the main choice has the whole row, the two others share the next in
+   equal halves (regel 34) – one of two halves, or alone, likewise. (Gör … till eget objekt / Dela upp objektserien keep
+   their own way: side by side only when both fit on one line.) */
+.spotacts.likeacts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.spotacts.likeacts .btn {
+  min-width: 0;
+  padding-inline: 8px; /* (one line each also on the narrowest phone, 320 px) */
+}
+.spotacts.likeacts #likespot,
+.spotacts.likeacts .btn:only-child,
+.spotacts.likeacts #likespot + .btn:last-child {
+  grid-column: 1 / -1;
 }
 .spots .spotq {
   width: 100%;

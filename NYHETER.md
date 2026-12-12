@@ -6,7 +6,55 @@ Vad som är nytt eller ändrat i varje version som laddats upp till GitHub, nyas
 
 ## Kommande
 
-_Inget än._
+
+---
+
+## V1.20 (2026-12-12)
+
+Samlar V1.19.1–V1.19.28 och det som hittades vid paketeringens granskningar.
+
+- **Platta, medhjälpare och ägare:** också Skicka fil (medhjälparen) och Granska (ägaren, när förslag väntar) står uppe på en bred skärm.
+- **Platta, lägen på ritningen:** när Skala, Markera ritningshuvud eller våningsplan, eller Placera checkpunkt startas på en bred skärm passas ritningen in ovanför raden med Avbryt och Klar, så att ritningshuvudet inte hamnar under den.
+- **Rättat:** förhandsvisningens bilder i Exportera står nu i samma ordning som sidorna i filen (med två grupper på flera ritningar stod de i en annan ordning).
+- **Rättat:** en ändrad säkerhetskopia med halva nummer (till exempel 2,5) kunde läsas in som en plats långt ner bland bokstäverna (2ay). Ett sådant nummer blir nu ett eget objekt, som förut.
+- **Rättat:** ”Från Hjälparen” i Samarbetas förslag börjar med stor bokstav.
+- **Platta:** på en bred skärm (en platta eller en telefon på sidan) står Exportera uppe bredvid Ritning och Uppdrag, så ritningen får hela höjden. Den som hjälper till via Samarbeta får sin Skicka fil uppe på samma sätt. Knappen ”+ Nytt uppdrag” under listan på startsidan är lika bred som ett kort i stället för att gå över hela skärmen. På en vanlig telefon är allt som förut.
+- **Spara:** knappen som sparar ett objekt, en checkpunkt eller en skala heter nu bara Spara – numret står redan i rubriken. Den gick förut på två rader på smala telefoner.
+- **Tillbaka-länkar:** står alltid på en rad och kortas med … om de inte får plats.
+- **⋯ på en rad:** öppnar nu en liten ruta ovanför knappen med Ändra och Radera under varandra. Raden står kvar som den är – förut kunde ett långt namn tryckas ihop till en bokstav. Gäller kategorier, grupper, snabbtexter, checklistan och våningsplanen.
+- **Ändra checkpunkt:** i checklistan kan du nu ändra texten på en checkpunkt i efterhand – under ⋯ på raden, tillsammans med Radera (och Flytta för en som ligger på ritningen). Placera står kvar direkt på raden för en checkpunkt som inte är utplacerad.
+- **Snyggare och tydligare:** Objektstyp visar den valda som övriga val (orange kant, ingen svart knapp); Säkerhetskopia har tre knappar under varandra – Spara med lösenord, Spara utan lösenord och Avbryt; Diagnosverktygets knappar står på en rad och texten är större; sökfälten är lika höga som andra fält.
+- **Lättare att läsa och träffa:** fältens kanter syns tydligare, Ångra i beskedet är lättare att träffa, texten under PDF/Word/Excel och antalet på startsidans kort är tydligare, och Kalibrera skala har Avbryt i stället för Klar.
+- **Enhetligare texter:** det står Ändra överallt (inte Redigera), citat står inom ”…”, varje fras börjar med stor bokstav, startsidans kort visar nummer, datum och ritningar på var sin rad, kategorierna i objektlistan står som de är skrivna (inte VERSALER), och tipsrutan om objekt utan plats göms när objektlistan är öppen. Inställningarnas rader för Utseende och layout och Säkerhet och lagring använder samma ord som sidorna.
+- **Radera checkpunkt:** en checkpunkt på ritningen har nu Radera checkpunkt i sin ruta, precis som ett objekt har Radera objekt. Den tas bort ur checklistan och från ritningen.
+- **Flytta objekt borttagen:** du flyttar ett objekt genom att hålla kvar på det på ritningen. Ett objekt som inte ligger på ritningen har kvar Placera på ritning.
+- **Grupp och kategori på en rad:** i objektets ruta är grupperna och kategorierna nu en rad var som du sveper i sidled, i stället för många rader. Den valda står först, raden tonar ut i kanten när det finns fler, och + Ny grupp / + Ny kategori ligger på en egen rad under så att de alltid syns. Samma sak i Byt grupp och Byt kategori när du har valt flera objekt, och för Objektstyp i kontrolluppdrag.
+- **Rättat:** objektets nummer högst upp i objektets ruta (till exempel 14b) kunde dela sig på två eller tre rader när ritningens namn bredvid var långt. Nu står numret alltid på en rad och det är ritningens namn som får ge plats; samma sak i objektlistan och sidolistan.
+- **Prioritering:** fyra knappar som delar raden – 1, 2, 3 och Ingen. Med Ingen tar du bort en prioritering. Att trycka på den valda siffran igen gör ingenting längre.
+- **Valen i en rad delar bredden lika:** alla rader med val (till exempel Sortera, Ljust eller mörkt, Samma brist | Bara samma text) delar nu hela bredden lika – två hälften var, tre en tredjedel var.
+- **Rättat:** i Slå ihop liknande kunde ordet "null" stå i rutan när bristerna hade samma text.
+- **Batteribevakare:** Diagnosverktyg har en ny del, Batteri, som visar vad som drar: tid, förbrukning och appens eget arbete uppdelat på Ritningen, Objektets ruta, Export, Kameran, I bakgrunden med flera. Självtestets rapport visar batteriet per del och vilka steg som drog mest. Förbrukningen är hela telefonens (skärmen räknas med); processortiden är appens egen. Tid med laddaren i räknas inte. Noggrann mätning (mAh) kräver nästa version av Android-appen.
+- **Vilar i bakgrunden:** appens återkommande kontroller (lås, automatisk kopia, påminnelse, session) går inte längre när appen ligger i bakgrunden. Låset faller fortfarande när tiden är ute. När appen är stängd gör den ingenting, som förut.
+- **Tangentbordet:** när tangentbordet kommer upp i Android-appen glider rutan jämnare upp ovanför det. Förut kunde rutan synas tom ett ögonblick på vägen.
+- **Fler platser av samma brist:** en brist kan nu ha upp till 702 platser i stället för 26. Efter z fortsätter bokstäverna med aa, ab … az, ba … och hela vägen till zz. Söker du på en brist som är full säger appen det i stället för "Ingen brist hittades". Långa nummer, som 123zz, får plats i markeringarna på ritningen och i exporterna.
+- **Liknande beskrivningar:** innan du exporterar visar Exportera om flera objekt har beskrivningar som liknar varandra, till exempel "Brandtätning saknas runt rör" och "brandtätningen saknas runt rören". Små skillnader räknas som lika: stora och små bokstäver, böjningar, ett stavfel och ord som "inte" och "ej". Tryck för att se förslagen. Bocka i dem som ska slås ihop och välj om de ska bli samma brist (1a, 1b, 1c) eller bara få samma text, och vilken text som ska gälla. Det du inte bockar i frågas inte om igen. Ångra finns efteråt. Redan när du skriver en beskrivning säger rutan om en annan brist liknar den, med "Samma brist som 3", "Använd texten" och "Inte samma".
+- **Rättat:** ett sällsynt fel i felloggen ("Oväntat fel") när man bytte till en flik utan ritning medan en inzoomad PDF-ritning precis skulle bli skarp.
+- **Samma brist görs på ett sätt:** "Samma brist som…" finns nu i varje objekts ruta, också i ett objekt du redan sparat. Kommer du på i efterhand att ett objekt är samma brist som ett annat väljer du det där, och ett objekt i en serie kan flyttas till en annan serie. Under sökrutan finns "Gör 3c till eget objekt". Rutan visar vilket nummer objektet får, ändringen görs när du sparar, och beskedet efteråt har Ångra. "+ Samma som objekt", platsernas brickor och ⋯-menyn är borta. Bredvid finns "Dela upp objektserien", som gör alla i serien till egna objekt. Ett objekt med fler än 2 foton kan väljas som samma brist: fotona är kvar, men du kan inte lägga till fler.
+- **Full lagring känns igen bättre:** en full telefon svarar ibland inte att den är full, utan att bilden inte gick att skriva. Då ser appen efter hur mycket plats som är kvar, och är det nästan slut säger den "Lagringen är full" i stället för bara "Kunde inte spara" eller att bilden inte gick att läsa.
+- **Självtest med egna filer:** tre steg som gick fel av testets egna skäl är rättade – steget med småbilder klagar inte på att din ritning inte är A1, steget som håller fram ett nytt objekt zoomar in när ritningen är full av objekt, och ditt foto läses in en gång i början i stället för igen två timmar senare.
+- **Självtest med egen PDF:** din PDF används nu på alla ritningar i PDF-flikarna, sida för sida om och om igen. Testets egna ritningar finns kvar på en liten flik med två sidor, för stegen där testet måste veta rätt svar (pappersformat, skala och skärpa).
+- **Självtestets förloppsrad:** räknar bara med de prov du har valt, och lär sig hur lång tid varje steg tog i förra hela testet av samma storlek på din telefon. Förut räknades avstängda prov med, så att raden stod länge på omkring 60 % och sedan sprang till 100 %.
+- **Besked försvinner när något öppnas:** ett besked som "Skalan är 1:200" ligger inte längre kvar över nästa ruta, fråga eller lista. Besked med Ångra ligger kvar.
+- **Pappersformat och Symbolstorlek är listor**, som Skala. Listorna ligger nu ovanpå det som finns under och är lika breda som sitt fält, också i Välj sidor.
+- **Kortare knapp:** "A1 för alla 3 PDF-ritningar" får plats på en rad.
+- **Självtest – Extrem:** Min ritning och Mina foton väljs först, och sedan öppnar knappen Välj ritning … eller Välj foton … filväljaren.
+- **Tangentbord:** Tab i en öppen lista väljer raden du står på och går vidare.
+- **Självtestet håller skärmen tänd hela vägen:** förut släppte den första exporten i testet skärmen, så stegen efter den sista exporten (säkerhetskopia, Samarbeta) kunde avbrytas av att telefonen somnade. Rapporten säger nu "ja, hela testet" eller om skärmen släpptes under testet.
+- **Markera våningsplan** (i stället för Markera byggnad, under Ritningsinställningar → Markerade områden): när en ritning visar flera våningsplan markerar du varje plan för sig och ger dem namn. Lägesbilden i Word och PDF visar då bara objektets eget plan, med planets namn överst. I Excel står planets namn i kolumnen Ritning, och bladet Symboler räknar per våningsplan. Ett objekt hör till det plan det står i, eller annars det närmaste. Med bara ett våningsplan fungerar allt som förut, och en byggnad du redan har markerat blir ett våningsplan. Under Kopiera markeringar väljer du vilka våningsplan som ska kopieras.
+- **Diagnosverktyget, två falska varningar borta** (från diagnosen efter inventeringen 2026-12-09): *numreringen har luckor eller dubbletter* visades för uppdrag med Samma brist på flera platser (3a, 3b räknades som luckor), och *avslutats medan den var framme* visades när du själv svept bort appen. Båda kontrollerna finns kvar för riktiga fel.
+- **Diagnosverktyget, objekt utan plats:** generella objekt räknas inte längre som *objekt utan plats på sin ritning* – de ska inte ha någon plats. Saknar ett vanligt objekt plats står det nu också i vilket uppdrag, räknat uppifrån på startsidan (till exempel *i uppdrag 2 av 3*). Uppdragets namn står aldrig i rapporten.
+- **Listan för Skala:** ett tryck utanför listan, till exempel på rutans rubrik, kunde stänga hela rutan om fingret vilade en stund innan det lyftes – listan stängdes när fingret sattes ned, rutan blev lägre och fingret lyftes utanför den. Nu stängs listan när trycket är klart. Platsens meny i objektets ruta fungerar på samma sätt.
+- Självtestet: tiden i rutan visas som TT:MM:SS (till exempel 01:07:41) i stället för bara sekunder, och i Extrem börjar den inte om från 0 när appen startas om – den räknar från testets start.
 
 ---
 

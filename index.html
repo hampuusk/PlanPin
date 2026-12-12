@@ -368,15 +368,8 @@ html {
 .gear .hole {
   fill: var(--surface);
 }
-.themeseg {
-  width: 100%;
-}
-/* the choices share the row equally – but none is narrower than its words (Auto (×2) beside ×1): that one takes the
-   room it needs and the others share the rest, and with big text a choice goes to a second row */
 .themeseg .seg {
-  flex: 1 1 44px;
-  min-width: max-content;
-  padding-inline: 6px; /* the row is shared: less air at the sides, so five choices stay on one row longer */
+  padding-inline: 6px; /* five choices: less air at the sides, so they stay on one row longer */
 }
 /* Skala: the list of scales (alone in its row since V1.10.12) */
 .field .row.scalerow select {
@@ -810,8 +803,12 @@ html {
   flex-wrap: wrap;
 }
 .sortseg {
-  display: inline-flex;
-  flex-wrap: wrap; /* big text: a choice that does not fit goes to a second row instead of being cut */
+  /* V1.19.15 (the user, UTSEENDE 34): the choices of a row share the whole width equally – 2 half each, 3 a third,
+     4 a quarter … A choice's text goes on two lines rather than make it wider; only a word too long for its share
+     (very big text) makes the row wrap. One rule for every row of choices (before: .half, .themeseg, .sidescope,
+     .listhead, .pgas and .stxsize each had their own). */
+  display: flex;
+  flex-wrap: wrap;
   background: var(--plan-bg);
   border-radius: 9px;
   padding: 3px;
@@ -825,9 +822,11 @@ html {
   font-size: var(--fs-m);
   font-weight: 600;
   color: var(--muted);
-  min-width: 44px;
+  min-width: max(44px, min-content);
   min-height: 44px;
-  white-space: nowrap;
+  flex: 1 1 0;
+  white-space: normal;
+  line-height: 1.2;
 }
 .seg.on {
   background: var(--surface);
@@ -996,8 +995,7 @@ html {
   font-style: normal;
   font-size: var(--fs-xs);
   font-weight: 600;
-  margin-top: 2px;
-  opacity: 0.85;
+  margin-top: 2px; /* (V1.19.22, 10A: not see-through – 4.45:1 in dark mode) */
 }
 .backups {
   margin-top: 26px;
@@ -1177,14 +1175,6 @@ html {
   color: var(--ok-ink);
   border-style: solid;
 }
-/* V1.9.3: Objekt | Checkpunkt in a new object's sheet – the two share the row half and half (the user) */
-.sortseg.half {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-}
-.sortseg.half .seg {
-  white-space: normal;
-}
 .bigtag.chkbadge {
   background: var(--chk-fill);
   color: var(--chk-ink);
@@ -1247,7 +1237,7 @@ html {
   border-bottom: 1px solid var(--line);
 }
 .chkrow .check {
-  flex: 1 1 200px; /* less than that for the text (a long compound word) and the buttons move down */
+  flex: 1 1 160px; /* less than that for the text (a long compound word) and the buttons move down (V1.19.21: ⋯ beside the text) */
   min-width: 0;
 }
 .chkrow .check span {
@@ -1264,8 +1254,11 @@ html {
   flex: none;
   margin-left: auto; /* to the right, also when on a row of their own */
 }
+.chkrow.editing {
+  display: block;
+}
 .chkbtns .sbtn {
-  flex: none; /* each as wide as its own word: shared equally, "Ta bort" was squeezed against its frame beside "Flytta" */
+  flex: none; /* each as wide as its own word */
   padding-inline: 8px;
   white-space: nowrap;
 }
@@ -1355,11 +1348,7 @@ html {
 .scrim {
   padding-bottom: var(--kbh, 0px);
 }
-@media (prefers-reduced-motion: no-preference) {
-  .scrim {
-    transition: padding-bottom 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-}
+/* (V1.19.13: no transition of the padding – the sheet glides as a picture instead, 58 vkSet) */
 .sheet,
 .sheetout {
   background: var(--surface);
@@ -1424,6 +1413,18 @@ html {
 }
 .bigtag[style*="background"] {
   color: #fff;
+}
+/* V1.19.18 (the user: "texten i den rutan/på den raden ska inte dela sig i 2 rader" – seen once on an inventory): an
+   object's number is never broken over two rows – in the sheet's head beside a long drawing name it was squeezed to
+   40 px and 14b went on three rows ("break anywhere" from the sheet). Its siblings in the lists the same; the name
+   beside gives way instead. */
+.bigtag,
+.ocard .n,
+.sitem .stop b {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+  flex: none;
 }
 .shead h2 {
   margin: 0;
@@ -1817,7 +1818,7 @@ textarea {
 }
 .check.holdrow input {
   width: 3.6em;
-  height: 36px;
+  height: 44px; /* V1.19.21 (the user chose 7B): a small number box is at least 44 (rule 7) */
   margin-left: auto;
   padding: 0 6px;
   text-align: center;
@@ -2031,8 +2032,6 @@ textarea {
   margin: 8px 12px;
 }
 .sidescope .seg {
-  flex: 1 1 0;
-  min-width: 0;
   padding: 6px 4px;
   font-size: var(--fs-s);
   white-space: normal; /* a long choice on two lines in its half rather than out of it (V1.6.38) */
@@ -2298,6 +2297,7 @@ textarea {
 }
 .fsearch {
   width: 100%;
+  min-height: 48px; /* V1.19.21 (the user chose 7B): as tall as every other field (rule 7) */
   font: inherit;
   font-size: var(--fs-b); /* 16 px or more: phones do not zoom in when the field is tapped */
   padding: 8px 10px;
@@ -2305,6 +2305,37 @@ textarea {
   border-radius: 9px;
   background: var(--surface);
   color: var(--ink);
+}
+/* V1.19.19 (the user chose 1C): groups and categories in an object's sheet are one row each, swiped sideways out to
+   the sheet's edges and fading where there is more; + Ny has its own row under it (41 rowChips) */
+.cats.crow {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  padding: 2px max(16px, env(safe-area-inset-right, 0px)) 2px max(16px, env(safe-area-inset-left, 0px));
+  scroll-padding-inline: 16px;
+}
+.cats.crow::-webkit-scrollbar {
+  display: none;
+}
+.cats.crow > .cat {
+  flex: none;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.addrow {
+  display: flex;
+}
+.addrow[hidden] {
+  display: none;
+}
+.addrow > form,
+.addrow > .catform {
+  flex: 1;
 }
 .fchips {
   display: flex;
@@ -2504,9 +2535,7 @@ body.typing .side .pickbar {
 }
 .cchip {
   font-size: var(--fs-xs);
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  font-weight: 700; /* (V1.19.23, the user chose 17C: the category's name as it is written, not in capitals – regel 23) */
   /* V1.10.6 (the accessibility test): the category's colour mixed towards the text colour (38 %: enough contrast whatever colour is chosen) – a dark blue can be read in
      dark mode and a yellow in light mode; the frame keeps the colour itself */
   color: color-mix(in srgb, var(--cc) 38%, var(--ink));
@@ -2561,16 +2590,17 @@ body.typing .side .pickbar {
   overflow-wrap: normal;
 }
 .exgrid .btn,
-#collsendbtn {
+#collsendbtn,
+#collsendbtntop {
   padding: 14px 8px;
   flex-direction: column;
   gap: 2px;
 }
 .exgrid .btn small,
-#collsendbtn small {
+#collsendbtn small,
+#collsendbtntop small {
   font-weight: 500;
-  font-size: var(--fs-xs);
-  opacity: 0.85;
+  font-size: var(--fs-xs); /* (V1.19.22, the user chose 10A: not see-through – it was 4.2:1; regel 10) */
 }
 .cat.add {
   border-style: dashed;
@@ -2686,6 +2716,11 @@ body.typing .side .pickbar {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* a row with only a name (the floor plans in Markerade områden, V1.19.4): ⋯ against the right margin (UTSEENDE regel 6) */
+.catitem.one > .cn {
+  flex: 0 1 auto;
+  margin-right: auto;
+}
 .catitem.one small {
   flex: 0 0 auto;
   white-space: nowrap;
@@ -2700,18 +2735,21 @@ body.typing .side .pickbar {
 .mk.long i {
   min-width: 34px;
   height: 34px;
-  padding: 0;
+  padding: 0 5px; /* (V1.19.12: 101cw – two letters; the pill grows, the text keeps off its edge) */
+  box-sizing: border-box;
   font-size: var(--fs-xs);
   letter-spacing: -0.02em;
 }
+/* V1.19.16 (UTSEENDE 34): 1, 2, 3 and Ingen share the whole row – in the object's sheet and in Byt prioritering */
 .prio {
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(44px, 1fr);
   gap: 8px;
-  flex-wrap: wrap;
 }
 .pbtn {
-  width: 46px;
+  width: auto;
+  min-width: 44px;
   height: 44px;
   border-radius: 10px;
   border: 1.5px solid var(--line);
@@ -2722,8 +2760,7 @@ body.typing .side .pickbar {
   font-size: var(--fs-l);
 }
 .pbtn.txt {
-  width: auto; /* a word (Ingen) beside the numbers, as tall as they are */
-  padding: 0 14px;
+  padding: 0 8px; /* a word (Ingen) beside the numbers, as tall as they are */
   font-family: inherit;
   font-size: var(--fs-b);
 }
@@ -2731,9 +2768,6 @@ body.typing .side .pickbar {
   background: var(--ink);
   color: var(--surface);
   border-color: var(--ink);
-}
-.prio .muted {
-  margin-left: 4px;
 }
 .uppill {
   position: fixed;
@@ -2989,11 +3023,13 @@ img.tload,
   color: var(--ok);
   border-color: var(--ok);
 }
+/* V1.19.21 (the user chose 3A in the look review): an object type has no colour of its own – no dot, and the chosen
+   one looks chosen as a segment (rule 1), never black */
 .types .cat {
-  --cc: var(--ink);
+  --cc: var(--field-line);
 }
-.types .cat.on {
-  color: var(--surface);
+.types .cat::before {
+  display: none;
 }
 .types .cat.on::before {
   background: var(--surface);
@@ -3376,6 +3412,7 @@ input.pinin.pwin {
   min-width: 0;
 }
 .toast.undo button {
+  position: relative; /* (V1.19.22, the user chose 8B: looks as before, but can be hit over 44 points – regel 9) */
   flex: none;
   white-space: nowrap;
   overflow-wrap: normal;
@@ -3387,6 +3424,17 @@ input.pinin.pwin {
   font-weight: 700;
   padding: 8px 14px;
   font-size: var(--fs-m);
+}
+.toast.undo button::after {
+  content: "";
+  position: absolute;
+  inset: calc(min(0px, (100% - 44px) / 2)) calc(min(0px, (100% - 44px) / 2));
+}
+.pbody .mline {
+  display: block; /* (V1.19.23, 18B: the card's number, date and drawings one a row) */
+}
+.linkbtn.fillrest {
+  margin-bottom: 16px; /* (V1.19.23, 20B: the last thing in the sheet is never under the shade above Avbryt and Spara) */
 }
 .suggwrap {
   display: grid;
@@ -4006,7 +4054,7 @@ input.pinin.pwin {
   max-height: 46vh;
   overflow: auto;
   font:
-    12px/1.45 ui-monospace,
+    13px/1.45 ui-monospace, /* V1.19.21 (the user chose 6A): no text under 13 (rule 9), the reports too */
     Menlo,
     Consolas,
     monospace;
@@ -4245,15 +4293,6 @@ select {
   padding-left: 8px;
   padding-right: 8px;
 }
-/* a pair where one label is long (Avbryt / Spara med lösenord): half each when both fit; else the long one takes the
-   room its words need and the other one the rest; and when not even that fits (large text) each takes a row of its
-   own, the main button on top */
-.pmrow.long {
-  flex-wrap: wrap-reverse;
-}
-.pmrow.long > .btn {
-  min-width: fit-content;
-}
 /* A button alone on its row takes the whole width */
 .btn.wide {
   width: 100%;
@@ -4391,14 +4430,11 @@ a.btn {
 .listhead .ffoot {
   flex: 1 1 100%;
 }
-/* The sorting choices on the start page: the whole width, shared equally */
+/* The sorting choices on the start page: the whole row (shared equally, .sortseg) */
 .listhead .sortseg {
-  display: flex;
   flex: 1 1 100%;
 }
 .listhead .sortseg .seg {
-  flex: 1 1 0;
-  min-width: max-content; /* never narrower than its word: with big text the row wraps instead */
   padding-left: 4px;
   padding-right: 4px;
 }
@@ -5303,8 +5339,6 @@ a.btn {
   display: none;
 }
 .pgas .sortseg {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
   flex: 1 1 100%;
 }
 /* a long choice goes on two rows instead of pushing the other one out */
@@ -5409,7 +5443,9 @@ a.btn {
    the segments, the priority and the tabs alike; a group keeps its own colour */
 .seg.on,
 .pbtn.on,
-.floor.on {
+.floor.on,
+.spotacts .btn.on,
+.types .cat.on {
   background: var(--tag-soft);
   color: var(--tag-deep);
   border-color: var(--tag);
@@ -5423,7 +5459,8 @@ a.btn {
 /* V1.14.2 (the user): a field's edge that can be seen (3:1 against its ground) – the text fields, the date, the lists to
    choose from and the search fields alike; easier to find in sunlight */
 :root {
-  --field-line: #8a948f;
+  --field-line: #7d8883; /* V1.19.22 (the user chose 9A): was #8a948f – 3.1:1 on white but 2.9:1 on the start page's grey
+                            (--paper), where the search field stands; now 3.4:1 there and 3.7:1 on white, as in dark mode */
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -5466,11 +5503,57 @@ select,
   gap: 6px;
   flex: 0 0 auto;
 }
-.rowmenu .sbtn {
+/* V1.19.25 (the user chose A, regel 6): the box over a row's ⋯ – the row's choices one under the other, framed buttons
+   that are not filled, the words in the middle; as wide as its longest word, like the + menu's box (25b) */
+.rowpopcatch {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+}
+.rowpop {
+  position: fixed;
+  z-index: 41;
+  width: max-content;
+  min-width: 132px;
+  max-width: calc(100vw - 16px);
+  padding: 6px;
+  display: grid;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.16),
+    0 2px 8px rgba(0, 0, 0, 0.08);
+}
+:root[data-theme="dark"] .rowpop {
+  box-shadow:
+    0 12px 34px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .rowpop {
+    box-shadow:
+      0 12px 34px rgba(0, 0, 0, 0.6),
+      0 0 0 1px rgba(255, 255, 255, 0.06);
+  }
+}
+.rowpop .sbtn {
+  min-height: 44px;
+  width: 100%;
+  justify-content: center;
+  text-align: center;
   white-space: nowrap; /* (Ändra and Radera never broken in two, V1.15.4) */
 }
+.sbtn.more.on {
+  background: var(--tag-soft);
+  color: var(--tag-deep);
+  border-color: var(--tag);
+  box-shadow: inset 0 0 0 1.5px var(--tag);
+}
 .catitem .sbtn.more,
-.frow.phr .sbtn.more {
+.frow.phr .sbtn.more,
+.chkrow .sbtn.more {
   width: 44px; /* (the quick texts' ⋯ as the categories', V1.15.4) */
   padding: 0;
   font-size: 20px;
@@ -5670,66 +5753,17 @@ fieldset.ownerlock:disabled {
 .pgthumb.none .muted {
   color: var(--muted);
 }
-/* V1.15.9 Samma brist på flera ställen: the places of a deficiency in its sheet (3a, 3b) – in the group's colour as the
-   numbers on the drawing, this place filled */
-.spottags {
+/* V1.19.9 (the user): "Samma brist som…" is the one way. V1.19.10 (the user): "Gör 3c till eget objekt" and "Dela
+   upp objektserien" under the search are buttons as Ta foto and Välj bild – side by side when both fit on one line,
+   otherwise one under the other (each on one line, UTSEENDE 32); the chosen one looks chosen as a segment does */
+.spotacts {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 10px;
 }
-.spottag {
-  border: 1.5px solid var(--cc);
-  border-radius: 999px;
-  padding: 0 18px;
-  min-height: 44px; /* (V1.16.1, the user chose 4B: a place's tag is tapped to open it – a whole finger's size) */
-  display: inline-flex;
-  align-items: center;
-  font: inherit;
-  font-weight: 700;
-  font-size: var(--fs-s);
-  color: var(--ink);
-  background: transparent;
-}
-button.spottag {
-  cursor: pointer;
-}
-/* (V1.16.1, the user chose 6A: "+ Ställe" stands to the left, as "+ Ny grupp" and "+ Ny kategori") */
-/* V1.16.1: the menu of a held place (Öppna, Gör till eget objekt, Gör alla) */
-.spotmenu {
-  justify-self: start;
-  display: grid;
-  gap: 8px;
-  padding: 10px;
-  border-radius: 12px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-}
-.spotmenu .btn {
-  min-height: 44px;
-}
-/* V1.17.1 (2B): the button for the shown place's menu, after the places */
-.spotmore {
-  border: 1.5px solid var(--line);
-  border-radius: 999px;
-  padding: 0 14px;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  font: inherit;
-  font-weight: 700;
-  font-size: var(--fs-s);
-  color: var(--ink);
-  background: transparent;
-  cursor: pointer;
-}
-.spots #spotadd {
-  justify-self: start;
-  text-align: left;
-}
-.spottag.on {
-  background: var(--cc);
-  color: var(--ci, #fff);
+.spotacts .btn {
+  flex: 1 0 max-content;
+  max-width: 100%;
 }
 .spots .spotq {
   width: 100%;
@@ -5759,22 +5793,23 @@ button.spottag {
   height: 44px;
   transform: translateY(-50%);
 }
-/* V1.18.2: Självtest – Extrem, the size of the test assignment: three choices as wide as each other */
-.sortseg.stxsize .seg {
-  flex: 1 1 0;
-}
 
 /* ---------- a list of choices in the app's own look (V1.18.9, dropList in 19): the field with its arrow, and under
    it the list in the same box as the menu at + Lägg till ---------- */
+/* V1.19.6 (the user, 6A): the list lies on top of what is under the field, as wide as the field – never wider, and
+   nothing is pushed down (UTSEENDE regel 31) */
 .dlist {
-  display: contents; /* the field takes the select's place in its row; the list lies under the whole row */
+  position: relative;
+  display: block;
+  flex: 1 1 190px;
+  min-width: 0;
 }
 .dbtn {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  flex: 1 1 190px;
+  width: 100%;
   min-width: 0;
   min-height: 48px;
   padding: 11px 12px;
@@ -5812,9 +5847,11 @@ button.spottag {
   margin: 4px 4px 0;
 }
 .dopts {
-  flex: 1 0 100%;
-  grid-column: 1 / -1;
-  order: 1;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 30;
   padding: 6px;
   display: grid;
   background: var(--surface);
@@ -5861,6 +5898,72 @@ button.spottag {
 }
 .pgscale .pgabout {
   order: 2;
+}
+
+/* V1.19.11 Liknande beskrivningar (52c): a box to tick for each deficiency of a proposal, a line between them; the
+   text to keep chosen as a choice is (the chips, no colour dot – they are no category) */
+.likebox {
+  display: grid;
+}
+.likebox .check {
+  font-weight: 400;
+  border-bottom: 1px solid var(--line);
+  padding: 6px 0;
+  align-items: flex-start;
+}
+.likebox .check input {
+  margin-top: 2px;
+}
+.likebox .check span {
+  overflow-wrap: anywhere;
+}
+.likepick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.likepick .cat {
+  --cc: var(--tag);
+  --ci: var(--surface);
+}
+.likepick .cat::before {
+  display: none;
+}
+
+/* V1.19.27 (the user chose 1C): Exportera in the top row on a wide screen, at the bottom on a phone held upright */
+.barbtns .topexport {
+  display: none;
+  flex: 0 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  align-self: center;
+  min-height: 44px;
+  padding: 4px 18px;
+  margin-right: 6px;
+}
+@media (min-width: 760px) {
+  .barbtns .topexport {
+    display: inline-flex;
+  }
+  .foot .botexport,
+  .foot.onlyexport {
+    display: none;
+  }
+  /* (2B) the button under the assignments as wide as a card, not the whole column */
+  #newbelow {
+    width: 360px;
+    max-width: 100%;
+  }
+}
+/* V1.19.27 (the user chose 5C): a way back is one line, cut with … when there is no room (regel 38) */
+.mback {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  text-align: left;
 }
 </style>
 

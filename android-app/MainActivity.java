@@ -507,6 +507,13 @@ public class MainActivity extends BridgeActivity {
                     r.put("scale", b.getIntExtra(BatteryManager.EXTRA_SCALE, -1));
                     r.put("plugged", b.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) != 0);
                 }
+                // V1.19.14 (the battery watcher, 74c): the charge the battery holds now, in microampere-hours – what
+                // Android itself counts; no permission, nothing registered. Phones that do not count it answer 0 or less.
+                BatteryManager bm = (BatteryManager) c.getSystemService(Context.BATTERY_SERVICE);
+                if (bm != null) {
+                    int cc = bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CHARGE_COUNTER);
+                    if (cc > 0) r.put("chargeUah", cc);
+                }
                 PowerManager pm = (PowerManager) c.getSystemService(Context.POWER_SERVICE);
                 if (pm != null && Build.VERSION.SDK_INT >= 29) r.put("thermal", pm.getCurrentThermalStatus());
                 if (pm != null && Build.VERSION.SDK_INT >= 30) {

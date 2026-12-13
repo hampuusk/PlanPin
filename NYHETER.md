@@ -6,8 +6,15 @@ Vad som är nytt eller ändrat i varje version som laddats upp till GitHub, nyas
 
 ## Kommande
 
+## V1.20.15 (2026-12-13)
+
+- **Symbolerna och linjerna följer ritningens skala.** Skyltar är 7,5 mm på 1:50 och 1:100 och krymper på grövre skalor ner till 4 mm (1:200 och grövre), så de inte täcker halva rummet. Dörrars och fönsters brandklass följer med men texten blir aldrig mindre än 2 mm. Brandcellsgränsen är 1 mm på 1:50 och 1:100 och tunnare på grövre skalor (minst 0,35 mm). Ritade väggar får en tjocklek som motsvarar 10 cm (tunn) och 20 cm (tjock). Gäller i appen och i exporten, också i gamla uppdrag. Ritningar utan skala ser ut som förut.
+- **Symbolstorlek är borttagen.** Storleken bestämdes av pappersformatet, vilket gav konstiga resultat – nu bestämmer skalan. Pappersformat visas bara när ritningen har ett papper.
+- **Flytta på en platta:** ritningen hoppade ibland ner under Flytta-raden när objektet låg nära ritningens kant. Nu står den still när hela ritningen redan syns.
 
 ---
+
+- **Självtest med egna foton:** när ett eget foto inte går att använda säger rapporten nu varför – var det tog stopp, felets egna ord, filens sort och storlek (aldrig filens namn).
 
 ## V1.20.13 (2026-12-13)
 

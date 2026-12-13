@@ -9,6 +9,14 @@ Vad som är nytt eller ändrat i varje version som laddats upp till GitHub, nyas
 
 ---
 
+## V1.20.13 (2026-12-13)
+
+- **Snabbare export av mycket stora uppdrag – nu också när det är lägesbilderna och ritningarna som gör filen stor.** Förra rättningen gällde bara när fotona ensamma var större än 20 MB. Nu räknar appen efter första skrivningen: vore filen för stor även helt utan lägesbilder, görs de mindre en gång och filen skrivs en gång till, i stället för två gånger var. Filen blir densamma.
+- **Självtestets rapport:** likadana exporter i rad (Lång körning gör tre Excel-filer per varv) sägs en gång, med en rad om hur många fler. Testets lista rymmer 320 exporter mot 50, så de första stegens exporter trängs inte ut av en lång körning.
+
+
+---
+
 ## V1.20.12 (2026-12-12)
 
 - **Självtestets rapport kommer med hel.** Rapporten från Extrem kapades i slutet (tider, fel, minne och avslut föll bort). Nu säger varje export sina ritningar på en rad och nämner bara de tre som tog längst, rapporten får vara dubbelt så lång, och blir den ändå för lång tas rader bort ur exporternas detaljer – aldrig slutet.

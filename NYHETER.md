@@ -6,6 +6,10 @@ Vad som är nytt eller ändrat i varje version som laddats upp till GitHub, nyas
 
 ## Kommande
 
+## V1.20.16 (2026-12-13)
+
+- **Snabbare export av mycket stora uppdrag.** När filen ändå inte kan komma under 20 MB lämnas lägesbilderna i full storlek i stället för att göras mindre i onödan. Exporten går fortare (upp till ett par minuter vid 2000 objekt) och lägesbilderna blir skarpare; filen blir något större. Uppdrag som ryms under 20 MB påverkas inte.
+
 ## V1.20.15 (2026-12-13)
 
 - **Symbolerna och linjerna följer ritningens skala.** Skyltar är 7,5 mm på 1:50 och 1:100 och krymper på grövre skalor ner till 4 mm (1:200 och grövre), så de inte täcker halva rummet. Dörrars och fönsters brandklass följer med men texten blir aldrig mindre än 2 mm. Brandcellsgränsen är 1 mm på 1:50 och 1:100 och tunnare på grövre skalor (minst 0,35 mm). Ritade väggar får en tjocklek som motsvarar 10 cm (tunn) och 20 cm (tjock). Gäller i appen och i exporten, också i gamla uppdrag. Ritningar utan skala ser ut som förut.

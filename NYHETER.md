@@ -6,6 +6,11 @@ Vad som är nytt eller ändrat i varje version som laddats upp till GitHub, nyas
 
 ## Kommande
 
+## V1.20.17 (2026-12-14)
+
+- **Snabbare export när filen blir för stor.** I stället för att göra om alla foton och lägesbilder steg för steg räknar appen ut vilket steg som räcker – eller att inget räcker – och tar det direkt. Diagnos visar vad exporten gjorde för att hålla filen under 20 MB.
+- **Självtest med egna foton:** fotona och ritningen läses in direkt när du väljer dem, så telefonen inte hinner stänga åtkomsten innan testet kommer fram till dem. Foton som inte går att läsa sägs direkt.
+
 ## V1.20.16 (2026-12-13)
 
 - **Snabbare export av mycket stora uppdrag.** När filen ändå inte kan komma under 20 MB lämnas lägesbilderna i full storlek i stället för att göras mindre i onödan. Exporten går fortare (upp till ett par minuter vid 2000 objekt) och lägesbilderna blir skarpare; filen blir något större. Uppdrag som ryms under 20 MB påverkas inte.

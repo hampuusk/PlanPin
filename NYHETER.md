@@ -6,6 +6,11 @@ Vad som är nytt eller ändrat i varje version som laddats upp till GitHub, nyas
 
 ## Kommande
 
+## V1.20.19 (2026-12-14)
+
+- **Under huven:** objektets ruta är uppdelad i mindre delar i koden. Inget ändras i hur appen fungerar.
+- **Diagnos:** raden om vad exporten gjorde för att hålla filen under 20 MB sa samma sak en gång per fil. Nu sägs det en gång.
+
 ## V1.20.17 (2026-12-14)
 
 - **Snabbare export när filen blir för stor.** I stället för att göra om alla foton och lägesbilder steg för steg räknar appen ut vilket steg som räcker – eller att inget räcker – och tar det direkt. Diagnos visar vad exporten gjorde för att hålla filen under 20 MB.

@@ -6,6 +6,13 @@ Vad som är nytt eller ändrat i varje version som laddats upp till GitHub, nyas
 
 ## Kommande
 
+## V1.20.23 (2026-12-15)
+
+- **Liknande beskrivningar ser ändringar inne i ord.** "Kabel saknar tätning" och "Kablar saknar tätning" föreslås nu, liksom nyckel/nycklar och fönster otätt/fönstren otäta. Varje ord ska vara minst 70 % likt ett ord i den andra texten; siffror måste vara exakt lika (rum 101 är inte rum 102) och texterna ha lika många ord.
+- **Liknande beskrivningar:** "otät genomföring" och "otäta genomföringar" ses nu som liknande. Samma för de andra o-orden med ändelse – otätade, omärkta, oklassade, oisolerade, oskyddade, olåsta, ostängda.
+- **Självtestets rapport:** tabellen "Under testet (var 30:e sekund)" visar nu också batteriet – nivån och hur mycket som gick åt sedan raden innan, eller att laddaren sitter i. Så syns vilken del av testet som drar batteri.
+- **Självtestets rapport:** raden om laddaren sa "ja" om laddaren suttit i någon gång. Nu säger den om den satt i hela testet, inte alls, eller en del av tiden – och när den sattes i eller drogs ur.
+
 ## V1.20.19 (2026-12-14)
 
 - **Under huven:** objektets ruta är uppdelad i mindre delar i koden. Inget ändras i hur appen fungerar.

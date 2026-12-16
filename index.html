@@ -121,10 +121,14 @@ button {
   color: inherit;
   cursor: pointer;
 }
+/* The ring that shows where the keyboard is. V1.20.28 (the user: "Ser du den orangea rutan runt just den knappen/reglaget
+   jag trycker på? … ta bort den lilla rutan i rutan"): only for the keyboard – a label had it whenever something in
+   it was focused, also after a finger (label:focus-within); now only when the box in it is reached by the keyboard,
+   and a switch has its own ring (below), not one round its row. UTSEENDE regel 45. */
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
-label:focus-within {
+label:has(> input:is([type="checkbox"], [type="radio"]):not([role="switch"]):focus-visible) {
   outline: 2px solid var(--tag);
   outline-offset: 2px;
 }
@@ -5994,6 +5998,11 @@ fieldset.ownerlock:disabled {
   max-width: 100%;
   text-align: left;
 }
+/* a card's line that can say one of a few things: all in one place, one seen (V1.20.28, 52b altLine) */
+.alts { display: grid; }
+.alts > span,
+.alts::after { grid-area: 1 / 1; }
+.alts::after { content: attr(data-alt); visibility: hidden; }
 </style>
 
 </head>

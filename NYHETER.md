@@ -6,6 +6,36 @@ Vad som är nytt eller ändrat i varje version som laddats upp till GitHub, nyas
 
 ## Kommande
 
+## V1.20.34 (2026-12-16)
+
+- **Självtestet (Android-appen)** har ännu ett nytt steg, Mappar i telefonen. Det prövar på telefonens egen lagring att en kopia i den gamla mappen Autokopior flyttas till Autobackup, och att en tom exportmapp tas bort medan en med filer står kvar.
+
+- **Självtestet (Android-appen)** har ett nytt steg, Radera uppdrag tar filerna med sig. Det prövar på telefonens egen lagring att en fil som appen sparat för ett uppdrag tas bort med uppdraget, att en egen fil i mappen ligger kvar och att den tomma mappen tas bort. Provet använder ett påhittat uppdrag och rör inga av dina filer.
+
+- **Photos:** foton som inte går att spara bland telefonens bilder hamnar nu i Documents/PlanPin/Photos i stället för i Foton.
+- **Tomma exportmappar tas bort** när appen startar.
+- **Radera uppdrag tar bort uppdragets filer:** när du raderar ett uppdrag och tiden för Ångra har gått ut, försvinner också allt appen har sparat för just det uppdraget: exporterna, säkerhetskopiorna av bara det uppdraget, filerna från Samarbeta och den automatiska kopian. Fotona bland telefonens bilder, säkerhetskopior av alla uppdrag, diagnosrapporterna och filer du själv har lagt i mapparna ligger kvar.
+
+- **Mappar för filerna (Android-appen):** i Documents/PlanPin hamnar nu varje sorts fil i en egen mapp. Autobackup har de automatiska kopiorna, Exports har exporterna (i en mapp per uppdrag), Backup har säkerhetskopiorna du gör själv, Diagnostic har diagnosrapporterna och Collaboration har filerna från Samarbeta. Kopiorna i den gamla mappen Autokopior flyttas av sig själva till Autobackup, och den tomma mappen tas bort.
+
+- **Ingen orange ruta runt reglaget** du just tryckt på. Att det är valt syns redan på reglaget och på kortets ram. Ringen visas bara när appen styrs med tangentbord.
+
+- **Inget hoppar eller blinkar** när du trycker i Kopiera markeringar, Kopiera pappersformat och Välj ritningar. Korten står still, småbilderna blinkar inte och sidan flyttar sig inte.
+- **Kopiera-knappen** säger nu bara "Kopiera (2)" i stället för "Kopiera till 2 ritningar".
+
+- **Kopiera pappersformat:** under Pappersformat heter knappen nu "Kopiera till andra ritningar…", som för markeringarna. Du väljer själv vilka PDF-ritningar som ska få formatet, och korten visar vilket format varje ritning har nu. Kalibrerade skalor ändras inte, och Ångra tar tillbaka det.
+- **Förvald grupp i nya uppdrag:** i Grupper för alla uppdrag finns nu ★. Den grupp som har stjärnan blir förvald i varje nytt uppdrag. Inne i ett uppdrag kan du välja en annan förvald grupp, och uppdrag du redan har ändras inte.
+
+- **Självtestet:** i jämförelsen mot förra körningen räknas Lång körning inte längre. Den går så länge du väljer, så 30 mot 120 minuter stod som +292 %. Totalen räknas utan den, och rapporten säger det.
+
+- **En tom ritning kan tas med i exporten.** En ritning utan objekt och utan något ritat är inte vald från början, precis som förut, men nu kan du bocka i den i Exportera eller i Ritningsinställningar och få med den ändå. Texten om att den inte kommer med är borta. En flik eller ritning som inte kommer med i exporten är överstruken, också en tom.
+- **Radera flik:** i Ritningsinställningar för en flik med en enda ritning heter knappen nu Radera flik. Har fliken flera ritningar heter den Radera ritning och tar bara den ritningen.
+- **Namn på flik/plan/byggnadsdel** heter rutan för flikens namn nu.
+- **Kortare texter:** Språk i export, Säkerhetskopia, Skala, Pappersformat, Ritningsordning, Snabbtexter och Kategorier, grupper och snabbtexter har fått dina formuleringar. Listorna med objekt som saknar foto eller beskrivning säger "Tryck för att se vilka".
+- **Exempeltext:** rutorna visar exempel som "t.ex. Kvarteret Hästen" för uppdragsnamn och "t.ex. Anna Andersson" för den som inventerar.
+
+- **Ändra på ett markerat ritningshuvud eller våningsplan** ändrar nu bara den markering som finns: dra i ett hörn eller flytta rutan. Ett drag utanför rutan flyttar ritningen i stället för att börja en ny ruta. Raden längst ner säger det också.
+
 ## V1.20.23 (2026-12-15)
 
 - **Liknande beskrivningar ser ändringar inne i ord.** "Kabel saknar tätning" och "Kablar saknar tätning" föreslås nu, liksom nyckel/nycklar och fönster otätt/fönstren otäta. Varje ord ska vara minst 70 % likt ett ord i den andra texten; siffror måste vara exakt lika (rum 101 är inte rum 102) och texterna ha lika många ord.

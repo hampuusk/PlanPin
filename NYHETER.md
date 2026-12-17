@@ -6,6 +6,12 @@ Vad som är nytt eller ändrat i varje version som laddats upp till GitHub, nyas
 
 ## Kommande
 
+## V1.20.36 (2026-12-17)
+
+- **Självtestets rapport säger hur många steg som kördes**, till exempel "Kördes: 61 av 61 steg". Kördes något steg inte står det under en egen rubrik med varför. Saknas ett skäl räknas det som ett fel, så rapporten kan inte längre säga "Alla steg gick bra" om något hoppats över. Steg som inte hör till din telefon eller nivå står listade för sig med en förklaring.
+
+- **Självtestet Extrem (Android-appen)** kör nu också stegen som bara finns på telefonen: Välj bild med telefonens bildväljare, Fil och länk som lämnas till appen, Foton till mobilens bilder, Automatisk säkerhetskopia, Radera uppdrag tar filerna med sig och Mappar i telefonen. Förut hoppades de över i Extrem, eftersom proven som stänger appen kom före dem.
+
 ## V1.20.34 (2026-12-16)
 
 - **Självtestet (Android-appen)** har ännu ett nytt steg, Mappar i telefonen. Det prövar på telefonens egen lagring att en kopia i den gamla mappen Autokopior flyttas till Autobackup, och att en tom exportmapp tas bort medan en med filer står kvar.

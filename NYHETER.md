@@ -6,6 +6,16 @@ Vad som är nytt eller ändrat i varje version som laddats upp till GitHub, nyas
 
 ## Kommande
 
+## V1.21 (2026-12-19)
+
+Den här versionen samlar allt som kommit sedan V1.20 – det står under V1.20.11 till V1.20.36 här nedanför – och har gått igenom den stora testomgången. Nytt sedan V1.20.36:
+
+- **Självtestets Lång körning säger tydligare om minnet växer.** Förut jämfördes hela ökningen med hur mycket minnet svänger mellan två varv, så en liten men jämn ökning över många varv kallades "ingen säker ökning". Nu räknas hur säker själva trenden är: efter många varv syns också en liten ökning, och rapporten skriver ut osäkerheten (till exempel "+51 MB i timmen (±48 MB) – en säker ökning"). En kort körning med samma svängningar sägs fortfarande vara osäker.
+- **Rättat: nya, tomma ritningar stod överstrukna i flikraden.** Sedan V1.20.25 ströks namnet på varje ritning som inget hade gjorts på än, så ett nytt uppdrags flikar såg bortvalda ut. Nu är bara en ritning som du själv har valt bort ur exporten överstruken.
+- **Rättat: Spara på telefon kunde stänga fel ruta.** Om du stängde rutan för den färdiga filen medan filerna sparades och öppnade något annat, stängdes det när sparningen blev klar. Nu stänger den bara sin egen ruta.
+- **Kopiera pappersformat** visar ritningarna i två kolumner med små bilder, som Välj ritningar och Kopiera markeringar (förut en kolumn med stora bilder).
+- **Under huven:** appens kod är sorterad om i delar med svenska namn efter vilken funktion de hör till. Det ändrar inget i hur appen fungerar.
+
 ## V1.20.36 (2026-12-17)
 
 - **Självtestets rapport säger hur många steg som kördes**, till exempel "Kördes: 61 av 61 steg". Kördes något steg inte står det under en egen rubrik med varför. Saknas ett skäl räknas det som ett fel, så rapporten kan inte längre säga "Alla steg gick bra" om något hoppats över. Steg som inte hör till din telefon eller nivå står listade för sig med en förklaring.

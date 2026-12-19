@@ -5729,36 +5729,45 @@ fieldset.ownerlock:disabled {
 /* V1.15.4 (the user chose A in the look review): Välj ritningar in two columns – the pictures still to be told apart,
    the list about 60 % shorter; a file's name over its drawings spans both. (Välj sidor, 45b, keeps one column: its
    cards have the scale.) */
+/* (V1.21, the look review: Kopiera pappersformat – #pcpick, 61e – is the same list as the other two and had none of
+   this: one column of large pictures) */
 #expick .pglist,
-#acpick .pglist {
+#acpick .pglist,
+#pcpick .pglist {
   grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
 /* V1.20.10 (the user chose 13A): three columns where the sheet is wide enough */
 @media (min-width: 720px) {
   #expick .pglist,
-  #acpick .pglist {
+  #acpick .pglist,
+  #pcpick .pglist {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 #expick .pgfile,
-#acpick .pgfile {
+#acpick .pgfile,
+#pcpick .pgfile {
   grid-column: 1 / -1;
 }
 #expick .pgthumb,
-#acpick .pgthumb {
+#acpick .pgthumb,
+#pcpick .pgthumb {
   min-height: 84px;
 }
 #expick .pgthumb canvas,
-#acpick .pgthumb canvas {
+#acpick .pgthumb canvas,
+#pcpick .pgthumb canvas {
   max-height: 110px;
 }
 #expick .pgcard .check,
-#acpick .pgcard .check {
+#acpick .pgcard .check,
+#pcpick .pgcard .check {
   min-width: 0;
 }
 #expick .pgcard .check span,
-#acpick .pgcard .check span {
+#acpick .pgcard .check span,
+#pcpick .pgcard .check span {
   overflow-wrap: anywhere;
 }
 /* a drawing without a drawing: a dashed empty place in the card's own colour, not a white paper that lights up in the

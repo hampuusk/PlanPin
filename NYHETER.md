@@ -6,6 +6,11 @@ Vad som är nytt eller ändrat i varje version som laddats upp till GitHub, nyas
 
 ## Kommande
 
+- **Självtest, Lång körning – vilket minne som växer (V1.21.2):** varje varv läses appens minne uppdelat (inbyggt minne, grafik, Java-delen, kod, skriptets minne, sidans delar och hur många bilder och filer som hålls öppna), och rapporten säger vilken del som växer säkert och vilka som ligger still. Nytt steg i Självtest i Android-appen: Minnets delar. Kräver den nya Android-appen – i en äldre står det att uppdelningen kommer med nästa uppdatering.
+- **Diagnosverktyg (V1.21.2):** ny rad "Appens minne uppdelat" i Android-appen.
+
+- **Under huven (V1.21.1):** varje funktion i appen har nu ett eget nummer i koden, med sina delar under samma nummer (exporten 16 med 16a–16r, självtestet 19 med 19a–19p). Bara filnamn och kommentarer är ändrade – appen fungerar precis som V1.21.
+
 ## V1.21 (2026-12-19)
 
 Den här versionen samlar allt som kommit sedan V1.20 – det står under V1.20.11 till V1.20.36 här nedanför – och har gått igenom den stora testomgången. Nytt sedan V1.20.36:

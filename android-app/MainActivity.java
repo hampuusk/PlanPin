@@ -434,6 +434,24 @@ public class MainActivity extends BridgeActivity {
                 r.put("largeClassMb", am.getLargeMemoryClass());
                 r.put("heapMb", (int) (Runtime.getRuntime().maxMemory() / (1024L * 1024L))); // (V1.17.4: the limit that holds for this app now)
                 r.put("heapUsedMb", (int) ((Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()) / (1024L * 1024L))); // (how much of it is in use)
+                // V1.21.2 (the user, after three hours of Lång körning where the app's memory grew: which part grows?):
+                // the same memory by part, as Android itself counts it – in bytes. Numbers only.
+                if (Build.VERSION.SDK_INT >= 23) {
+                    JSObject parts = new JSObject();
+                    String[][] keys = {
+                        {"java", "summary.java-heap"}, {"native", "summary.native-heap"}, {"graphics", "summary.graphics"},
+                        {"code", "summary.code"}, {"stack", "summary.stack"}, {"other", "summary.private-other"}, {"system", "summary.system"}
+                    };
+                    for (String[] k : keys) {
+                        try {
+                            String v = dm.getMemoryStat(k[1]);
+                            if (v != null) parts.put(k[0], Long.parseLong(v.trim()) * 1024L);
+                        } catch (NumberFormatException e) {
+                            // (a part the phone does not tell is left out)
+                        }
+                    }
+                    r.put("parts", parts);
+                }
                 call.resolve(r);
             } catch (RuntimeException e) {
                 call.reject("unavailable");

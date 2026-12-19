@@ -415,6 +415,90 @@ public class MainActivity extends BridgeActivity {
             c.resolve(r);
         }
 
+        /**
+         * V1.21.3 (the user's Lång körning, 2026-12-19: "delat med systemet" and "övrigt" grew, and nothing said what
+         * they are): the app's own memory by kind of mapping – this process's /proc/self/smaps, the Pss of every
+         * mapping summed under a short label for its kind. Only labels from a fixed list or the system's own names
+         * for anonymous memory are returned, never a file's path. Bytes. Not cheap (the system writes a long list),
+         * so only Självtest's Lång körning and its step on the phone ask for it.
+         */
+        @PluginMethod
+        public void memoryMaps(PluginCall call) {
+            java.util.HashMap<String, Long> sum = new java.util.HashMap<>();
+            long total = 0;
+            int maps = 0;
+            try (java.io.BufferedReader in = new java.io.BufferedReader(new java.io.FileReader("/proc/self/smaps"), 65536)) {
+                String label = "anonymt", line;
+                while ((line = in.readLine()) != null) {
+                    if (line.startsWith("Pss:")) {
+                        String v = line.substring(4).trim();
+                        int sp = v.indexOf(' ');
+                        long kb = Long.parseLong(sp > 0 ? v.substring(0, sp) : v);
+                        if (kb > 0) {
+                            Long old = sum.get(label);
+                            sum.put(label, (old == null ? 0L : old) + kb * 1024L);
+                            total += kb * 1024L;
+                        }
+                    } else if (line.length() > 0 && Character.digit(line.charAt(0), 16) >= 0 && line.indexOf('-') > 0 && line.indexOf('-') < 20) {
+                        // (a mapping's own line: "start-end perms offset dev inode   name")
+                        maps++;
+                        String[] f = line.split("\\s+", 6);
+                        label = mapKind(f.length >= 6 ? f[5].trim() : "");
+                    }
+                }
+            } catch (Exception e) {
+                call.reject("smaps: " + e.getClass().getSimpleName());
+                return;
+            }
+            JSObject kinds = new JSObject();
+            for (java.util.Map.Entry<String, Long> e : sum.entrySet()) kinds.put(e.getKey(), e.getValue());
+            JSObject r = new JSObject();
+            r.put("kinds", kinds);
+            r.put("total", total);
+            r.put("maps", maps);
+            call.resolve(r);
+        }
+
+        /** The kind of a mapping, from its name in smaps – a label from a fixed list, or the system's own name for anonymous memory. */
+        private static String mapKind(String name) {
+            if (name.isEmpty()) return "anonymt";
+            if (name.startsWith("[anon:")) {
+                String a = name.substring(6).replace("]", "");
+                if (a.startsWith("dalvik")) return "dalvik";
+                if (a.startsWith("scudo")) return "scudo";
+                if (a.startsWith("partition_alloc")) return "partition_alloc";
+                if (a.startsWith("v8")) return "v8";
+                if (a.startsWith("stack") || a.startsWith("thread")) return "stackar";
+                StringBuilder b = new StringBuilder();
+                for (int i = 0; i < a.length() && b.length() < 20; i++) {
+                    char c = a.charAt(i);
+                    if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == '_' || c == '.') b.append(c);
+                    else if (b.length() > 0) break;
+                }
+                return b.length() > 0 ? "anon:" + b : "anon:annat";
+            }
+            if (name.startsWith("[stack")) return "stackar";
+            if (name.equals("[heap]")) return "heap";
+            if (name.startsWith("[")) return "kärnans";
+            if (name.startsWith("/dev/ashmem") || name.startsWith("/memfd:") || name.startsWith("memfd:")) {
+                if (name.contains("jit")) return "delat minne: jit";
+                if (name.contains("dalvik")) return "delat minne: dalvik";
+                if (name.contains("gralloc") || name.contains("Surface") || name.contains("Bitmap")) return "delat minne: bilder";
+                return "delat minne";
+            }
+            if (name.startsWith("anon_inode:dmabuf") || name.startsWith("/dmabuf")) return "grafikbuffertar";
+            if (name.startsWith("/dev/mali") || name.startsWith("/dev/kgsl") || name.startsWith("/dev/dri")) return "grafikkortet";
+            if (name.startsWith("/dev/")) return "enheter";
+            String n = name.endsWith(" (deleted)") ? name.substring(0, name.length() - 10) : name;
+            if (n.endsWith(".so")) return n.contains("webview") || n.contains("WebView") || n.contains("chrome") ? "webbvyns kod" : "bibliotek";
+            if (n.endsWith(".apk")) return "apk";
+            if (n.endsWith(".dex") || n.endsWith(".vdex") || n.endsWith(".odex") || n.endsWith(".oat") || n.endsWith(".art") || n.endsWith(".jar")) return "appkod";
+            if (n.endsWith(".ttf") || n.endsWith(".otf") || n.endsWith(".ttc")) return "typsnitt";
+            if (n.endsWith(".pak") || n.endsWith(".dat") || n.endsWith(".bin")) return "webbvyns data";
+            if (n.startsWith("/data/")) return "appens filer";
+            return "andra filer";
+        }
+
         /** The phone's memory and the app's own use of it, in bytes (pss: what the app holds, shared parts split). */
         @PluginMethod
         public void memory(PluginCall call) {

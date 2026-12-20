@@ -6,6 +6,7 @@ Vad som är nytt eller ändrat i varje version som laddats upp till GitHub, nyas
 
 ## Kommande
 
+- **Självtest, Extrem – Minnet del för del tål att appen stängs (V1.21.8):** stänger telefonen appens webbdel mitt i provet säger rapporten nu i vilken del det hände och vad delarna före hade mätt, i stället för att allt går förlorat. Delarna som annars körs så fort telefonen kan hålls till samma takt som skrivningen genom bryggan.
 - **Självtest, Extrem – Minnet del för del säger mer (V1.21.7):** körningen på telefonen pekade ut skrivningen av filer genom bryggan till Android-delen. Den delen är nu också uppdelad i sina tre led – göra filen till text, skicka texten, och skicka den i mindre delar – så att nästa körning säger vilket led det är. Provet tar ca 30 minuter.
 - **Självtest, Extrem – nytt prov: Minnet del för del (V1.21.6):** kör varje del av appen för sig på telefonen (visa en ritning, öppna ett objekt, spara uppdraget, spara och läsa ett foto, skriva en fil genom bryggan, exportera Excel och PDF) i två omgångar och läser minnet före och efter. Rapporten pekar ut vilken del det är som tar minne. Avstängt från början – bocka i det i rutan för Extrem. Bara i Android-appen, ungefär 20 minuter.
 

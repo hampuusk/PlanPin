@@ -429,6 +429,9 @@ public class MainActivity extends BridgeActivity {
             // the sums for the whole app – its own, all it touches (Rss) and what the phone has moved out (SwapPss).
             java.util.HashMap<String, Long> sum = new java.util.HashMap<>();
             java.util.HashMap<String, Long> own = new java.util.HashMap<>();
+            // V1.21.5 (the next run: what grows is what the phone has moved out, and Pss does not count that – so no
+            // kind was seen to grow): what is moved out, kind by kind too.
+            java.util.HashMap<String, Long> out = new java.util.HashMap<>();
             long total = 0, uss = 0, rss = 0, swap = 0;
             int maps = 0;
             try (java.io.BufferedReader in = new java.io.BufferedReader(new java.io.FileReader("/proc/self/smaps"), 65536)) {
@@ -451,7 +454,11 @@ public class MainActivity extends BridgeActivity {
                             own.put(label, (old == null ? 0L : old) + b);
                             uss += b;
                         } else if (key.equals("Rss")) rss += b;
-                        else swap += b;
+                        else {
+                            Long old = out.get(label);
+                            out.put(label, (old == null ? 0L : old) + b);
+                            swap += b;
+                        }
                     } else if (line.length() > 0 && Character.digit(line.charAt(0), 16) >= 0 && line.indexOf('-') > 0 && line.indexOf('-') < 20) {
                         // (a mapping's own line: "start-end perms offset dev inode   name")
                         maps++;
@@ -467,9 +474,12 @@ public class MainActivity extends BridgeActivity {
             for (java.util.Map.Entry<String, Long> e : sum.entrySet()) kinds.put(e.getKey(), e.getValue());
             JSObject owns = new JSObject();
             for (java.util.Map.Entry<String, Long> e : own.entrySet()) owns.put(e.getKey(), e.getValue());
+            JSObject outs = new JSObject();
+            for (java.util.Map.Entry<String, Long> e : out.entrySet()) outs.put(e.getKey(), e.getValue());
             JSObject r = new JSObject();
             r.put("kinds", kinds);
             r.put("own", owns);
+            r.put("out", outs);
             r.put("total", total);
             r.put("uss", uss);
             r.put("rss", rss);

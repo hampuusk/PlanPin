@@ -6,6 +6,8 @@ Vad som är nytt eller ändrat i varje version som laddats upp till GitHub, nyas
 
 ## Kommande
 
+- **Minnet som telefonen flyttat ut (V1.21.5):** Självtest (Lång körning och steget Minnets delar) och Diagnosverktyg säger nu hur mycket av appens minne telefonen packat ihop och flyttat ut till sitt växelminne, och vilka slag av minne det är. Appens eget minne räknas med det utflyttade, så det syns när appen tagit mer minne fast arbetsminnet ligger still. Raden "delat med systemet" heter nu "delat med systemet och utflyttat", eftersom Android räknar det utflyttade dit. Kräver den nya Android-appen.
+
 - **Självtest, Lång körning – säkrare svar om minnet (V1.21.4):** trenden räknas över de lugna mätningarna (den lägsta av vart fjärde varv), så en långsam ökning inte drunknar i svängningen efter PDF-exporten. Appens eget minne (det ingen annan app delar) mäts för sig, och de slag av minne som ändrats mest nämns alltid med storlek i början och i slutet. Kräver den nya Android-appen.
 
 - **Självtest, Lång körning – minnet efter slag (V1.21.3):** Android-delens minne läses nu också efter slag av minne (delat minne, bibliotek, grafikbuffertar, appens filer med flera), så rapporten säger vad det är som växer i "delat med systemet" och "övrigt". Skriptets minne får ingen trend längre – webbläsaren säger det bara ungefär och sällan, så talen visas som de lästes. Kräver den nya Android-appen.

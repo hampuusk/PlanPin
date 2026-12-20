@@ -424,21 +424,34 @@ public class MainActivity extends BridgeActivity {
          */
         @PluginMethod
         public void memoryMaps(PluginCall call) {
+            // V1.21.4 (the user's run with V1.21.3: "delat med systemet" grew and no kind did – is it the app's own
+            // memory at all?): beside each kind's Pss, what is the app's alone (Private_Clean + Private_Dirty), and
+            // the sums for the whole app – its own, all it touches (Rss) and what the phone has moved out (SwapPss).
             java.util.HashMap<String, Long> sum = new java.util.HashMap<>();
-            long total = 0;
+            java.util.HashMap<String, Long> own = new java.util.HashMap<>();
+            long total = 0, uss = 0, rss = 0, swap = 0;
             int maps = 0;
             try (java.io.BufferedReader in = new java.io.BufferedReader(new java.io.FileReader("/proc/self/smaps"), 65536)) {
                 String label = "anonymt", line;
                 while ((line = in.readLine()) != null) {
-                    if (line.startsWith("Pss:")) {
-                        String v = line.substring(4).trim();
+                    int colon = line.indexOf(':');
+                    String key = colon > 0 && colon < 16 ? line.substring(0, colon) : "";
+                    boolean pss = key.equals("Pss"), priv = key.equals("Private_Clean") || key.equals("Private_Dirty");
+                    if (pss || priv || key.equals("Rss") || key.equals("SwapPss")) {
+                        String v = line.substring(colon + 1).trim();
                         int sp = v.indexOf(' ');
-                        long kb = Long.parseLong(sp > 0 ? v.substring(0, sp) : v);
-                        if (kb > 0) {
+                        long b = Long.parseLong(sp > 0 ? v.substring(0, sp) : v) * 1024L;
+                        if (b <= 0) continue;
+                        if (pss) {
                             Long old = sum.get(label);
-                            sum.put(label, (old == null ? 0L : old) + kb * 1024L);
-                            total += kb * 1024L;
-                        }
+                            sum.put(label, (old == null ? 0L : old) + b);
+                            total += b;
+                        } else if (priv) {
+                            Long old = own.get(label);
+                            own.put(label, (old == null ? 0L : old) + b);
+                            uss += b;
+                        } else if (key.equals("Rss")) rss += b;
+                        else swap += b;
                     } else if (line.length() > 0 && Character.digit(line.charAt(0), 16) >= 0 && line.indexOf('-') > 0 && line.indexOf('-') < 20) {
                         // (a mapping's own line: "start-end perms offset dev inode   name")
                         maps++;
@@ -452,9 +465,15 @@ public class MainActivity extends BridgeActivity {
             }
             JSObject kinds = new JSObject();
             for (java.util.Map.Entry<String, Long> e : sum.entrySet()) kinds.put(e.getKey(), e.getValue());
+            JSObject owns = new JSObject();
+            for (java.util.Map.Entry<String, Long> e : own.entrySet()) owns.put(e.getKey(), e.getValue());
             JSObject r = new JSObject();
             r.put("kinds", kinds);
+            r.put("own", owns);
             r.put("total", total);
+            r.put("uss", uss);
+            r.put("rss", rss);
+            r.put("swap", swap);
             r.put("maps", maps);
             call.resolve(r);
         }

@@ -6,6 +6,8 @@ Vad som är nytt eller ändrat i varje version som laddats upp till GitHub, nyas
 
 ## Kommande
 
+- **Självtest, Lång körning – säkrare svar om minnet (V1.21.4):** trenden räknas över de lugna mätningarna (den lägsta av vart fjärde varv), så en långsam ökning inte drunknar i svängningen efter PDF-exporten. Appens eget minne (det ingen annan app delar) mäts för sig, och de slag av minne som ändrats mest nämns alltid med storlek i början och i slutet. Kräver den nya Android-appen.
+
 - **Självtest, Lång körning – minnet efter slag (V1.21.3):** Android-delens minne läses nu också efter slag av minne (delat minne, bibliotek, grafikbuffertar, appens filer med flera), så rapporten säger vad det är som växer i "delat med systemet" och "övrigt". Skriptets minne får ingen trend längre – webbläsaren säger det bara ungefär och sällan, så talen visas som de lästes. Kräver den nya Android-appen.
 
 - **Självtest, Lång körning – vilket minne som växer (V1.21.2):** varje varv läses appens minne uppdelat (inbyggt minne, grafik, Java-delen, kod, skriptets minne, sidans delar och hur många bilder och filer som hålls öppna), och rapporten säger vilken del som växer säkert och vilka som ligger still. Nytt steg i Självtest i Android-appen: Minnets delar. Kräver den nya Android-appen – i en äldre står det att uppdelningen kommer med nästa uppdatering.

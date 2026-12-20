@@ -6,6 +6,8 @@ Vad som är nytt eller ändrat i varje version som laddats upp till GitHub, nyas
 
 ## Kommande
 
+- **Självtest, Extrem – nytt prov: Minnet del för del (V1.21.6):** kör varje del av appen för sig på telefonen (visa en ritning, öppna ett objekt, spara uppdraget, spara och läsa ett foto, skriva en fil genom bryggan, exportera Excel och PDF) i två omgångar och läser minnet före och efter. Rapporten pekar ut vilken del det är som tar minne. Avstängt från början – bocka i det i rutan för Extrem. Bara i Android-appen, ungefär 20 minuter.
+
 - **Minnet som telefonen flyttat ut (V1.21.5):** Självtest (Lång körning och steget Minnets delar) och Diagnosverktyg säger nu hur mycket av appens minne telefonen packat ihop och flyttat ut till sitt växelminne, och vilka slag av minne det är. Appens eget minne räknas med det utflyttade, så det syns när appen tagit mer minne fast arbetsminnet ligger still. Raden "delat med systemet" heter nu "delat med systemet och utflyttat", eftersom Android räknar det utflyttade dit. Kräver den nya Android-appen.
 
 - **Självtest, Lång körning – säkrare svar om minnet (V1.21.4):** trenden räknas över de lugna mätningarna (den lägsta av vart fjärde varv), så en långsam ökning inte drunknar i svängningen efter PDF-exporten. Appens eget minne (det ingen annan app delar) mäts för sig, och de slag av minne som ändrats mest nämns alltid med storlek i början och i slutet. Kräver den nya Android-appen.
